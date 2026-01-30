@@ -1,0 +1,165 @@
+(defvar eww "eww -c $HOME/.config/eww")
+
+(defpoll battery          :interval "1s" "eww-battery icon")
+(defpoll wifi-icon        :interval "1s" "eww-wifi icon")
+(defpoll notif-icon       :interval "1s" "eww-notif-icon")
+(defpoll wifi-name        :interval "1s" "eww-wifi name")
+(defpoll calendar_day     :interval "10h" "date '+%d'")
+(defpoll calendar_month   :interval "10h" "eww-calendar")
+(defpoll calendar_year    :interval "10h" "date '+%Y'")
+
+(defvar bright false)
+(defvar volum  false)
+(defvar power  false)
+
+(defwidget launcher []
+  (button :class "launcher_icon"
+          :onclick "eww-popup dashboard"
+          :tooltip "Dashboard"
+          ""))
+
+(defwidget tray []
+  (systray :class "tray"
+           :orientation "v"
+           :icon-size 16
+           :spacing 4))
+
+(defwidget workspaces []
+  (literal :content workspace))
+(deflisten workspace "eww-workspace")
+
+(defwidget bat []
+  (box :orientation "v" :space-evenly "false"
+    (label :class "bat"
+           :halign "center"
+           :text battery
+           :tooltip "Battery: ${battery-capacity}%")))
+
+(defwidget wifi []
+  (box :orientation "v" :tooltip wifi-name
+    (button :onclick "eww-popup wifi"
+            :class "wifi-icon" wifi-icon)))
+
+(defwidget bright-widget []
+  (eventbox :onhover "${eww} update bright=true"
+            :onhoverlost "${eww} update bright=false"
+    (box :orientation "v" :space-evenly "false" :spacing 2
+      (revealer :transition "slideup" :reveal bright :duration "550ms"
+        (scale :class "bribar"
+               :value current-brightness
+               :tooltip "Brightness: ${current-brightness}%"
+               :onchange "brightnessctl set {}%"
+               :orientation "v"
+               :flipped true
+               :max 101
+               :min 0))
+      (label :class "brightness-icon" :text brightness-icon))))
+
+(defwidget volum-widget []
+  (eventbox :onhover "${eww} update volum=true"
+            :onhoverlost "${eww} update volum=false"
+    (box :orientation "v" :space-evenly "false" :spacing "2"
+      (revealer :transition "slideup" :reveal volum :duration "550ms"
+        (scale :class "volbar"
+               :value current-volume
+               :orientation "v"
+               :flipped true
+               :tooltip "Volume: ${current-volume}%"
+               :max 101
+               :min 0
+               :onchange "wpctl set-volume @DEFAULT_AUDIO_SINK@ {}%"))
+      (button :onclick "eww-popup audio" :class "volume-icon" volume-icon))))
+
+(defwidget control []
+  (box :orientation "v" :space-evenly false :class "control"
+    (bat)
+    (wifi)
+    (bright-widget)
+    (volum-widget)))
+
+(defwidget notif-btn []
+  (box :class "notif-toggle-box" :orientation "v"
+    (button :class    "notif-toggle-btn"
+            :onclick  "eww-popup notification-center"
+            :onmiddleclick  "eww-notification-dismiss-all"
+            :onrightclick "eww-dnd-toggle"
+            :tooltip  "Notifications"
+            notif-icon)))
+
+(defwidget notes-btn []
+  (box :class "notes-toggle-box" :orientation "v"
+    (button :class       "notes-toggle-btn"
+            :onclick     "eww-popup notes"
+            :onrightclick "eww-popup scratchpad"
+            :tooltip     "Notes"
+            "")))
+
+(defwidget bar-time []
+  (box :orientation "v" :class "time" :valign "end"
+    (button :onclick "eww-popup calendar" :class "time-hour" hour)
+    (button :onclick "eww-popup calendar" :class "time-min" min)))
+
+(defwidget cal []
+  (box :class "cal-box" :orientation "v"
+    (box :class "cal-inner-box"
+      (calendar :class "cal"
+                :day calendar_day
+                :month calendar_month
+                :year calendar_year))))
+
+(defwidget power-menu []
+  (eventbox :onhover "${eww} update power=true"
+            :onhoverlost "${eww} update power=false"
+    (box :orientation "v" :space-evenly "false" :vexpand "false" :class "powermenu"
+      (revealer :transition "slideup" :reveal power :duration "550ms"
+        (box :orientation "v" :space-evenly "false"
+          (button :class "button-reb"  :tooltip "Reboot"      :onclick "systemctl reboot"      "")
+          (button :class "button-sus"  :tooltip "Suspend"     :onclick "systemctl suspend"     "")
+          (button :class "button-lock" :tooltip "Lock Screen" :onclick "loginctl lock-session" "")
+          (button :class "button-quit" :tooltip "Logout"      :onclick "niri msg action quit"  "")))
+      (button :class "button-off" :tooltip "Shutdown" :onclick "systemctl poweroff" ""))))
+
+(defwidget bar-top []
+  (box :orientation "v" :space-evenly "false" :valign "start"
+    (launcher)
+    (tray)
+    (workspaces)))
+
+(defwidget bar-end []
+  (box :orientation "v" :space-evenly false :valign "end" :spacing 5
+    (control)
+    (notif-btn)
+    (notes-btn)
+    (bar-time)
+    (power-menu)))
+
+(defwidget bar []
+  (box :class "eww_bar"
+       :orientation "v"
+       :vexpand "false"
+       :hexpand "false"
+    (bar-top)
+    (bar-end)))
+
+(defwindow bar
+  :monitor 0
+  :geometry (geometry :x "0"
+                      :y "0"
+                      :width "10px"
+                      :height "100%"
+                      :anchor "center right")
+  :stacking "overlay"
+  :exclusive true
+  :focusable false
+  (bar))
+
+(defwindow calendar
+  :monitor 0
+  :geometry (geometry :x "30px"
+                      :y "5%"
+                      :width "270px"
+                      :height "60px"
+                      :anchor "bottom right")
+  :stacking "fg"
+  :focusable false
+  (cal))

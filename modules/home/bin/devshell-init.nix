@@ -1,0 +1,61 @@
+{ ... }:
+{
+  flake.modules.homeManager.devshell-init =
+    { pkgs, ... }:
+    let
+      devshell-init = pkgs.writeShellApplication {
+        name = "devshell-init";
+
+        runtimeInputs = with pkgs; [
+          direnv
+          nix
+          git
+        ];
+
+        text = ''
+          template=false
+          git=false
+          name=""
+
+          for arg in "$@"; do
+            case "$arg" in
+              --template|--temp|-t) template=true ;;
+              --use-git|--git|-g) git=true ;;
+              *) name="$arg" ;;
+            esac
+          done
+
+          if [ -z "$name" ]; then
+            echo "No flake defined"
+            exit 1
+          fi
+
+          if $template && $git; then
+            echo "Please choose between local template or rempte"
+            exit 1
+          fi
+
+          if [ -f "./flake.nix" ]; then
+            flake=".#$name"
+          elif $git; then
+            flake="github:the-nix-way/dev-templates#$name"
+          else
+            flake="$HOME/dotfiles#$name"
+          fi
+
+          if $git; then
+            nix flake init --template "$flake"
+          elif $template; then
+            nix flake init --template "$flake"
+            echo "use flake" > .envrc
+          else
+            echo "use flake \"$flake\"" > .envrc
+          fi
+          direnv allow
+        '';
+      };
+    in
+    {
+      home.packages = [ devshell-init ];
+    };
+}

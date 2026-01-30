@@ -1,0 +1,17 @@
+# Ignore logs and temp
+*.log
+*.swp
+*.bak
+*.tmp
+*.backup
+*.original
+
+# Ignore editor backups
+*~
+
+# Ignore build results
+result*
+
+# Ignore nix-shell dumps
+.envrc
+.direnv

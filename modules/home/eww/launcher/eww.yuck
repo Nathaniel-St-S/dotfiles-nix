@@ -1,0 +1,26 @@
+(deflisten launcher-content
+  :initial "(label :class \"launcher-empty\" :text \"\" :halign \"center\")"
+  "eww-launcher-listen")
+
+(defwidget launcher-widget []
+  (eventbox :onhoverlost "eww close launcher"
+    (box :orientation "v" :space-evenly false :class "launcher-container"
+      (box :orientation "h" :space-evenly false :class "launcher-search-box" :spacing 8
+        (label :class "launcher-search-icon" :text "")
+        (input :class       "launcher-search-input"
+               :placeholder "Search..."
+               :onchange    "eww-launcher-search {}"
+               :onaccept    "eww-launcher-accept")
+        (button :class   "launcher-close-btn"
+                :onclick "eww close launcher"
+                ""))
+      (scroll :vscroll true :hscroll false :height 350
+        (literal :content launcher-content)))))
+
+(defwindow launcher
+  :monitor    0
+  :geometry   (geometry :x "0" :y "0" :anchor "center")
+  :windowtype "dock"
+  :wm-ignore  true
+  :focusable  true
+  (launcher-widget))

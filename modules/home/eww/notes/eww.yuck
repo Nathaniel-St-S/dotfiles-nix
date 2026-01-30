@@ -1,0 +1,109 @@
+(deflisten notes-content
+  :initial "(label :class 'notes-empty' :text 'Loading...' :halign 'center')"
+  "eww-notes-listen")
+
+(defvar notes-mode "")
+
+(defwidget notes-panel []
+  (box :class "notes-panel-container" :orientation "v" :space-evenly false :spacing 0
+
+    (box :class "notes-header" :orientation "h" :space-evenly false :spacing 6
+      (label :class "notes-title" :text "  Notes" :halign "start" :hexpand true)
+      (button :class "notes-action-btn notes-new-note-btn"
+              :tooltip "New Note"
+              :onclick "eww-notes-set-target \"$HOME/Documents/Notes\" && eww update notes-mode=note"
+              "＋ Note")
+      (button :class "notes-action-btn notes-new-group-btn"
+              :tooltip "Folder to organise related notes"
+              :onclick "eww-notes-set-target \"$HOME/Documents/Notes\" && eww update notes-mode=group"
+              " Group")
+      (button :class "notes-action-btn notes-close-btn"
+              :onclick "eww close notes"
+              "x"))
+
+    (revealer :transition "slidedown" :reveal {notes-mode != ""} :duration "180ms"
+      (box :class "notes-new-row" :orientation "h" :space-evenly false :spacing 6
+        (label :class "notes-new-label"
+               :text {notes-mode == "note" ? "Note name:" : "Group name:"}
+               :halign "start")
+        (input :class "notes-new-input"
+               :placeholder {notes-mode == "note" ? "e.g. meeting notes..." : "e.g. Work, Personal..."}
+               :onaccept {notes-mode == "note"
+                           ? "eww-notes-new-named {} && eww update notes-mode=''"
+                           : "eww-notes-new-group-named {} && eww update notes-mode=''"}
+               :hexpand true)
+        (button :class "notes-action-btn"
+                :onclick "eww update notes-mode=''"
+                "✕")))
+
+    (scroll :vscroll true :hscroll false :height 280
+      (literal :content notes-content))))
+
+(defwindow notes
+  :monitor    0
+  :geometry   (geometry :x "16px" :y "616px" :anchor "top right")
+  :windowtype "dock"
+  :wm-ignore  true
+  :focusable  true
+  (notes-panel))
+
+
+(defvar scratchpad-idx-display "1")
+
+(deflisten scratchpad-content
+  :initial ""
+  "eww-scratchpad-listen")
+
+(defwidget scratchpad-widget []
+  (box :class "scratchpad-container" :orientation "v" :space-evenly false :spacing 0
+
+    (box :class "scratchpad-nav" :orientation "h" :space-evenly false :spacing 4
+
+      (box :orientation "h" :space-evenly false :spacing 2
+        (button :class "scratchpad-arrow-btn"
+                :tooltip "Previous scratchpad"
+                :onclick "eww-scratchpad-prev"
+                "←")
+        (input  :class "scratchpad-idx-input"
+                :value "${scratchpad-idx-display}"
+                :onaccept "eww-scratchpad-goto {}")
+        (button :class "scratchpad-arrow-btn"
+                :tooltip "Next scratchpad"
+                :onclick "eww-scratchpad-next"
+                "→"))
+
+      (box :hexpand true)
+
+      (button :class "scratchpad-nav-btn scratchpad-new-btn"
+              :tooltip "New scratchpad"
+              :onclick "eww-scratchpad-new"
+              "+")
+      (button :class "scratchpad-nav-btn scratchpad-close-btn"
+              :tooltip "Close"
+              :onclick "eww close scratchpad"
+              "x"))
+
+    (scroll :vscroll true :hscroll false :height 300
+      (label :class "scratchpad-content"
+             :text {scratchpad-content == "" ? "Empty — click Edit to start writing" : scratchpad-content}
+             :halign "start"
+             :valign "start"
+             :wrap true
+             :xalign 0.0))
+
+    (box :orientation "h" :space-evenly false :spacing 8 :class "scratchpad-actions"
+      (button :class "scratchpad-edit-btn" :hexpand true
+              :onclick "eww close scratchpad && eww-scratchpad-edit"
+              "✏  Edit in nvim")
+      (button :class "scratchpad-delete-btn"
+              :tooltip "Delete this scratchpad"
+              :onclick "eww-scratchpad-delete"
+              "🗑  Delete"))))
+
+(defwindow scratchpad
+  :monitor    0
+  :geometry   (geometry :x "0" :y "0" :width "600px" :height "440px" :anchor "center")
+  :windowtype "dock"
+  :wm-ignore  true
+  :focusable  true
+  (scratchpad-widget))

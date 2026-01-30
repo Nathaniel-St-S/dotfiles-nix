@@ -1,0 +1,200 @@
+* { all: unset; }
+
+.eww_bar {
+  background-color: @background;
+  padding: .2rem;
+  border-radius: 10px;
+  margin: 2px;
+}
+
+.launcher_icon {
+  font-family: "Maple Mono NF CN";
+  font-size: 1.7em;
+  color: @color6;
+  padding: .3rem .7rem .3rem 0;
+}
+
+.tray {
+  padding: 0 0 .5rem 0;
+}
+
+.works {
+  padding: .2rem .4rem .2rem .4rem;
+  background-color: @color0;
+  border-radius: 5px;
+}
+
+.ws-btn {
+  background: transparent;
+  padding: 0;
+  margin: 0;
+  border: none;
+}
+
+@keyframes dot-focused {
+  from { min-height: 6px;  background-color: @color8;     border-radius: 50px; }
+  to   { min-height: 22px; background-color: @foreground; border-radius: 12px; }
+}
+
+.empty {
+  background-color: @color8;
+  border-radius: 50px;
+  min-width: 6px;
+  min-height: 6px;
+  margin: 4px 0;
+}
+
+.occupied {
+  background-color: @color5;
+  border-radius: 50px;
+  min-width: 8px;
+  min-height: 8px;
+  margin: 3px 0;
+}
+
+.focused {
+  background-color: @foreground;
+  border-radius: 12px;
+  min-width: 6px;
+  min-height: 22px;
+  margin: 3px 0;
+  animation: dot-focused 500ms ease-out forwards;
+}
+
+.control {
+  padding: .5rem;
+  font-size: 1em;
+  font-family: "Material Icons";
+  background-color: @color0;
+  border-radius: 5px;
+}
+
+.bat {
+  font-family: "Material Symbols Outlined";
+  font-style: normal;
+  font-weight: 400;
+  font-size: 1.6em;
+  color: @color4;
+}
+
+.wifi-icon {
+  margin-bottom: .2rem;
+  color: @color5;
+}
+
+.brightness-icon {
+  font-family: "Material Symbols Outlined";
+  font-style: normal;
+  font-weight: 400;
+  font-size: 1.3em;
+  margin: .2rem 0 .2rem 0;
+  color: @color3;
+}
+
+.volume-icon {
+  font-family: "Material Symbols Outlined";
+  font-style: normal;
+  font-weight: 400;
+  font-size: 1.3em;
+  margin: .2rem 0 .2rem 0;
+  color: @color2;
+}
+
+scale trough {
+  all: unset;
+  background-color: @background;
+  border-radius: 5px;
+  min-height: 80px;
+  min-width: 10px;
+  margin: .3rem 0 .3rem 0;
+}
+
+.bribar trough highlight {
+  background-color: @color3;
+  border-radius: 5px;
+}
+
+.volbar trough highlight {
+  background-color: @color2;
+  border-radius: 5px;
+}
+
+.notif-toggle-btn {
+  font-family: "Material Symbols Outlined";
+  font-size: 1.2em;
+  color: @color5;
+  background-color: @color0;
+  border-radius: 5px;
+  padding: .5rem .2rem .3rem .2rem;
+  border: none;
+}
+
+.notif-toggle-btn:hover {
+  color: @foreground;
+}
+
+.time {
+  font-family: "Comic Mono";
+  font-weight: bold;
+  font-size: 1em;
+  background-color: @color0;
+  color: @foreground;
+  border-radius: 5px;
+  padding: .7rem 0 .5rem 0;
+  margin: .5rem 0 .5rem 0;
+}
+
+.cal-box {
+  background-color: @color0;
+  border-radius: 12px;
+  font-family: "Comic Mono";
+  font-size: 1em;
+  font-weight: bold;
+}
+
+.cal-inner-box {
+  padding: 1rem 1rem .2rem;
+}
+
+.cal {
+  padding: .8rem .25rem 0rem;
+  margin-left: 10px;
+}
+
+calendar:selected      { color: @color4; }
+calendar.header        { color: @color4; font-weight: bold; }
+calendar.button        { color: @color5; }
+calendar.highlight     { color: @color5; font-weight: bold; }
+calendar:indeterminate { color: @background; }
+
+.powermenu {
+  font-family: "icomoon";
+  font-size: 1em;
+  font-weight: bold;
+}
+
+.button-off  { margin-bottom: .5rem; color: @color1; padding: .5rem .2rem .3rem .2rem; }
+.button-reb  { color: @color3; padding: .5rem .2rem .3rem .2rem; }
+.button-sus  { color: @color4; padding: .5rem .2rem .3rem .2rem; }
+.button-quit { color: @color5; padding: .5rem .2rem .3rem .2rem; }
+.button-lock { color: @color4; padding: .5rem .2rem .3rem .2rem; }
+
+tooltip {
+  background-color: @color0;
+  border-radius: 6px;
+  padding: 4px 8px;
+  border: 1px solid @color8;
+}
+
+tooltip label {
+  color: @foreground;
+  font-family: "Maple Mono NF CN";
+  font-size: 0.9em;
+}
+
+.popup-box {
+  background-color: @color0;
+  border-radius: 8px;
+  padding: .4rem;
+  border: 1px solid @color8;
+}
