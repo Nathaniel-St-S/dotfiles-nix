@@ -1,6 +1,6 @@
 { ... }:
 {
-  flake.modules.homeManager.gtk =
+  flake.homeManagerModules.gtk =
     { pkgs, ... }:
     {
       home.packages = with pkgs; [
@@ -12,7 +12,6 @@
         adwaita-qt
       ];
 
-      # ── GTK3 settings ───────────────────────
       xdg.configFile."gtk-3.0/settings.ini".text = /* ini */ ''
         [Settings]
         gtk-theme-name=Graphite-Dark
@@ -24,7 +23,6 @@
         gtk-decoration-layout=close,maximize,minimize:menu
       '';
 
-      # ── GTK4 settings ─────────────────────────────────────────────────────────
       xdg.configFile."gtk-4.0/settings.ini".text = /* ini */ ''
         [Settings]
         gtk-theme-name=Graphite-Dark
@@ -35,7 +33,6 @@
         gtk-application-prefer-dark-theme=1
       '';
 
-      # ── dconf / GSettings ──────────────────
       dconf.settings."org/gnome/desktop/interface" = {
         gtk-theme = "Graphite-Dark";
         icon-theme = "Papirus-Dark";
@@ -45,7 +42,6 @@
         font-name = "Rubik 11";
       };
 
-      # ── Qt ────────────────────────────────────────────────────────────────────
       qt = {
         enable = true;
         platformTheme.name = "gtk";
@@ -55,7 +51,6 @@
         };
       };
 
-      # ── Environment ───────────────────────────────────────────────────────────
       home.sessionVariables = {
         GTK_THEME = "Graphite-Dark";
         QT_QPA_PLATFORMTHEME = "gtk2";

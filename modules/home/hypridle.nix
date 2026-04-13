@@ -1,6 +1,6 @@
 { ... }:
 {
-  flake.modules.homeManager.hypridle =
+  flake.homeManagerModules.hypridle =
     { pkgs, ... }:
     {
       home.packages = with pkgs; [

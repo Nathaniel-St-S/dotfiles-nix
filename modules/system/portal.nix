@@ -1,6 +1,6 @@
 { ... }:
 {
-  flake.modules.nixos.portal =
+  flake.nixosModules.portal =
     { pkgs, ... }:
     {
       xdg.portal = {

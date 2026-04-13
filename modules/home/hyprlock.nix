@@ -1,10 +1,7 @@
-{ config, ... }:
-let
-  username = config.my.username;
-in
+{ ... }:
 {
-  flake.modules.homeManager.hyprlock =
-    { pkgs, ... }:
+  flake.homeManagerModules.hyprlock =
+    { pkgs, username, ... }:
     let
       hyprlock-battery-info = pkgs.writeShellApplication {
         name = "hyprlock-battery-info";

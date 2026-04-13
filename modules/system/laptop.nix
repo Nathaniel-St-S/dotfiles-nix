@@ -1,6 +1,6 @@
 { ... }:
 {
-  flake.modules.nixos.laptop = {
+  flake.nixosModules.laptop = {
     services.thermald.enable = true;
     services.tlp = {
       enable = true;

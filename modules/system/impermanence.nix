@@ -1,68 +1,15 @@
-{ config, ... }:
-let
-  username = config.my.username;
-in
+{ inputs, ... }:
 {
-  flake.modules.nixos.impermanence =
-    { ... }:
+  flake.nixosModules.impermanence =
+    { config, ... }:
+    let
+      username = config.my.username;
+    in
     {
-      environment.persistence."/persist" = {
-        hideMounts = true;
-        directories = [
-          "/etc/mullvad-vpn"
-          "/etc/NetworkManager/system-connections"
-          "/var/db/sudo"
-          "/var/lib/bluetooth"
-          "/var/lib/mullvad-vpn"
-          "/var/lib/nixos"
-          "/var/lib/systemd/backlight"
-          "/var/lib/systemd/coredump"
-          "/var/lib/tailscale"
-          "/var/log"
-        ];
-        files = [
-          "/etc/machine-id"
-          "/etc/ssh/ssh_host_ed25519_key"
-          "/etc/ssh/ssh_host_ed25519_key.pub"
-          "/etc/ssh/ssh_host_rsa_key"
-          "/etc/ssh/ssh_host_rsa_key.pub"
-        ];
-        users.${username} = {
-          directories = [
-            "dotfiles"
-            "Downloads"
-            "Documents"
-            "Pictures"
-            {
-              directory = ".ssh";
-              mode = "0700";
-            }
-            ".local/share/zoxide"
-            ".local/share/calcurse"
-            ".local/share/sioyek"
-            ".local/share/nvim"
-            ".local/share/racket"
-            ".local/share/zen"
-            ".local/state/wireplumber"
-            ".local/state/nvim"
-            ".config/waypaper"
-            ".config/spotify"
-            ".config/racket"
-            ".config/niri"
-            ".config/zen"
-            ".cache/waypaper"
-            ".cache/spotify"
-            ".cache/racket"
-            ".cache/wal"
-            ".cache/zen"
-            ".cache/swww"
-          ];
-          files = [
-            ".config/zsh/.zsh_history"
-            ".config/nushell/history.sqlite3"
-          ];
-        };
-      };
+      imports = [ inputs.impermanence.nixosModules.impermanence ];
+
+      fileSystems."/persist".neededForBoot = true;
+      programs.fuse.userAllowOther = true;
 
       age.identityPaths = [ "/persist/etc/age/key.txt" ];
 
@@ -74,5 +21,51 @@ in
         "d /persist/home/${username}                  0700 ${username} users -"
         "d /persist/home/${username}/.ssh             0700 ${username} users -"
       ];
+
+      environment.persistence."/persist" = {
+        hideMounts = true;
+        directories = [
+          "/var/db/sudo"
+          "/var/lib/nixos"
+          "/var/lib/systemd/backlight"
+          "/var/lib/systemd/coredump"
+          "/var/log"
+        ]
+        ++ config.persist.system.directories;
+
+        files = [
+          "/etc/machine-id"
+          "/etc/ssh/ssh_host_ed25519_key"
+          "/etc/ssh/ssh_host_ed25519_key.pub"
+          "/etc/ssh/ssh_host_rsa_key"
+          "/etc/ssh/ssh_host_rsa_key.pub"
+        ]
+        ++ config.persist.system.files;
+
+        users.${username} = {
+          directories = [
+            "dotfiles"
+            "Downloads"
+            "Documents"
+            "Pictures"
+            {
+              directory = ".ssh";
+              mode = "0700";
+            }
+            ".local/share/calcurse"
+            ".local/share/racket"
+            ".local/state/wireplumber"
+            ".config/waypaper"
+            ".config/racket"
+            ".cache/waypaper"
+            ".cache/racket"
+            ".cache/wal"
+            ".cache/awww"
+          ]
+          ++ config.persist.home.directories;
+
+          files = config.persist.home.files;
+        };
+      };
     };
 }

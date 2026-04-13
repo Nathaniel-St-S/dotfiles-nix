@@ -1,6 +1,6 @@
 { ... }:
 {
-  flake.modules.homeManager.addmusic =
+  flake.homeManagerModules.addmusic =
     { pkgs, ... }:
     let
       addmusic = pkgs.writeShellApplication {

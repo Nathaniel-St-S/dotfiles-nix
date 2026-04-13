@@ -1,7 +1,6 @@
 { ... }:
 {
-  flake.modules.homeManager.xdg = {
-
+  flake.homeManagerModules.xdg = {
     xdg = {
       enable = true;
       userDirs = {

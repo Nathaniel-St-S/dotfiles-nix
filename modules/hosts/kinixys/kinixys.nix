@@ -1,16 +1,60 @@
-{ inputs, config, ... }:
+{ inputs, self, ... }:
 let
-  username = config.my.username;
-  cfg = config.flake.modules;
-  hardware = config.flake.hardware;
-  np = config.flake.profiles.nixos;
-  hp = config.flake.profiles.homeManager;
+  username = "nathaniels";
+  n = self.nixosModules;
+  p  = self.profiles;
 in
 {
   flake.nixosConfigurations.kinixys = inputs.nixpkgs.lib.nixosSystem {
-    specialArgs = { inherit inputs username; };
+    specialArgs = { inherit inputs self; };
     modules = [
+      self.hardware.kinixys
+
+      p.laptop
+      p.bin
+      p.graphical
+      p.hmBase
+
+      n.vpn
+      n.keyd
+      n.impermanence
       {
+        home-manager = {
+          useGlobalPkgs = true;
+          useUserPackages = true;
+          extraSpecialArgs = {
+            inherit inputs;
+            username = username;
+          };
+          sharedModules = [
+            inputs.nix-index-database.homeModules.nix-index
+            inputs.spicetify-nix.homeManagerModules.spicetify
+          ];
+          users.${username} = {
+            home.username = username;
+            home.homeDirectory = "/home/${username}";
+            home.stateVersion = "25.11";
+            programs.home-manager.enable = true;
+          };
+        };
+      }
+      {
+        my.boot = {
+          timeout = 0;
+          silent = true;
+          plymouth = {
+            enable = true;
+            theme = "lone";
+          };
+        };
+      }
+      {
+        networking.hostName = "kinixys";
+        my.username = username;
+        system.stateVersion = "25.11";
+      }
+      {
+
         boot.initrd.systemd.enable = true;
         boot.initrd.systemd.services.rollback = {
           description = "Rollback btrfs root to blank snapshot";
@@ -35,65 +79,6 @@ in
           '';
         };
       }
-      {
-        my.boot = {
-          timeout = 0;
-          silent = true;
-          plymouth = {
-            enable = true;
-            theme = "lone";
-          };
-        };
-      }
-      { networking.hostName = "kinixys"; }
-      hardware.kinixys
-
-      inputs.impermanence.nixosModules.impermanence
-      inputs.agenix.nixosModules.default
-      inputs.home-manager.nixosModules.home-manager
-
-      np.laptop
-
-      cfg.nixos.zsh
-      cfg.nixos.vpn
-      cfg.nixos.niri
-      cfg.nixos.keyd
-      cfg.nixos.weather
-      cfg.nixos.impermanence
-      cfg.nixos.addbooks
-      cfg.nixos.spicetify
-
-      {
-        home-manager = {
-          useGlobalPkgs = true;
-          useUserPackages = true;
-          extraSpecialArgs = {
-            inherit inputs;
-            username = username;
-          };
-          sharedModules = [
-            inputs.nix-index-database.homeModules.nix-index
-          ];
-          users.${username} = {
-            imports = [
-              inputs.spicetify-nix.homeManagerModules.spicetify
-              inputs.nixvim.homeModules.nixvim
-              hp.graphical
-              hp.bin
-              cfg.homeManager.spicetify
-              cfg.homeManager.zsh
-              cfg.homeManager.eww
-              cfg.homeManager.niri
-            ];
-          };
-        };
-      }
-
-      # environment.systemPackages = [
-      #   (pkgs.mathematica.overrideAttrs (old: {
-      #     src = /home/nathaniels/Downloads/Wolfram_14.3.0_LIN.sh;
-      #   }))
-      # ];
     ];
   };
 }

@@ -1,117 +1,110 @@
 { config, ... }:
 let
-  n = config.flake.modules.nixos;
-  hm = config.flake.modules.homeManager;
-  np = config.flake.profiles.nixos;
-  hp = config.flake.profiles.homeManager;
+  n = config.flake.nixosModules;
+  hm = config.flake.homeManagerModules;
+  p = config.flake.profiles;
 in
 {
-  flake.profiles.nixos.minimal = {
-    imports = with n; [
-      audio
-      bluetooth
-      boot
-      extra-hardware
-      locale
-      networking
-      packages
-      security
-      ssh
-      user
-    ];
-  };
+  flake.profiles.minimal =
+    { ... }:
+    {
+      imports = with n; [
+        audio
+        base
+        bluetooth
+        boot
+        extraHardware
+        locale
+        networking
+        packages
+        security
+        settings
+        ssh
+        user
+      ];
+    };
 
-  flake.profiles.nixos.base = {
-    imports = [
-      np.minimal
-      n.display
-      n.fonts
-      n.nh
-      n.nix-settings
-      n.portal
-      n.printing
-      n.zsh
-    ];
-  };
+  flake.profiles.base =
+    { ... }:
+    {
+      imports = [
+        p.minimal
+        n.display
+        n.fonts
+        n.nh
+        n.portal
+        n.printing
+      ];
+    };
 
-  flake.profiles.nixos.laptop = {
-    imports = [
-      np.base
-      n.laptop
-    ];
-  };
+  flake.profiles.laptop =
+    { ... }:
+    {
+      imports = [
+        p.base
+        n.laptop
+        n.nvim
+      ];
+    };
 
-  flake.profiles.nixos.desktop = {
-    imports = [
-      np.base
-    ];
-  };
+  flake.profiles.shell =
+    { config, ... }:
+    {
+      imports = with n; [
+        zsh
+        nushell
+        zoxide
+        nh
+      ];
+      home-manager.users.${config.my.username}.imports = with hm; [
+        oh-my-posh
+        nix-index
+      ];
+    };
 
-  flake.profiles.homeManager.minimal = {
-    imports = with hm; [
-      base
-      dev
-      env
-      git
-      xdg
-    ];
-  };
+  flake.profiles.graphical =
+    { config, ... }:
+    {
+      imports =  [
+        p.shell
+        n.niri
+        n.eww
+        n.sioyek
+        n.zen
+        n.spicetify
+      ];
+      home-manager.users.${config.my.username}.imports = with hm; [
+        gtk
+        ghostty
+        hypridle
+        hyprlock
+        sunsetr
+      ];
+    };
 
-  flake.profiles.homeManager.zsh = {
-    imports = with hm; [
-      zsh
-      zoxide
-      oh-my-posh
-    ];
-  };
+  flake.profiles.bin =
+    { config, ... }:
+    {
+      imports = with n; [
+        addbooks
+        colors
+      ];
+      home-manager.users.${config.my.username}.imports = with hm; [
+        addmovies
+        addmusic
+        devshell-init
+        sysinfo
+      ];
+    };
 
-  flake.profiles.homeManager.nushell = {
-    imports = with hm; [
-      nushell
-      zoxide
-      oh-my-posh
-    ];
-  };
-
-  flake.profiles.homeManager.shell = {
-    imports = with hm; [
-      zsh
-      nushell
-      oh-my-posh
-      zoxide
-      nix-index
-    ];
-  };
-
-  flake.profiles.homeManager.base = {
-    imports = [
-      hp.minimal
-      hp.shell
-      hm.nvim
-      hm.ghostty
-    ];
-  };
-
-  flake.profiles.homeManager.graphical = {
-    imports = [
-      hp.base
-      hm.gtk
-      hm.hypridle
-      hm.hyprlock
-      hm.sioyek
-      hm.zen
-    ];
-  };
-
-  flake.profiles.homeManager.bin = {
-    imports = with hm; [
-      addbooks
-      addmovies
-      addmusic
-      devshell-init
-      theme-scripts
-      sysinfo
-      ts-ssh
-    ];
-  };
+  flake.profiles.hmBase =
+    { config, ... }:
+    {
+      home-manager.users.${config.my.username}.imports = with hm; [
+        dev
+        env
+        git
+        xdg
+      ];
+    };
 }

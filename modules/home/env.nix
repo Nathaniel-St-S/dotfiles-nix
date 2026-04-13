@@ -1,6 +1,6 @@
 { ... }:
 {
-  flake.modules.homeManager.env =
+  flake.homeManagerModules.env =
     { pkgs, ... }:
     {
       home = {
@@ -36,6 +36,7 @@
           VISUAL = "nvim";
           SUDO_EDITOR = "nvim";
           BROWSER = "zen-beta";
+          SHELL = "${pkgs.zsh}/bin/zsh";
         };
       };
     };

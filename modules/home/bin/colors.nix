@@ -1,22 +1,30 @@
 { ... }:
 {
-  flake.modules.homeManager.theme-scripts =
-    { inputs, pkgs, ... }:
+  flake.nixosModules.colors =
+    {
+      config,
+      lib,
+      pkgs,
+      ...
+    }:
     let
+      username = config.my.username;
+      backgroundsPath = "/home/${username}/Pictures/Wallpapers";
+      reloadCommands = lib.concatStringsSep "\n" config.colors.onReload;
+
       generate-colors = pkgs.writeShellApplication {
         name = "generate-colors";
         runtimeInputs = with pkgs; [
           coreutils
-          swww
+          awww
           pywal
         ];
         text = /* bash */ ''
           log=/tmp/waypaper-post.log
           exec >> "$log" 2>&1
           echo "POST-COMMAND CALLED at $(date)"
-          echo "Argument received: ''${1:-}'"
+          echo "Argument received: ''${1:-}"
 
-          # Waypaper doesn't reliably pass the wallpaper as $1 — read from config.
           WALLPAPER=$(grep "^wallpaper = " "''${XDG_CONFIG_HOME:-$HOME/.config}/waypaper/config.ini" | cut -d' ' -f3)
           WALLPAPER="''${WALLPAPER/#\~/$HOME}"
           echo "Using wallpaper from config: $WALLPAPER"
@@ -26,16 +34,12 @@
             exit 1
           fi
 
-          # ── Pywal ────────────────────────────────────────────────────────────────
           echo "Running pywal..."
           wal -i "$WALLPAPER" -n -q
-          ln -sf "$(cat "''${XDG_CACHE_HOME:-$HOME/.cache}/wal/wal")" "''${XDG_CACHE_HOME:-$HOME/.cache}/current-wallpaper"
+          ln -sf "$(cat "''${XDG_CACHE_HOME:-$HOME/.cache}/wal/wal")" \
+                 "''${XDG_CACHE_HOME:-$HOME/.cache}/current-wallpaper"
 
-          echo "Reloading niri colors..."
-          niri-generate-colors
-
-          echo "Generating eww colors..."
-          eww-generate-colors
+          ${reloadCommands}
 
           if pgrep eww > /dev/null; then
             echo "Reloading eww styles..."
@@ -47,12 +51,11 @@
         '';
       };
 
-      backgroundsPath = "${inputs.backgrounds}";
       random-wallpaper = pkgs.writeShellApplication {
         name = "random-wallpaper";
         runtimeInputs = with pkgs; [
           coreutils
-          swww
+          awww
           pywal
           generate-colors
         ];
@@ -61,7 +64,8 @@
           exec >> "$log" 2>&1
           echo "random-wallpaper called at $(date)"
 
-          WALLPAPER=$(find "${backgroundsPath}" -type f \( -name "*.jpg" -o -name "*.jpeg" -o -name "*.png" \) | shuf -n1)
+          WALLPAPER=$(find "${backgroundsPath}" -type f \
+            \( -name "*.jpg" -o -name "*.jpeg" -o -name "*.png" \) | shuf -n1)
 
           if [ -z "$WALLPAPER" ]; then
             echo "ERROR: no wallpaper found in ${backgroundsPath}"
@@ -70,7 +74,6 @@
 
           echo "Selected: $WALLPAPER"
 
-          # Update waypaper config so generate-colors picks it up
           CONFIG="''${XDG_CONFIG_HOME:-$HOME/.config}/waypaper/config.ini"
           mkdir -p "$(dirname "$CONFIG")"
           if [ -f "$CONFIG" ]; then
@@ -79,10 +82,7 @@
             printf '[Settings]\nwallpaper = %s\n' "$WALLPAPER" > "$CONFIG"
           fi
 
-          # Set the wallpaper
-          swww img "$WALLPAPER" --transition-type fade --transition-duration 1
-
-          # Regenerate the colorscheme and reload everything
+          awww img "$WALLPAPER" --transition-type fade --transition-duration 1
           generate-colors
 
           echo "random-wallpaper finished at $(date)"
@@ -91,10 +91,13 @@
       };
     in
     {
-      home.packages = with pkgs; [
-        waypaper
-        generate-colors
-        random-wallpaper
-      ];
+      home-manager.users.${username} = {
+        home.packages = with pkgs; [
+          awww
+          waypaper
+          generate-colors
+          random-wallpaper
+        ];
+      };
     };
 }

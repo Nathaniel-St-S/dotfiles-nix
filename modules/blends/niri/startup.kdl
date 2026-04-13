@@ -1,0 +1,18 @@
+spawn-at-startup "awww-daemon"
+
+spawn-at-startup "hypridle"
+
+spawn-at-startup "xwayland-satellite"
+
+spawn-sh-at-startup "cursor-clip --daemon"
+
+spawn-at-startup "udiskie"
+
+spawn-at-startup "generate-colors"
+
+spawn-at-startup "sunsetr"
+
+hotkey-overlay {
+  skip-at-startup
+}
+

@@ -1,10 +1,10 @@
-{ config, ... }:
-let
-  username = config.my.username;
-in
+{ ... }:
 {
-  flake.modules.nixos.nh =
+  flake.nixosModules.nh =
     { config, ... }:
+    let
+      username = config.my.username;
+    in
     {
       programs.nh = {
         enable = true;

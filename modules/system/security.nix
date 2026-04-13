@@ -1,10 +1,8 @@
 { ... }:
 {
-  flake.modules.nixos.security = {
-    # Polkit
+  flake.nixosModules.security = {
     security.polkit.enable = true;
 
-    # :)
     security.sudo.extraConfig = ''
       Defaults insults
     '';

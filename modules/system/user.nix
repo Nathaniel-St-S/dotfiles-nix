@@ -1,14 +1,15 @@
+{ ... }:
 {
-  inputs,
-  config,
-  ...
-}:
-let
-  username = config.my.username;
-in
-{
-  flake.modules.nixos.user =
-    { pkgs, config, ... }:
+  flake.nixosModules.user =
+    {
+      inputs,
+      pkgs,
+      config,
+      ...
+    }:
+    let
+      username = config.my.username;
+    in
     {
 
       age.secrets."${username}-password".file = "${inputs.secrets}/age/${username}.age";

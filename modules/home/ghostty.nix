@@ -1,11 +1,12 @@
 { ... }:
 {
-  flake.modules.homeManager.ghostty =
+  flake.homeManagerModules.ghostty =
     { pkgs, config, ... }:
     {
       home.packages = with pkgs; [
         ghostty
         pywal
+        chafa
       ];
 
       programs.ghostty = {

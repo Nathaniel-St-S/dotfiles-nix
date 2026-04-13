@@ -1,39 +1,53 @@
-{ inputs, ... }:
+{ ... }:
 {
-  flake.modules.nixos.vpn =
+  flake.nixosModules.vpn =
     { pkgs, config, ... }:
     {
-      # age.secrets.protonvpn-wg-key.file =
-      #   "${inputs.secrets}/vpns/proton.age";
-      #
-      # networking.wg-quick.interfaces.protonvpn = {
-      #   address = [ "10.2.0.2/32" "2a07:b944::2:2/128" ];
-      #   dns = [ "10.2.0.1" "2a07:b944::2:1" ];
-      #   privateKeyFile = config.age.secrets.protonvpn-wg-key.path;
-      #
-      #   peers = [{
-      #     publicKey = "+X9DFBhm20MXz/f6H2uoApgNF+ZMmizfUXp0uW2XZiQ=";
-      #     endpoint = "146.70.45.82:51820";
-      #     allowedIPs = [ "0.0.0.0/0" "::/0" ];
-      #     persistentKeepalive = 25;
-      #   }];
-      # };
-      services.mullvad-vpn = {
-        enable = true;
-        package = pkgs.mullvad-vpn;
-      };
-      environment.systemPackages = [ pkgs.mullvad ];
-      networking.nameservers = [
-        "1.1.1.1"
-        "1.0.0.1"
-      ];
-      systemd.services.mullvad-daemon.postStart =
-        let
-          mullvad = config.services.mullvad-vpn.package;
-        in
-        ''
-          while ! ${mullvad}/bin/mullvad status >/dev/null; do sleep 1; done
-          ${mullvad}/bin/mullvad auto-connect set on
+      services.mullvad-vpn.enable = true;
+      services.resolved.enable = true;
+
+      networking.firewall.allowedUDPPorts = [ 41641 ];
+      networking.firewall.checkReversePath = "loose";
+      networking.nftables.enable = true;
+      networking.nftables.checkRuleset = false;
+
+      networking.nftables.tables.mullvad-tailscale = {
+        family = "inet";
+        content = ''
+          chain bypass-out {
+            type route hook output priority -1; policy accept;
+            ip daddr 100.64.0.0/10   ct mark set 0x00000f41 meta mark set 0x6d6f6c65
+            ip daddr 100.100.100.100 ct mark set 0x00000f41 meta mark set 0x6d6f6c65
+            ip6 daddr fd7a:115c::/32 ct mark set 0x00000f41 meta mark set 0x6d6f6c65
+          }
+          chain bypass-in {
+            type filter hook input priority -1; policy accept;
+            ip saddr 100.64.0.0/10   ct mark set 0x00000f41 meta mark set 0x6d6f6c65
+            ip6 saddr fd7a:115c::/32 ct mark set 0x00000f41 meta mark set 0x6d6f6c65
+          }
         '';
+      };
+
+      systemd.services.tailscaled.serviceConfig.ExecStartPost =
+        pkgs.writeShellScript "tailscale-nft-cgroup" ''
+          ${pkgs.nftables}/bin/nft add rule inet mullvad-tailscale bypass-out \
+            socket cgroupv2 level 2 "system.slice/tailscaled.service" \
+            ct mark set 0x00000f41 meta mark set 0x6d6f6c65
+        '';
+
+      systemd.services.tailscaled.after = [ "mullvad-daemon.service" ];
+      systemd.services.tailscaled.wants = [ "mullvad-daemon.service" ];
+      systemd.services.tailscaled.partOf = [ "nftables.service" ];
+
+      systemd.services.mullvad-daemon.postStart = ''
+        while ! ${config.services.mullvad-vpn.package}/bin/mullvad status >/dev/null 2>&1; do sleep 1; done
+        ${config.services.mullvad-vpn.package}/bin/mullvad auto-connect set on
+      '';
+
+      persist.system.directories = [
+        "/etc/mullvad-vpn"
+        "/var/lib/mullvad-vpn"
+        "/var/cache/mullvad-vpn"
+      ];
     };
 }

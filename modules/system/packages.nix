@@ -1,6 +1,6 @@
 { ... }:
 {
-  flake.modules.nixos.packages =
+  flake.nixosModules.packages =
     {
       lib,
       inputs,
@@ -21,7 +21,6 @@
       config = {
         # NUR and Lix
         nixpkgs.overlays = [
-          inputs.nur.overlays.default
           (final: prev: {
             inherit (prev.lixPackageSets.latest)
               nixpkgs-review
@@ -58,7 +57,14 @@
           # Formatters
           nixfmt
           nixfmt-tree
+
+          # (pkgs.mathematica.overrideAttrs (old: {
+          #   src = /home/nathaniels/Downloads/Wolfram_14.3.0_LIN.sh;
+          # }))
         ];
+
+        # my.allowedUnfreePackages = [ "mathematica" ];
+
       };
     };
 }

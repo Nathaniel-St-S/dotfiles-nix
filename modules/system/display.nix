@@ -1,9 +1,8 @@
 { ... }:
 {
-  flake.modules.nixos.display =
+  flake.nixosModules.display =
     { pkgs, ... }:
     {
-
       services.seatd.enable = true;
 
       services.displayManager.sddm = {
@@ -30,5 +29,6 @@
           sddm-theme
           kdePackages.qtmultimedia
         ];
+
     };
 }

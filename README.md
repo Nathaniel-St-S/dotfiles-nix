@@ -5,17 +5,8 @@
 ### Desktop
 ![Desktop](pics/desktop.png)
 
-### Btop
-![Btop](pics/btop.png)
-
-### Terminal & Editor
-![Neovim & Terminal](pics/term_edit.png)
-
-### Rofi & Waybar
-![Rofi & Waybar](pics/rof_way.png)
-
-### Niri Overview
-![Overview](pics/overview.png)
+### Eww Bar & Dashboard
+![Eww Bar & Dashboard](pics/eww_bar_dashboard.png)
 
 ## Table of Contents
 - [Screenshots](#screenshots)
@@ -25,24 +16,25 @@
 - [Usage](#usage)
 
 ## Applications
-I use these apps :O
+I use these apps
 
 ### Core
-- **Shell**: zsh, (nushell for interactive)
+- **Shell**: zsh (nushell for interactive)
 - **Terminal**: ghostty
-- **Multiplexer**: tmux
 - **Editor**: neovim
 - **WM**: niri
 
 ### Desktop Environment
-- **Status Bar**: waybar
-- **Launcher**: rofi
-- **Notifications**: swaync
+- **Bar / Launcher / Dashboard / Notifications**: eww (custom)
 - **Lock Screen**: hyprlock
 - **Idle Daemon**: hypridle
-- **Display Manager**: ly
-- **Wallpaper**: swww
+- **Display Manager**: sddm
+- **Wallpaper**: waypaper + awww
 - **Theming**: pywal
+
+### Apps
+- **Browser**: zen
+- **Music**: spotify + spicetify
 
 ### System
 - **Keyboard Remapping**: keyd
@@ -51,6 +43,13 @@ I use these apps :O
 ---
 
 ## Installation
+
+### **Warning**
+**A lot of this is highly personalized. Do not just clone and install blindly.** \
+**I heavily depend on some private repos, and you WILL be locked out of your system if you use my configs as is.**\
+**I HIGHLY encourage you to set up your own repo for passwords and sudo privileges, and to test thoroughly before a permanent install.**
+**I Also make use of an impermanent system. If you do not know what that is, or it is not something you wish to use, do not import the impermanence flake in your host's module.**
+
 
 If you're using nixos you already know what to do
 
@@ -70,25 +69,65 @@ sudo nixos-rebuild switch --flake ~/dotfiles#<hostname>
 
 ### Adding a New Host
 
-1. Generate hardware config on the target machine:
-```bash
-sudo nixos-generate-config --show-hardware-config > nix/hosts/<hostname>/hardware-configuration.nix
-```
+The flake uses [import tree](https://github.com/vic/import-tree) to import all `*.nix` files under `modules/`.
+Prefix a file with `_` if you don't want it to be imported.
 
-2. Create `nix/hosts/<hostname>/default.nix`:
+1. Generate hardware config on the target machine and wrap it in the flake module format:
 ```nix
-{ ... }: {
-  imports = [ ./hardware-configuration.nix ];
-  networking.hostName = "<hostname>";
+# modules/hosts/<hostname>/hardware.nix
+{ ... }:
+{
+  flake.hardware.<hostname> =
+    { config, lib, pkgs, modulesPath, ... }:
+    {
+      imports = [ (modulesPath + "/installer/scan/not-detected.nix") ];
+      # paste the output of: sudo nixos-generate-config --show-hardware-config
+    };
 }
 ```
 
-3. Register the host in `flake.nix` under `nixosConfigurations`:
+2. Create `modules/hosts/<hostname>/<hostname>.nix`:
 ```nix
-<hostname> = mkHost {
-  hostname = "<hostname>";
-  isLaptop = true; # or false
-};
+{ inputs, self, ... }:
+let
+  username = "<username>";
+  n = self.nixosModules;
+  p = self.profiles;
+in
+{
+  flake.nixosConfigurations.<hostname> = inputs.nixpkgs.lib.nixosSystem {
+    specialArgs = { inherit inputs self; };
+    modules = [
+      self.hardware.<hostname>
+      p.laptop  # Lid switching behaviour and tlp power management
+      p.bin
+      p.graphical
+      p.hmBase
+      {
+        home-manager = {
+          useGlobalPkgs = true;
+          useUserPackages = true;
+          extraSpecialArgs = { inherit inputs; username = username; };
+          sharedModules = [
+            inputs.nix-index-database.homeModules.nix-index
+            inputs.spicetify-nix.homeManagerModules.spicetify
+          ];
+          users.${username} = {
+            home.username = username;
+            home.homeDirectory = "/home/${username}";
+            home.stateVersion = "25.11"; # Or whatever version your Nix is on
+            programs.home-manager.enable = true;
+          };
+        };
+      }
+      {
+        networking.hostName = "<hostname>";
+        my.username = username;
+        system.stateVersion = "25.11"; # Update here as well
+      }
+    ];
+  };
+}
 ```
 
 ---
@@ -102,13 +141,14 @@ sudo nixos-generate-config --show-hardware-config > nix/hosts/<hostname>/hardwar
 waypaper
 # This opens the waypaper GUI
 # On first launch, run generate-colors or random-wallpaper manually to apply the theme:
+# I have a repo of all my wallpapers at https://github.com/Nathaniel-St-S/backgrounds
 generate-colors || random-wallpaper
 ```
 
 ### Customization
 
 #### Keyboard Remapping
-Managed via `keyd` in `nix/modules/system/common.nix`:
+Managed via `keyd`:
 - CapsLock → Escape (tap) / Control (hold)
 - Tab → Meta (hold) / Tab (tap)
 - Shift+Space → Delete
@@ -117,8 +157,8 @@ Managed via `keyd` in `nix/modules/system/common.nix`:
 #### Theming
 Wallpaper changes automatically update all application themes via `generate-colors`, which:
 1. Runs pywal to generate a colorscheme from the wallpaper
-2. Updates colors for waybar, rofi, niri borders, btop, and swaync
-3. Reloads swaync and restarts waybar
+2. Updates colors for eww, niri borders, and ghostty
+3. Reloads eww styles and niri config
 
 ---
 
@@ -126,8 +166,11 @@ Wallpaper changes automatically update all application themes via `generate-colo
 
 ### Rebuilding
 ```bash
-# Apply config (zsh/nushell alias)
+# Rebuild and switch
 switch
+
+# Build without switching
+build
 
 # Test without making it the default boot entry
 test
@@ -138,9 +181,11 @@ rollback
 
 ### Maintenance
 ```bash
-# Garbage collect
-gcollect        # nix-collect-garbage
-gcollectd       # nix-collect-garbage -d (removes all old generations)
+# Garbage collect (keeps last 7 days / 3 generations)
+gcollect
+
+# Garbage collect (removes all old generations)
+gcollectd
 
 # Update flake inputs
 flakeup
@@ -157,8 +202,7 @@ waypaper
 # Manually regenerate colors from the current wallpaper
 generate-colors
 
-# Choose a random wallpaper and apply it's theme
+# Choose a random wallpaper and apply its theme
 # There is a Niri keybind for this, Mod+Alt+w
 random-wallpaper
 ```
-

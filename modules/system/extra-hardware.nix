@@ -1,6 +1,6 @@
 { ... }:
 {
-  config.flake.modules.nixos.extra-hardware = {
+  flake.nixosModules.extraHardware = {
     hardware.enableRedistributableFirmware = true;
   };
 }

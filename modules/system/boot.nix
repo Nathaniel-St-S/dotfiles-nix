@@ -1,6 +1,6 @@
 { ... }:
 {
-  flake.modules.nixos.boot =
+  flake.nixosModules.boot =
     {
       lib,
       config,
@@ -15,17 +15,14 @@
         timeout = lib.mkOption {
           type = lib.types.int;
           default = 10;
-          description = "OS choice timeout timer";
         };
         silent = lib.mkOption {
           type = lib.types.bool;
-          default = true;
-          description = "Suppress kernel and boot messages";
+          default = false;
         };
         plymouth.enable = lib.mkOption {
           type = lib.types.bool;
           default = false;
-          description = "Enable Plymouth splash screen";
         };
         plymouth.theme = lib.mkOption {
           type = lib.types.enum [
@@ -38,7 +35,6 @@
             "rings"
           ];
           default = "lone";
-          description = "Plymouth theme to use";
         };
       };
 

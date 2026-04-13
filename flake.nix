@@ -1,22 +1,12 @@
 {
-  description = "Nixos dotfiles";
-
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
-
-    impermanence.url = "github:nix-community/impermanence";
-
-    import-tree.url = "github:vic/import-tree";
-
-    nur = {
-      url = "github:nix-community/NUR";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
 
     flake-parts = {
       url = "github:hercules-ci/flake-parts";
       inputs.nixpkgs-lib.follows = "nixpkgs";
     };
+    import-tree.url = "github:vic/import-tree";
 
     home-manager = {
       url = "github:nix-community/home-manager";
@@ -27,6 +17,8 @@
       url = "github:nix-community/nixvim";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    impermanence.url = "github:nix-community/impermanence";
 
     nix-index-database = {
       url = "github:nix-community/nix-index-database";
@@ -58,20 +50,6 @@
       url = "git+ssh://git@codeberg.org/Nathaniel-St-S/secrets?ref=master&shallow=1";
       flake = false;
     };
-
-    backgrounds = {
-      url = "git+ssh://git@github.com/Nathaniel-St-S/backgrounds?ref=master&shallow=1";
-      flake = false;
-    };
   };
-
-  outputs =
-    { flake-parts, ... }@inputs:
-    flake-parts.lib.mkFlake { inherit inputs; } {
-      imports = [
-        inputs.flake-parts.flakeModules.modules
-        (inputs.import-tree ./modules)
-      ];
-      systems = [ "x86_64-linux" ];
-    };
+  outputs = inputs: inputs.flake-parts.lib.mkFlake { inherit inputs; } (inputs.import-tree ./modules);
 }
