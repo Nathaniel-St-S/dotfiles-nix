@@ -11,7 +11,6 @@
             tab = "overload(meta, tab)";
           };
           "shift:S" = {
-            space = "delete";
             capslock = "capslock";
           };
           "meta+alt" = {
