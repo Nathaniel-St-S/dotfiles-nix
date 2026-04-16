@@ -135,6 +135,22 @@ window-rule {
   default-column-width { proportion 1.0; }
 }
 
+window-rule {
+  match title="Zen Beta"
+  match app-id=r#"^zen-beta$"#
+  default-column-width { proportion 1.0; }
+}
+
+window-rule {
+  match title="Obsidian"
+  default-column-width { proportion 1.0; }
+}
+
+window-rule {
+  match app-id=r#"^spotify$"#
+  default-column-width { proportion 1.0; }
+}
+
 layer-rule {
   match namespace="^awww-daemon$"
   place-within-backdrop true

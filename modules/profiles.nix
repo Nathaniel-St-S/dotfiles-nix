@@ -72,6 +72,7 @@ in
         n.sioyek
         n.zen
         n.spicetify
+        n.obsidian
       ];
       home-manager.users.${config.my.username}.imports = with hm; [
         gtk
