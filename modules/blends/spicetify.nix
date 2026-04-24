@@ -30,7 +30,7 @@
                 keyboardShortcut
               ];
               theme = spicePkgs.themes.comfy;
-              colorScheme = "Everforest";
+              colorScheme = "Spotify";
             };
         };
     };

@@ -1,16 +1,15 @@
 binds {
 
-  Mod+W              { spawn "eww-popup" "bar"; }
+  Mod+W              { spawn "eww-ctl" "popup" "bar"; }
   Mod+V              { spawn "cursor-clip"; }
-  Mod+N              { spawn "eww-popup" "notification-center"; }
+  Mod+N              { spawn "eww-ctl" "popup" "notification-center"; }
   Mod+S              { spawn "spotify" "--enable-features=UseOzonePlatform,WaylandWindowDecorations" "--ozone-platform=wayland" "%U"; }
-  Mod+Space          { spawn "eww-popup" "launcher"; }
+  Mod+Shift+O        { spawn "obsidian" "--enable-features=UseOzonePlatform,WaylandWindowDecorations" "--ozone-platform=wayland" "%U"; }
   Mod+Return         { spawn "ghostty" "-e" "nu"; }
   Mod+Alt+Return     { spawn "ghostty"; }
-  Mod+Shift+S        { spawn "eww-popup" "scratchpad"; }
+  Mod+Space          { spawn-sh "rofi -show drun || pkill rofi"; }
   Mod+Shift+W        { spawn "waypaper"; }
-  Mod+Shift+N        { spawn "eww-popup" "notes"; }
-  Mod+Shift+B        { spawn "eww-popup" "dashboard"; }
+  Mod+Shift+B        { spawn "eww-ctl" "popup" "dashboard"; }
   Mod+Alt+w          { spawn "random-wallpaper"; }
   Mod+B              { spawn "zen-beta"; }
   Mod+Alt+X          { spawn "hyprlock"; }

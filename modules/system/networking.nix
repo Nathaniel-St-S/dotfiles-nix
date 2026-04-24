@@ -2,7 +2,12 @@
 {
   flake.nixosModules.networking = {
     networking = {
-      networkmanager.enable = true;
+      networkmanager = {
+        enable = true;
+        wifi = {
+          backend = "wpa_supplicant";
+        };
+      };
       firewall = {
         enable = true;
         # allowedTCPPorts = [ 57621 ];

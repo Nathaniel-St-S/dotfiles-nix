@@ -183,7 +183,7 @@
                         " (box :orientation 'v' :space-evenly false :spacing 3 :hexpand true"
                         "   (box :orientation 'h' :space-evenly false :spacing 4"
                         "     (label :class 'notification-app' :text '" + esc(item.app_name) + "' :halign 'start' :hexpand true)"
-                        "     (button :class 'notification-dismiss-btn' :onclick 'eww-notification-dismiss-id " + str(item.notif_id) + "' 'x'))"
+                        "     (button :class 'notification-dismiss-btn' :onclick 'eww-ctl notif dismiss " + str(item.notif_id) + "' 'x'))"
                         "   (label :class 'notification-summary' :text '" + esc(item.summary) + "' :halign 'start' :wrap true :limit-width 40)"
                         "   (label :class 'notification-body' :text '" + esc(item.body) + "' :halign 'start' :wrap true :limit-width 40)))")
 

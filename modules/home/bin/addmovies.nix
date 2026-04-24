@@ -35,13 +35,14 @@
             echo "Processing: $FOLDER_NAME"
             echo "--------------------------------------------"
 
-            if ! ssh "$SERVER" "mkdir -p \"\$REMOTE_DIR/\$FOLDER_NAME\""; then
+            # shellcheck disable=SC2029
+            if ! ssh "$SERVER" "mkdir -p \"$REMOTE_DIR/$FOLDER_NAME\""; then
               echo "❌ ERROR: Failed to create remote directory"
               continue
             fi
 
             if [[ -f "$MOVIE_PATH" ]]; then
-              if rsync -aPvh \
+              if rsync -aPvhs \
                 "$MOVIE_PATH" \
                 "$SERVER:$REMOTE_DIR/$FOLDER_NAME/$FOLDER_NAME.$MOVIE_EXT"; then
                 echo "✓ Movie copied (.$MOVIE_EXT)"
@@ -64,7 +65,7 @@
 
                 TARGET_SUB="''${FOLDER_NAME}''${SUB_SUFFIX}"
 
-                if rsync -aPvh \
+                if rsync -aPvhs \
                   "$SUB_PATH" \
                   "$SERVER:$REMOTE_DIR/$FOLDER_NAME/$TARGET_SUB"; then
                   echo "✓ Subtitle copied: $SUB_FILE"

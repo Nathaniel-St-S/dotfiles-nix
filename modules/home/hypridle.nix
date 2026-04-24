@@ -20,35 +20,30 @@
           };
 
           listener = [
-            # Dim screen after 2.5 min
             {
               timeout = 150;
-              on-timeout = "brightnessctl -s set 10";
-              on-resume = "brightnessctl -r";
+              on-timeout = "touch /tmp/eww-quiet-brightness && brightnessctl -s set 10";
+              on-resume = "touch /tmp/eww-quiet-brightness && brightnessctl -r";
             }
 
-            # Turn off display after 3 min
             {
               timeout = 180;
               on-timeout = "niri msg action power-off-monitors";
               on-resume = "niri msg action power-on-monitors && brightnessctl -r";
             }
 
-            # Kill keyboard backlight after 3 min
             {
               timeout = 180;
-              on-timeout = "brightnessctl -sd rgb:kbd_backlight set 0";
-              on-resume = "brightnessctl -rd rgb:kbd_backlight";
+              on-timeout = "touch /tmp/eww-quiet-brightness && brightnessctl -sd rgb:kbd_backlight set 0";
+              on-resume = "touch /tmp/eww-quiet-brightness && brightnessctl -rd rgb:kbd_backlight";
             }
 
-            # Lock screen after 5 min
             {
               timeout = 300;
               on-timeout = "loginctl lock-session";
               on-resume = ''notify-send "Welcome back"'';
             }
 
-            # Suspend after 10 min
             {
               timeout = 600;
               on-timeout = "systemctl suspend";

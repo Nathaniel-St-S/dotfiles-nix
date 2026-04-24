@@ -11,12 +11,12 @@
         xdg.configFile."eww/bar/eww.yuck".text = /* yuck */ ''
           (defvar eww "eww -c $HOME/.config/eww")
 
-          (defpoll battery          :interval "1s" "eww-battery icon")
-          (defpoll wifi-icon        :interval "1s" "eww-wifi icon")
-          (defpoll notif-icon       :interval "1s" "eww-notif-icon")
-          (defpoll wifi-name        :interval "1s" "eww-wifi name")
+          (defpoll battery          :interval "1s" "eww-ctl battery icon")
+          (defpoll wifi-icon        :interval "1s" "eww-ctl wifi icon")
+          (defpoll notif-icon       :interval "1s" "eww-ctl notif icon")
+          (defpoll wifi-name        :interval "1s" "eww-ctl wifi name")
           (defpoll calendar_day     :interval "10h" "date '+%d'")
-          (defpoll calendar_month   :interval "10h" "eww-calendar")
+          (defpoll calendar_month   :interval "10h" "eww-ctl calendar")
           (defpoll calendar_year    :interval "10h" "date '+%Y'")
 
           (defvar bright false)
@@ -25,7 +25,7 @@
 
           (defwidget launcher []
             (button :class "launcher_icon"
-                    :onclick "eww-popup dashboard"
+                    :onclick "eww-ctl popup dashboard"
                     :tooltip "Dashboard"
                     ""))
 
@@ -37,7 +37,7 @@
 
           (defwidget workspaces []
             (literal :content workspace))
-          (deflisten workspace "eww-workspace")
+          (deflisten workspace "eww-ctl workspace")
 
           (defwidget bat []
             (box :orientation "v" :space-evenly "false"
@@ -48,8 +48,8 @@
 
           (defwidget wifi []
             (box :orientation "v" :tooltip wifi-name
-              (button :onclick "eww-popup wifi"
-                      :onrightclick   "eww-vpn-toggle"
+              (button :onclick "eww-ctl popup wifi"
+                      :onrightclick   "eww-ctl vpn toggle"
                       :class "wifi-icon" wifi-icon)))
 
           (defwidget bright-widget []
@@ -109,7 +109,7 @@
                          :max 101
                          :min 0
                          :onchange "wpctl set-volume @DEFAULT_AUDIO_SINK@ {}%"))
-                (button :onclick "eww-popup audio" :class "volume-icon" volume-icon))))
+                (button :onclick "eww-ctl popup audio" :class "volume-icon" volume-icon))))
 
           (defwidget volume-osd-widget []
             (box :class "volume-osd-container"
@@ -150,24 +150,16 @@
           (defwidget notif-btn []
             (box :class "notif-toggle-box" :orientation "v"
               (button :class    "notif-toggle-btn"
-                      :onclick  "eww-popup notification-center"
-                      :onmiddleclick  "eww-notification-dismiss-all"
-                      :onrightclick "eww-dnd-toggle"
+                      :onclick  "eww-ctl popup notification-center"
+                      :onmiddleclick  "eww-ctl notif dismiss-all"
+                      :onrightclick "eww-ctl notif dnd-toggle"
                       :tooltip  "Notifications"
                       notif-icon)))
 
-          (defwidget notes-btn []
-            (box :class "notes-toggle-box" :orientation "v"
-              (button :class       "notes-toggle-btn"
-                      :onclick     "eww-popup notes"
-                      :onrightclick "eww-popup scratchpad"
-                      :tooltip     "Notes"
-                      "")))
-
           (defwidget bar-time []
             (box :orientation "v" :class "time" :valign "end"
-              (button :onclick "eww-popup calendar" :class "time-hour" hour)
-              (button :onclick "eww-popup calendar" :class "time-min" min)))
+              (button :onclick "eww-ctl popup calendar" :class "time-hour" hour)
+              (button :onclick "eww-ctl popup calendar" :class "time-min" min)))
 
           (defwidget cal []
             (box :class "cal-box" :orientation "v"
@@ -199,7 +191,6 @@
             (box :orientation "v" :space-evenly false :valign "end" :spacing 5
               (control)
               (notif-btn)
-              (notes-btn)
               (bar-time)
               (power-menu)))
 
@@ -242,8 +233,7 @@
           .eww_bar {
             background-color: @background;
             padding: .2rem;
-            border-radius: 10px;
-            margin: 2px;
+            margin: 0px;
           }
 
           .launcher_icon {

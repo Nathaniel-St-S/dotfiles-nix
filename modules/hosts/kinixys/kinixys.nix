@@ -46,6 +46,7 @@ in
             enable = true;
             theme = "lone";
           };
+          kernel = "cachyos";
         };
       }
       {

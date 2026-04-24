@@ -42,7 +42,7 @@ in
     {
       imports = [
         p.base
-        n.laptop
+        n.power
         n.nvim
       ];
     };
@@ -73,6 +73,7 @@ in
         n.zen
         n.spicetify
         n.obsidian
+        n.rofi
       ];
       home-manager.users.${config.my.username}.imports = with hm; [
         gtk

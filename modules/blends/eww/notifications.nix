@@ -8,11 +8,11 @@
         xdg.configFile."eww/notifications/eww.yuck".text = /* yuck */ ''
           (deflisten notification-popup-content
             :initial "(box)"
-            "eww-notification-popup-listen")
+            "eww-ctl notif popup-listen")
 
           (deflisten notification-center-content
             :initial "(label :class 'notification-empty' :text 'No notifications' :halign 'center' :valign 'center')"
-            "eww-notification-center-listen")
+            "eww-ctl notif center-listen")
 
           (defwidget notification-popup-widget []
             (box :class "notification-popup-outer" :orientation "v" :space-evenly false
@@ -23,7 +23,7 @@
               (box :class "notification-center-header" :orientation "h" :space-evenly false :spacing 8
                 (label :class "notification-center-title" :text "  Notifications")
                 (box :hexpand true)
-                (button :class "notification-center-clear" :onclick "eww-notification-dismiss-all" "Clear All")
+                (button :class "notification-center-clear" :onclick "eww-ctl notif dismiss-all" "Clear All")
                 (button :class "notification-center-close" :onclick "eww close notification-center" "x"))
               (scroll :vscroll true :hscroll false :height 520
                 (literal :content notification-center-content))))

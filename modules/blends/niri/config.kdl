@@ -136,8 +136,7 @@ window-rule {
 }
 
 window-rule {
-  match title="Zen Beta"
-  match app-id=r#"^zen-beta$"#
+  match app-id=r#"^zen-beta$"# title=r#"^Zen"#
   default-column-width { proportion 1.0; }
 }
 

@@ -12,43 +12,46 @@
 
           (defpoll NAME  :interval "5m"  :initial "kinixys"    "hostname")
           (defpoll UNAME :interval "5m"  :initial "nathaniels" "whoami")
-          (defpoll ICON  :interval "5s" :initial "" "eww-pfp")
+          (defpoll ICON  :interval "5s" :initial "" "eww-ctl pfp")
 
-          (defpoll ram-usage :interval "1s" :initial "0" "eww-sys-info --mem")
+          (defpoll ram-usage :interval "1s" :initial "0" "eww-ctl sysinfo mem")
 
-          (defpoll day  :interval "1s" :initial "Sunday"   `date "+%A"`)
-          (defpoll date :interval "1s" :initial "00/00/00" `date "+%D"`)
+          (defpoll dotw  :interval "1s" :initial "01"       `date "+%A"`)
+          (defpoll day   :interval "1s" :initial "01"       `date "+%d"`)
+          (defpoll month :interval "1s" :initial "01"       `date "+%m"`)
+          (defpoll year  :interval "1s" :initial "1999"     `date "+%Y"`)
+          (defpoll date  :interval "1s" :initial "00/00/00" `date "+%D"`)
 
-          (defpoll albumart  :interval "5s" :initial ""                "eww-music coverloc")
-          (defpoll title     :interval "5s" :initial "Nothing Playing" "eww-music title")
-          (defpoll artist    :interval "5s" :initial "Offline"         "eww-music artist")
-          (defpoll playpause :interval "5s" :initial ""                "eww-music statusicon")
-          (defpoll songtime  :interval "1s" :initial "0"               "eww-song-duration")
+          (defpoll albumart  :interval "5s" :initial ""                "eww-ctl music coverloc")
+          (defpoll title     :interval "5s" :initial "Nothing Playing" "eww-ctl music title")
+          (defpoll artist    :interval "5s" :initial "Offline"         "eww-ctl music artist")
+          (defpoll playpause :interval "5s" :initial ""                "eww-ctl music statusicon")
+          (defpoll songtime  :interval "1s" :initial "0"               "eww-ctl music duration")
 
-          (defpoll quote_text   :interval "5m" :initial "Loading..." "eww-quotes quote")
-          (defpoll quote_author :interval "5m" :initial "..."        "eww-quotes author")
+          (defpoll quote_text   :interval "5m" :initial "Loading..." "eww-ctl quotes quote")
+          (defpoll quote_author :interval "5m" :initial "..."        "eww-ctl quotes author")
 
-          (defpoll weather-icon    :interval "10m" :initial ""             "eww-weather --icon")
-          (defpoll weather-city    :interval "10m" :initial "New York"     "eww-weather --city")
-          (defpoll weather-country :interval "10m" :initial "US"           "eww-weather --country")
-          (defpoll weather-hex     :interval "10m" :initial "#A9B1D6"      "eww-weather --hex")
-          (defpoll temperature     :interval "10m" :initial "N/A"          "eww-weather --temp")
-          (defpoll weather-stat    :interval "10m" :initial "Loading..."   "eww-weather --stat")
+          (defpoll weather-icon    :interval "10m" :initial ""             "eww-ctl weather icon")
+          (defpoll weather-city    :interval "10m" :initial "New York"     "eww-ctl weather city")
+          (defpoll weather-country :interval "10m" :initial "US"           "eww-ctl weather country")
+          (defpoll weather-hex     :interval "10m" :initial "#A9B1D6"      "eww-ctl weather hex")
+          (defpoll temperature     :interval "10m" :initial "N/A"          "eww-ctl weather temp")
+          (defpoll weather-stat    :interval "10m" :initial "Loading..."   "eww-ctl weather stat")
 
-          (defpoll todo                  :interval "10s"                   "eww-todo adaptive")
-          (defpoll todo-num              :interval "10s"                   "eww-todo adaptivenum")
-          (defpoll todo-total            :interval "10s" :initial "0"      "eww-todo totnum")
-          (defpoll todo-apri             :interval "10s"                   "eww-todo apri")
-          (defpoll todo-apri-num         :interval "10s" :initial "0"      "eww-todo aprinum")
-          (defpoll otherpri              :interval "10s"                   "eww-todo otherpri")
-          (defpoll otherprinum           :interval "10s" :initial "0"      "eww-todo otherprinum")
-          (defpoll next_appointment      :interval "1m"  :initial "None"   "eww-todo appoint")
-          (defpoll next_appointment_time :interval "1m"  :initial ""       "eww-todo appoint-time")
+          (defpoll todo                  :interval "10s"                   "eww-ctl todo adaptive")
+          (defpoll todo-num              :interval "10s"                   "eww-ctl todo adaptivenum")
+          (defpoll todo-total            :interval "10s" :initial "0"      "eww-ctl todo totnum")
+          (defpoll todo-apri             :interval "10s"                   "eww-ctl todo apri")
+          (defpoll todo-apri-num         :interval "10s" :initial "0"      "eww-ctl todo aprinum")
+          (defpoll otherpri              :interval "10s"                   "eww-ctl todo otherpri")
+          (defpoll otherprinum           :interval "10s" :initial "0"      "eww-ctl todo otherprinum")
+          (defpoll next_appointment      :interval "1m"  :initial "..."    "eww-ctl todo appoint")
+          (defpoll next_appointment_time :interval "1m"  :initial "..."    "eww-ctl todo appoint-time")
 
-          (defpoll uptime     :interval "60s" :initial "0m"    "eww-task up")
-          (defpoll cpuavg     :interval "60s" :initial "0%"    "eww-task cpuavg")
-          (defpoll disk-usage :interval "1h"  :initial "N/A"   "eww-task disk")
-          (defpoll mem-usage  :interval "30s" :initial "0 / 0" "eww-task mem")
+          (defpoll uptime     :interval "60s" :initial "0m"    "eww-ctl task up")
+          (defpoll cpuavg     :interval "60s" :initial "0%"    "eww-ctl task cpuavg")
+          (defpoll disk-usage :interval "1h"  :initial "N/A"   "eww-ctl task disk")
+          (defpoll mem-usage  :interval "30s" :initial "0 / 0" "eww-ctl task mem")
 
           (defwidget profile []
               (box :orientation "v"
@@ -172,7 +175,15 @@
           			:space-evenly "false"
           			:halign "center"
           	(label	:class "day"
-          			:text "''${date}"))
+          			:text "''${day}")
+          	(label	:class "left-seperator-date"
+          			:text "/")
+            (label  :class "month"
+                :text "''${month}")
+          	(label	:class "right-seperator-date"
+          			:text "/")
+            (label  :class "year"
+                :text "''${year}"))
           	)
           )
 
@@ -198,9 +209,9 @@
           		 	:space-evenly "false"
           			:halign "center"
           			:spacing 35
-          			(button :class "btn_prev" :onclick "eww-music previous" "󰙤")
-          			(button :class "btn_play" :onclick "eww-music toggle" playpause)
-          			(button :class "btn_next" :onclick "eww-music next" "󰙢"))
+          			(button :class "btn_prev" :onclick "eww-ctl music previous" "󰙤")
+          			(button :class "btn_play" :onclick "eww-ctl music toggle" playpause)
+          			(button :class "btn_next" :onclick "eww-ctl music next" "󰙢"))
           	(box    :orientation "h"
           			:class "metric-player"
           			:space-evenly "false"
@@ -242,19 +253,19 @@
           			:space-evenly "false"
           			:spacing 12
           	(button :class "app-zen-browser"
-          			:onclick "eww-open-apps --zen-browser" "")
+          			:onclick "eww-ctl open zen-browser" "")
           	(button :class "app-codeberg"
-          			:onclick "eww-open-apps --codeberg" "")
-          	(button :class "app-whatsapp"
-          			:onclick "eww-open-apps --whatsapp" "󰖣")
+          			:onclick "eww-ctl open codeberg" "")
+          	(button :class "app-obsidian"
+          			:onclick "eww-ctl open obsidian" "󰚸")
           	(button :class "app-nvim"
-          			:onclick "eww-open-apps --nvim" "")
+          			:onclick "eww-ctl open nvim" "")
           	(button :class "app-terminal"
-          			:onclick "eww-open-apps --terminal" "")
+          			:onclick "eww-ctl open terminal" "")
           	(button :class "app-github"
-          			:onclick "eww-open-apps --github" "")
+          			:onclick "eww-ctl open github" "")
           	(button :class "app-spotify"
-          			:onclick "eww-open-apps --spotify" "")
+          			:onclick "eww-ctl open spotify" "")
           	)
           )
 
@@ -265,8 +276,8 @@
           		 	:halign "center"
           	(box 	:orientation "v"
           		 	:space-evenly "false"
-          	(label 	:class "weather-day"
-          			:text "''${day}")
+          	(label 	:class "weather-dotw"
+          			:text "''${dotw}")
           	(box 	:class "weather-icon"
           		 	:style "color: ''${weather-hex != ''' ? weather-hex : '#A9B1D6'}" {weather-icon}))
           	(box 	:orientation "v"
@@ -463,8 +474,11 @@
               margin-top: -5px;
           }
 
-          .dashboard .day {
-              padding: .5rem;
+          .dashboard .day,
+          .dashboard .left-seperator-date,
+          .dashboard .month,
+          .dashboard .right-seperator-date,
+          .dashboard .year {
               font-family: Comic Mono;
               font-size: 1.2em;
           }
@@ -604,7 +618,7 @@
 
           .dashboard .app-zen-browser,
           .dashboard .app-codeberg,
-          .dashboard .app-whatsapp,
+          .dashboard .app-obsidian,
           .dashboard .app-github,
           .dashboard .app-nvim,
           .dashboard .app-terminal,
@@ -622,7 +636,7 @@
           .dashboard .app-nvim,
           .dashboard .app-terminal,
           .dashboard .app-codeberg,
-          .dashboard .app-whatsapp,
+          .dashboard .app-obsidian,
           .dashboard .app-github,
           .dashboard .app-spotify {
               font-family: "Maple Mono NF CN";
@@ -639,7 +653,7 @@
               padding: 2rem;
           }
 
-          .dashboard .weather-day {
+          .dashboard .weather-dotw {
               font-family: Comic Mono;
               font-weight: bold;
               font-size: 1.6em;

@@ -14,7 +14,6 @@
         allowedUnfreePackages = lib.mkOption {
           type = lib.types.listOf lib.types.str;
           default = [ ];
-          description = "Unfree packages to allow when allowUnfree is false.";
         };
       };
 
@@ -29,6 +28,7 @@
               colmena
               ;
           })
+          inputs.nix-cachyos-kernel.overlays.pinned
         ];
         nix.package = pkgs.lixPackageSets.latest.lix;
 

@@ -26,7 +26,7 @@
           expandtab = true;
           smartindent = true;
           autoindent = true;
-          foldmethod = "manual";
+          foldmethod = "expr";
           foldlevel = 0;
           ignorecase = true;
           smartcase = true;
@@ -61,7 +61,7 @@
         programs.nixvim.extraConfigLua = /* lua */ ''
           vim.opt.shell = vim.env.SHELL or "/bin/sh"
           vim.opt.bomb  = false
-          vim.opt.iskeyword:append("-")
+          -- vim.opt.iskeyword:append("-")
           vim.opt.path:append("**")
 
           vim.diagnostic.config({

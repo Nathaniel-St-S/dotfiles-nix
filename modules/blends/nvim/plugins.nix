@@ -7,7 +7,7 @@
     in
     {
       home-manager.users.${username} =
-        { pkgs, ... }:
+        { ... }:
         {
           programs.nixvim.plugins = {
             lsp = {
@@ -20,50 +20,20 @@
                 lua_ls.enable = true;
                 marksman.enable = true;
                 zls.enable = true;
-
-                cssls = {
-                  enable = true;
-                  package = null;
-                };
-                emmet_language_server = {
-                  enable = true;
-                  package = null;
-                };
-                html = {
-                  enable = true;
-                  package = null;
-                };
-                jsonls = {
-                  enable = true;
-                  package = null;
-                };
-                pyright = {
-                  enable = true;
-                  package = null;
-                };
-                ts_ls = {
-                  enable = true;
-                  package = null;
-                };
-                eslint = {
-                  enable = true;
-                  package = null;
-                };
-                elmls = {
-                  enable = true;
-                  package = null;
-                };
-                gopls = {
-                  enable = true;
-                  package = null;
-                };
-
-                rust_analyzer = {
-                  enable = true;
-                  package = null;
-                  installCargo = false;
-                  installRustc = false;
-                };
+                pyright.enable = true;
+                # cssls.enable = true;
+                # emmet_language_server.enable = true;
+                # html.enable = true;
+                # jsonls.enable = true;
+                # ts_ls.enable = true;
+                # eslint.enable = true;
+                # elmls.enable = true;
+                # gopls.enable = true;
+                # rust_analyzer = {
+                #   enable = true;
+                #   installCargo = true;
+                #   installRustc = true;
+                # };
               };
             };
 
@@ -236,26 +206,11 @@
 
             treesitter = {
               enable = true;
+              nixvimInjections = true;
+              folding.enable = true;
               settings = {
                 highlight.enable = true;
                 indent.enable = true;
-              };
-              grammarPackages = pkgs.vimPlugins.nvim-treesitter.allGrammars;
-            };
-
-            treesitter-textobjects = {
-              enable = true;
-              settings = {
-                move.set_jumps = true;
-                select = {
-                  lookahead = true;
-                  selection_modes = {
-                    "@parameter.outer" = "v";
-                    "@function.outer" = "V";
-                    "@class.outer" = "<c-v>";
-                  };
-                  include_surrounding_whitespace = true;
-                };
               };
             };
 
@@ -318,11 +273,11 @@
               };
             };
 
-            mini = {
+            mini-indentscope = {
               enable = true;
-              modules.indentscope = {
+              settings = {
                 symbol = "│";
-                try_as_border = true;
+                options.try_as_border = true;
               };
             };
 
@@ -353,32 +308,6 @@
             vim.api.nvim_set_hl(0, "BlinkCmpSel", { bold = true, italic = true })
             vim.api.nvim_set_hl(0, "BlinkCmpSignatureHelpActiveParameter",
               { bold = true, italic = true, underdotted = true })
-
-            vim.api.nvim_create_autocmd("FileType", {
-              callback = function(event)
-                local ok, _ = pcall(vim.treesitter.start, event.buf)
-                if not ok then return end
-                vim.bo[event.buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
-              end,
-            })
-
-            vim.filetype.add({ extension = { rasi = "rasi", yuck = "yuck" } })
-            vim.treesitter.language.register("markdown", "mdx")
-
-            local move = require("nvim-treesitter-textobjects.move")
-            local sel  = require("nvim-treesitter-textobjects.select")
-
-            vim.keymap.set({ "n", "x", "o" }, "[f", function() move.goto_previous_start("@function.outer", "textobjects") end)
-            vim.keymap.set({ "n", "x", "o" }, "]f", function() move.goto_next_start("@function.outer",    "textobjects") end)
-            vim.keymap.set({ "n", "x", "o" }, "[F", function() move.goto_previous_end("@function.outer",  "textobjects") end)
-            vim.keymap.set({ "n", "x", "o" }, "[[", function() move.goto_previous_start("@class.outer",   "textobjects") end)
-            vim.keymap.set({ "n", "x", "o" }, "][", function() move.goto_next_start("@class.outer",       "textobjects") end)
-
-            vim.keymap.set({ "x", "o" }, "af", function() sel.select_textobject("@function.outer", "textobjects") end)
-            vim.keymap.set({ "x", "o" }, "if", function() sel.select_textobject("@function.inner", "textobjects") end)
-            vim.keymap.set({ "x", "o" }, "ac", function() sel.select_textobject("@class.outer",    "textobjects") end)
-            vim.keymap.set({ "x", "o" }, "ic", function() sel.select_textobject("@class.inner",    "textobjects") end)
-            vim.keymap.set({ "x", "o" }, "as", function() sel.select_textobject("@local.scope",    "textobjects") end)
 
             vim.api.nvim_create_autocmd("FileType", {
               pattern  = { "nix", "markdown" },

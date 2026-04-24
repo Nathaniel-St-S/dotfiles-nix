@@ -3,8 +3,8 @@
   flake.nixosModules.boot =
     {
       lib,
-      config,
       pkgs,
+      config,
       ...
     }:
     let
@@ -36,6 +36,15 @@
           ];
           default = "lone";
         };
+        kernel = lib.mkOption {
+          type = lib.types.enum [
+            "default"
+            "zen"
+            "xanmod"
+            "cachyos"
+          ];
+          default = "default";
+        };
       };
 
       config.boot = {
@@ -55,7 +64,14 @@
           ];
         };
 
-        kernelPackages = pkgs.linuxPackages_latest;
+        kernelPackages =
+          {
+            default = pkgs.linuxPackages_latest;
+            zen = pkgs.linuxPackages_zen;
+            xanmod = pkgs.linuxPackages_xanmod_latest;
+            cachyos = pkgs.cachyosKernels.linuxPackages-cachyos-latest;
+          }
+          .${cfg.kernel};
       }
       // lib.optionalAttrs cfg.silent {
         consoleLogLevel = 3;
