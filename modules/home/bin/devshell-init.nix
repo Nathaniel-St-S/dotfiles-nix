@@ -31,7 +31,7 @@
           fi
 
           if $template && $git; then
-            echo "Please choose between local template or rempte"
+            echo "Please choose between local template or remote"
             exit 1
           fi
 

@@ -160,13 +160,13 @@
         cp ${
           pkgs.fetchurl {
             url = "https://github.com/zsviczian/obsidian-excalidraw-plugin/releases/download/2.22.0/main.js";
-            hash = "sha256-f7M56c+f2+WoAforirhbNmtbN3f70ZPLyHKLwncR0SU=";
+            hash = "sha256-j31dxTgigCCAWiVduWFbov24KpwOYIHxs37nwnUKs34=";
           }
         } "$out/main.js"
         cp ${
           pkgs.fetchurl {
             url = "https://github.com/zsviczian/obsidian-excalidraw-plugin/releases/download/2.22.0/manifest.json";
-            hash = "sha256-8+lYEzhkhRK6oS1bRYSQ9/02eRj3vba9hhcc5Xvn0Is=";
+            hash = "sha256-5HiL0AyYkPYsk51RZ27S6qOSdIpzjyktR3Id9v4QBVM=";
           }
         } "$out/manifest.json"
         cp ${
@@ -262,9 +262,10 @@
     {
       my.allowedUnfreePackages = [ "obsidian" ];
 
-      persist.home.directories = [ ".config/obsidian" ];
-
       home-manager.users.${username} = {
+
+      home.persistence."/persist".directories = [ ".config/obsidian" ];
+
         programs.obsidian = {
           enable = true;
           package = pkgs.symlinkJoin {
@@ -313,11 +314,11 @@
                   hideScroll = true;
                 };
               }
-              { pkg = obsidianExcalidraw; }
-              { pkg = obsidianTasks; }
-              { pkg = obsidianTypst; }
+              # { pkg = obsidianExcalidraw; }
+              # { pkg = obsidianTasks; }
+              # { pkg = obsidianTypst; }
               { pkg = obsidianAdvancedTables; }
-              { pkg = obsidianFullCalendar; }
+              # { pkg = obsidianFullCalendar; }
               # { pkg = obsidianEmojiToolbar; }
               { pkg = obsidianHomepage; }
               # { pkg = obsidianCalendar; }

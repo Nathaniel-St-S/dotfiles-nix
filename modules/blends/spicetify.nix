@@ -9,14 +9,14 @@
 
       my.allowedUnfreePackages = [ "spotify" ];
 
-      persist.home.directories = [
-        ".config/spotify"
-        ".cache/spotify"
-      ];
-
       home-manager.users.${username} =
         { pkgs, ... }:
         {
+          home.persistence."/persist".directories = [
+            ".config/spotify"
+            ".cache/spotify"
+          ];
+
           programs.spicetify =
             let
               spicePkgs = inputs.spicetify-nix.legacyPackages.${pkgs.stdenv.hostPlatform.system};

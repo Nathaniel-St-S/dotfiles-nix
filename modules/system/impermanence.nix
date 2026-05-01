@@ -30,8 +30,7 @@
           "/var/lib/systemd/backlight"
           "/var/lib/systemd/coredump"
           "/var/log"
-        ]
-        ++ config.persist.system.directories;
+        ];
 
         files = [
           "/etc/machine-id"
@@ -39,8 +38,7 @@
           "/etc/ssh/ssh_host_ed25519_key.pub"
           "/etc/ssh/ssh_host_rsa_key"
           "/etc/ssh/ssh_host_rsa_key.pub"
-        ]
-        ++ config.persist.system.files;
+        ];
 
         users.${username} = {
           directories = [
@@ -48,6 +46,7 @@
             "Downloads"
             "Documents"
             "Pictures"
+            "Projects"
             {
               directory = ".ssh";
               mode = "0700";
@@ -61,10 +60,9 @@
             ".cache/racket"
             ".cache/wal"
             ".cache/awww"
-          ]
-          ++ config.persist.home.directories;
+          ];
 
-          files = config.persist.home.files;
+          files = [ ];
         };
       };
     };

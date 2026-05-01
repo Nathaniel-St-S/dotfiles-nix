@@ -625,7 +625,7 @@ let
             window = args.window
 
             if window == "wifi":
-                popen("ghostty", "--class=popup.term", "-e", "nmtui"); return
+                popen("kitty", "--class=popup-term", "-e", "nmtui"); return
 
             if window == "audio":
                 popen("pwvucontrol"); return
@@ -647,8 +647,8 @@ let
             if   app == "zen-browser": popen("zen-beta")
             elif app == "github":      popen("xdg-open", "https://github.com")
             elif app == "codeberg":    popen("xdg-open", "https://codeberg.org")
-            elif app == "nvim":        popen("ghostty", "-e", "nvim")
-            elif app == "terminal":    popen("ghostty")
+            elif app == "nvim":        popen("kitty", "-e", "nvim")
+            elif app == "terminal":    popen("kitty")
             elif app == "obsidian":    popen("obsidian",
                                             "--enable-features=UseOzonePlatform,WaylandWindowDecorations",
                                             "--ozone-platform=wayland", "%U")
@@ -738,9 +738,8 @@ in
 {
   flake.nixosModules.eww =
     {
-      pkgs,
-      config,
       inputs,
+      config,
       ...
     }:
     let
@@ -752,10 +751,6 @@ in
         owner = username;
       };
 
-      environment.systemPackages = with pkgs; [ procps ];
-
-      colors.onReload = [ "eww-ctl colors generate" ];
-
       home-manager.users.${username} =
         { pkgs, ... }:
         let
@@ -765,6 +760,7 @@ in
           home.packages = with pkgs; [
             eww-ctl
             eww
+            procps
             pwvucontrol
             playerctl
             brightnessctl
@@ -777,6 +773,8 @@ in
             curl
             ffmpeg-headless
           ];
+
+          colors.onReload = [ "eww-ctl colors generate" ];
 
           xdg.configFile = {
             "eww/eww.yuck".text = /* yuck */ ''

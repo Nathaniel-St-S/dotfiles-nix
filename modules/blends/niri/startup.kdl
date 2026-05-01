@@ -1,12 +1,10 @@
 spawn-at-startup "sunsetr"
-spawn-at-startup "udiskie"
 spawn-at-startup "hypridle"
 spawn-at-startup "awww-daemon"
-spawn-sh-at-startup "eww daemon"
 spawn-at-startup "generate-colors"
+spawn-sh-at-startup "clipse -listen"
+spawn-sh-at-startup "eww daemon"
 spawn-sh-at-startup "eww open bar"
-spawn-at-startup "xwayland-satellite"
-spawn-sh-at-startup "cursor-clip --daemon"
 hotkey-overlay {
   skip-at-startup
 }

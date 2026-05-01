@@ -7,37 +7,11 @@
     in
     {
       programs.niri.enable = true;
-      services.seatd.enable = true;
       services.udisks2.enable = true;
-
-      persist.home.files = [ ".config/niri/colors.kdl" ];
-      colors.onReload = [ "niri-generate-colors" ];
 
       home-manager.users.${username} =
         { pkgs, ... }:
         let
-          cursor-clip = pkgs.rustPlatform.buildRustPackage {
-            pname = "cursor-clip";
-            version = "unstable-2025-03-24";
-            src = pkgs.fetchFromGitHub {
-              owner = "Sirulex";
-              repo = "cursor-clip";
-              rev = "8efff31d78744bcff67c0dafc63601b32af3a6c6";
-              hash = "sha256-yrqp0lqFtoWEb7FVIAJ6I3Edc4M8h3gSIoJT7ti2hKM=";
-            };
-            cargoHash = "sha256-nIbrapOUcTsHSn1nxEZtzSdDzPzIVuslri7Va94slOE=";
-            nativeBuildInputs = with pkgs; [
-              pkg-config
-              wrapGAppsHook4
-            ];
-            buildInputs = with pkgs; [
-              gtk4
-              libadwaita
-              gtk4-layer-shell
-              glib
-            ];
-          };
-
           niri-generate-colors = pkgs.writeShellScriptBin "niri-generate-colors" ''
             set -euo pipefail
             log=/tmp/niri-colors.log
@@ -70,7 +44,7 @@
         {
           home.packages = with pkgs; [
             wl-clipboard
-            cursor-clip
+            clipse
             awww
             udiskie
             xwayland-satellite
@@ -81,11 +55,18 @@
             niri-generate-colors
           ];
 
+          services.udiskie.enable = true;
+
+          home.persistence."/persist".files = [ ".config/niri/colors.kdl" ];
+          colors.onReload = [ "niri-generate-colors" ];
+
           home.file = {
             ".config/niri/config.kdl".source = ./config.kdl;
             ".config/niri/binds.kdl".source = ./binds.kdl;
             ".config/niri/outputs.kdl".source = ./outputs.kdl;
             ".config/niri/startup.kdl".source = ./startup.kdl;
+            ".config/niri/animations.kdl".source = ./animations.kdl;
+            ".config/niri/rules.kdl".source = ./rules.kdl;
           };
         };
     };

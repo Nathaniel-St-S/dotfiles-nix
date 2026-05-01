@@ -96,8 +96,10 @@
                 fi
                 if [ -s "$coverfile" ]; then
                   cp "$coverfile" ${hyprlock-mpris-img}
+                  echo ${hyprlock-mpris-img}
                 else
                   echo "dead" > ${hyprlock-mpris-img}
+                  echo ${hyprlock-mpris-img}
                 fi
               fi
               ;;
@@ -234,7 +236,7 @@
               text = ''cmd[update:1000] echo -e "$(date +"%H")"'';
               color = "rgba(FFFFFFDD)";
               font_size = 130;
-              font_family = "Maple Mono NF CN";
+              font_family = "Pacifico Regular Bold";
               position = "0, -240";
               halign = "center";
               valign = "top";
@@ -246,7 +248,7 @@
               text = ''cmd[update:1000] echo -e "$(date +"%M")"'';
               color = "rgba(FFFFFFDD)";
               font_size = 130;
-              font_family = "Maple Mono NF CN";
+              font_family = "Pacifico Regular Bold";
               position = "0, -400";
               halign = "center";
               valign = "top";

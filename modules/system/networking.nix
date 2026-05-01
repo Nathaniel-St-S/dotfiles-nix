@@ -16,7 +16,7 @@
     };
     services.tailscale.enable = true;
 
-    persist.system.directories = [
+    environment.persistence."/persist".directories = [
       "/var/lib/tailscale"
       "/etc/NetworkManager/system-connections"
     ];

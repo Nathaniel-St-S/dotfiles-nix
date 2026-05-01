@@ -43,7 +43,6 @@ in
       imports = [
         p.base
         n.power
-        n.nvim
       ];
     };
 
@@ -51,36 +50,38 @@ in
     { config, ... }:
     {
       imports = with n; [
-        zsh
-        nushell
-        zoxide
         nh
       ];
       home-manager.users.${config.my.username}.imports = with hm; [
+        zsh
         oh-my-posh
         nix-index
+        zoxide
+        nushell
+        nvim
       ];
     };
 
   flake.profiles.graphical =
     { config, ... }:
     {
-      imports =  [
+      imports = [
         p.shell
         n.niri
         n.eww
-        n.sioyek
-        n.zen
-        n.spicetify
-        n.obsidian
-        n.rofi
+        # n.obsidian
+        # n.spicetify
       ];
       home-manager.users.${config.my.username}.imports = with hm; [
         gtk
-        ghostty
+        kitty
         hypridle
         hyprlock
         sunsetr
+        sioyek
+        clipse
+        rofi
+        zen
       ];
     };
 
@@ -89,13 +90,13 @@ in
     {
       imports = with n; [
         addbooks
-        colors
       ];
       home-manager.users.${config.my.username}.imports = with hm; [
         addmovies
         addmusic
         devshell-init
         sysinfo
+        colors
       ];
     };
 

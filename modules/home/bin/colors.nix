@@ -1,14 +1,14 @@
 { ... }:
 {
-  flake.nixosModules.colors =
+  flake.homeManagerModules.colors =
     {
       config,
       lib,
       pkgs,
+      username,
       ...
     }:
     let
-      username = config.my.username;
       backgroundsPath = "/home/${username}/Pictures/Wallpapers";
       reloadCommands = lib.concatStringsSep "\n" config.colors.onReload;
 
@@ -91,13 +91,11 @@
       };
     in
     {
-      home-manager.users.${username} = {
-        home.packages = with pkgs; [
-          awww
-          waypaper
-          generate-colors
-          random-wallpaper
-        ];
-      };
+      home.packages = with pkgs; [
+        awww
+        waypaper
+        generate-colors
+        random-wallpaper
+      ];
     };
 }

@@ -12,6 +12,13 @@
     in
     {
 
+      programs.zsh = {
+        enable = true;
+        shellInit = ''
+          export ZDOTDIR="$HOME/.config/zsh"
+        '';
+      };
+
       age.secrets."${username}-password".file = "${inputs.secrets}/age/${username}.age";
 
       users.users.${username} = {

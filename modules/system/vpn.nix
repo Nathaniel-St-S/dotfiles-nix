@@ -44,7 +44,7 @@
         ${config.services.mullvad-vpn.package}/bin/mullvad auto-connect set on
       '';
 
-      persist.system.directories = [
+      environment.persistence."/persist".directories = [
         "/etc/mullvad-vpn"
         "/var/lib/mullvad-vpn"
         "/var/cache/mullvad-vpn"

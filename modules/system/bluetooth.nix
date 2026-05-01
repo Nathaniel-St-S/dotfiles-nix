@@ -7,7 +7,7 @@
     };
     services.blueman.enable = true;
 
-    persist.system.directories = [
+    environment.persistence."/persist".directories = [
       "/var/lib/bluetooth"
     ];
   };
