@@ -10,6 +10,8 @@
         fzf
         bat
         tree
+        ripgrep
+        fd
       ];
 
       home.persistence."/persist".files = [ ".config/zsh/.zsh_history" ];
@@ -96,7 +98,7 @@
         gb = "git branch";
         gi = "git init";
         gw = "git switch";
-        go = "git checkout";
+        gco = "git checkout";
 
         x = "exit";
         halt = "sudo halt";

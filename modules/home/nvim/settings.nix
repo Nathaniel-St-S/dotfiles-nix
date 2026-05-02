@@ -139,12 +139,12 @@
           vim.opt_local.spell     = true
         end,
       })
-      vim.api.nvim_create_autocmd("FileType", {
-        pattern  = "typst",
-        callback = function()
-          vim.keymap.set("i", "$", "$$<Left>", { buffer = true })
-        end,
-      })
+      -- vim.api.nvim_create_autocmd("FileType", {
+      --   pattern  = "typst",
+      --   callback = function()
+      --     vim.keymap.set("i", "$", "$$<Left>", { buffer = true })
+      --   end,
+      -- })
     '';
   };
 }

@@ -124,7 +124,7 @@
           gb = "git branch";
           gi = "git init";
           gw = "git switch";
-          go = "git checkout";
+          gco = "git checkout";
         };
 
         extraConfig = /* nu */ ''

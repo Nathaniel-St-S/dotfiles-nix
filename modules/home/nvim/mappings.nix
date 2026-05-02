@@ -220,12 +220,6 @@
 
         {
           mode = "n";
-          key = "<leader>I";
-          action = ":LspInfo<CR>";
-          options = o;
-        }
-        {
-          mode = "n";
           key = "<leader>f";
           action = ":lua vim.lsp.buf.format({ async = true })<CR>";
           options = o;
@@ -474,6 +468,75 @@
           action = ":MarkdownPreviewStop<CR>";
           options = o;
         }
+
+        {
+          mode = "n";
+          key = "<leader>dc";
+          action = ":lua require('dap').continue()<CR>";
+          options = o;
+        }
+        {
+          mode = "n";
+          key = "<leader>ds";
+          action = ":lua require('dap').step_over()<CR>";
+          options = o;
+        }
+        {
+          mode = "n";
+          key = "<leader>di";
+          action = ":lua require('dap').step_into()<CR>";
+          options = o;
+        }
+        {
+          mode = "n";
+          key = "<leader>do";
+          action = ":lua require('dap').step_out()<CR>";
+          options = o;
+        }
+        {
+          mode = "n";
+          key = "<leader>dt";
+          action = ":lua require('dap').terminate()<CR>";
+          options = o;
+        }
+        {
+          mode = "n";
+          key = "<leader>dr";
+          action = ":lua require('dap').repl.open()<CR>";
+          options = o;
+        }
+        {
+          mode = "n";
+          key = "<leader>dl";
+          action = ":lua require('dap').run_last()<CR>";
+          options = o;
+        }
+
+        {
+          mode = "n";
+          key = "<leader>db";
+          action = ":lua require('dap').toggle_breakpoint()<CR>";
+          options = o;
+        }
+        {
+          mode = "n";
+          key = "<leader>dB";
+          action = ":lua require('dap').set_breakpoint(vim.fn.input('Condition: '))<CR>";
+          options = o;
+        }
+
+        {
+          mode = "n";
+          key = "<leader>du";
+          action = ":lua require('dapui').toggle()<CR>";
+          options = o;
+        }
+        {
+          mode = "n";
+          key = "<leader>de";
+          action = ":lua require('dapui').eval()<CR>";
+          options = o;
+        }
       ];
 
     programs.nixvim.extraConfigLua = /* lua */ ''
@@ -494,6 +557,12 @@
         map("n", "[n" .. item.key, function() vim.fn.search([[\<]] .. item.tag .. [[\>]], "bW") end, opts)
         map("n", "]n" .. item.key, function() vim.fn.search([[\<]] .. item.tag .. [[\>]], "W")  end, opts)
       end
+
+      local dap, dapui = require("dap"), require("dapui")
+      dapui.setup()
+      dap.listeners.after.event_initialized["dapui_config"] = function() dapui.open() end
+      dap.listeners.before.event_terminated["dapui_config"] = function() dapui.close() end
+      dap.listeners.before.event_exited["dapui_config"]     = function() dapui.close() end
 
       map("n", "<leader>sr", function()
         vim.cmd("w")

@@ -28,7 +28,6 @@ in
           };
           sharedModules = [
             inputs.nix-index-database.homeModules.nix-index
-            inputs.spicetify-nix.homeManagerModules.spicetify
           ];
           users.${username} = {
             home.username = username;

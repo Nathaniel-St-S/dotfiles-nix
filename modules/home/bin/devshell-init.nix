@@ -19,16 +19,11 @@
 
           for arg in "$@"; do
             case "$arg" in
-              --template|--temp|-t) template=true ;;
-              --use-git|--git|-g) git=true ;;
+              template|--template|--temp|-t) template=true ;;
+              git|--use-git|--git|-g) git=true ;;
               *) name="$arg" ;;
             esac
           done
-
-          if [ -z "$name" ]; then
-            echo "No flake defined"
-            exit 1
-          fi
 
           if $template && $git; then
             echo "Please choose between local template or remote"
@@ -37,6 +32,9 @@
 
           if [ -f "./flake.nix" ]; then
             flake=".#$name"
+          elif [ -z "$name" ]; then
+            echo "No flake defined"
+            exit 1
           elif $git; then
             flake="github:the-nix-way/dev-templates#$name"
           else

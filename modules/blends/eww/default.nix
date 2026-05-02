@@ -5,7 +5,7 @@ let
     let
       quotes-json = pkgs.writeText "eww-quotes.json" (builtins.readFile ./assets/quotes.json);
 
-      python-script = pkgs.writeText "python-script.py" ''
+      python-script = pkgs.writeText "python-script.py" /* python */ ''
         #!/usr/bin/env python3
 
         import argparse

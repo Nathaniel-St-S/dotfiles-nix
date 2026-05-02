@@ -21,6 +21,8 @@
 
       age.secrets."${username}-password".file = "${inputs.secrets}/age/${username}.age";
 
+      users.users.root.hashedPassword = "!";
+
       users.users.${username} = {
         isNormalUser = true;
         hashedPasswordFile = config.age.secrets."${username}-password".path;

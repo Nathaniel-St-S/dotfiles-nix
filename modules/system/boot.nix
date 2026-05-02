@@ -12,6 +12,13 @@
     in
     {
       options.my.boot = {
+        bootloader = lib.mkOption {
+          type = lib.types.enum [
+            "systemd-boot"
+            "grub"
+          ];
+          default = "systemd-boot";
+        };
         timeout = lib.mkOption {
           type = lib.types.int;
           default = 10;
@@ -48,9 +55,14 @@
       };
 
       config.boot = {
-	blacklistedKernelModules = [ "algif_aead" ];
+        blacklistedKernelModules = [ "algif_aead" ];
         loader = {
-          systemd-boot.enable = true;
+          systemd-boot.enable = cfg.bootloader == "systemd-boot";
+          grub = lib.mkIf (cfg.bootloader == "grub") {
+            enable = true;
+            efiSupport = true;
+            device = "nodev";
+          };
           efi.canTouchEfiVariables = true;
           timeout = cfg.timeout;
         };
