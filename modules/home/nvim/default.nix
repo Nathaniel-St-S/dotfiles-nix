@@ -40,6 +40,13 @@ in
         extraPackages = with pkgs; [
           ripgrep
           fd
+          ruff
+          zls
+          shellcheck
+          cppcheck
+          statix
+          luajitPackages.luacheck
+          markdownlint-cli
         ];
 
         plugins.lsp.servers.nixd.settings.nixd = {

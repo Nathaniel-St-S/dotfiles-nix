@@ -7,14 +7,14 @@
         lsp = {
           enable = true;
           servers = {
+            zls.enable = true;
             nixd.enable = true;
             bashls.enable = true;
             clangd.enable = true;
-            tinymist.enable = true;
             lua_ls.enable = true;
-            marksman.enable = true;
-            zls.enable = true;
             pyright.enable = true;
+            tinymist.enable = true;
+            marksman.enable = true;
             # cssls.enable = true;
             # emmet_language_server.enable = true;
             # html.enable = true;
@@ -28,6 +28,22 @@
             #   installCargo = true;
             #   installRustc = true;
             # };
+          };
+        };
+
+        lint = {
+          enable = true;
+          autoInstall.enable = true;
+          # autoInstall.enableWarnings = true;
+          lintersByFt = {
+            zig = [ "zig" ];
+            c = [ "cppcheck" ];
+            nix = [ "statix" ];
+            python = [ "ruff" ];
+            lua = [ "luacheck" ];
+            sh = [ "shellcheck" ];
+            bash = [ "shellcheck" ];
+            markdown = [ "markdownlint" ];
           };
         };
 

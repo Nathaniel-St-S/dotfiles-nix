@@ -198,29 +198,32 @@
             ls | sort-by modified
           }
 
-          # Searches for text in all files in the current folder
+          def cat [path: string] {
+            bat --style=plain -P --color=always $path
+          }
+
           def ftext [pattern: string] {
             ls -a **/* 
             | where type == "file"
             | each { |file|
-                try {
-                  open $file.name 
-                  | lines 
-                  | enumerate 
-                  | each { |line|
-                      if ($line.item | str contains -i $pattern) {
-                        {
-                          file: $file.name,
-                          line: ($line.index + 1),
-                          text: $line.item
-                        }
-                      }
+              try {
+                open $file.name 
+                | lines 
+                | enumerate 
+                | each { |line|
+                  if ($line.item | str contains -i $pattern) {
+                    {
+                      file: $file.name,
+                      line: ($line.index + 1),
+                      text: $line.item
                     }
-                  | compact
-                } catch {
-                  []
+                  }
                 }
+                | compact
+              } catch {
+                []
               }
+            }
             | flatten
           }
 

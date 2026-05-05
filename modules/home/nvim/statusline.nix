@@ -93,7 +93,7 @@
         local current = vim.fn.bufnr('%')
         for i, buf in ipairs(bufs) do
           if buf.bufnr == current then
-            return "[" .. i .. "/" .. total .. "] \u{e621}"
+            return "[" .. i .. "/" .. total .. "]"
           end
         end
         return ""
@@ -106,7 +106,7 @@
         local parts = {}
         if e > 0 then table.insert(parts, "%#StatusLineError#" .. e .. "%#StatusLine#") end
         if e > 0 or w > 0 then table.insert(parts, "%#StatusLine# \u{e0b9}~\u{e0bf} %#StatusLine#") end
-        if w > 0 then table.insert(parts, "%#StatusLineWarn#" .. w .. "%#StatusLine#") end
+        if w > 0 then table.insert(parts, "%#StatusLineWarn#" .. w .. " %#StatusLine#") end
         return table.concat(parts)
       end
 
@@ -133,8 +133,8 @@
       _G.macro_recording = macro_recording
 
       local active_statusline = table.concat {
-        " ",
-        "%#StatusLineMode#",     "%{v:lua.mode_icon()}",
+        -- " ",
+        -- "%#StatusLineMode#",     "%{v:lua.mode_icon()}",
         "%#StatusLine#",         " \u{eab5}",
         "%#StatusLineError#",    "%{v:lua.macro_recording()}",
         "%#StatusLine#",         "\u{eab6} ",
@@ -147,10 +147,10 @@
         "%#StatusLine#",         "%=",
         "%#StatusLineSearch#",   "%{v:lua.search_count()}",
         "%{%v:lua.diagnostics()%}",
-        "%#StatusLine#",         "%=",
+        -- "%#StatusLine#",         "%=",
         "%#StatusLineBuf#",      "%{v:lua.buffer_count()} ",
-        "%#StatusLineSize#",     "%{v:lua.file_size()} ",
-        "%#StatusLineEnc#",      "%{toupper(&fileencoding)} ",
+        -- "%#StatusLineSize#",     "%{v:lua.file_size()} ",
+        -- "%#StatusLineEnc#",      "%{toupper(&fileencoding)} ",
         "%#StatusLine#",
       }
 
