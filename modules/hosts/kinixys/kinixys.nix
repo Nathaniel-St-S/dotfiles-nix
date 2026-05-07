@@ -15,6 +15,7 @@ in
       p.graphical
       p.hmBase
 
+      n.steam
       n.vpn
       n.keyd
       n.impermanence
@@ -27,7 +28,7 @@ in
             username = username;
           };
           sharedModules = [
-            inputs.nix-index-database.homeModules.nix-index
+            # inputs.nix-index-database.homeModules.nix-index
           ];
           users.${username} = {
             home.username = username;

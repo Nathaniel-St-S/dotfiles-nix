@@ -233,7 +233,8 @@
           .eww_bar {
             background-color: @background;
             padding: .2rem;
-            margin: 0px;
+            margin: 2px;
+            border-radius: 10px;
           }
 
           .launcher_icon {

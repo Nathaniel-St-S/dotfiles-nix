@@ -16,7 +16,12 @@ let
 in
 {
   flake.homeManagerModules.nvim =
-    { pkgs, osConfig, username, ... }:
+    {
+      pkgs,
+      osConfig,
+      username,
+      ...
+    }:
     {
       imports = [ inputs.nixvim.homeModules.nixvim ];
 
@@ -44,6 +49,8 @@ in
           zls
           shellcheck
           cppcheck
+          nixfmt
+          nixfmt-tree
           statix
           luajitPackages.luacheck
           markdownlint-cli

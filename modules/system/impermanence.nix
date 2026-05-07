@@ -51,13 +51,9 @@
               directory = ".ssh";
               mode = "0700";
             }
-            ".local/share/calcurse"
-            ".local/share/racket"
             ".local/state/wireplumber"
             ".config/waypaper"
-            ".config/racket"
             ".cache/waypaper"
-            ".cache/racket"
             ".cache/wal"
             ".cache/awww"
           ];

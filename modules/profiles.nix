@@ -55,11 +55,11 @@ in
       home-manager.users.${config.my.username}.imports = with hm; [
         zsh
         oh-my-posh
-        nix-index
+        # nix-index
         zoxide
         nushell
         nvim
-        tmux
+        # tmux
       ];
     };
 

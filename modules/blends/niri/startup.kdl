@@ -4,7 +4,6 @@ spawn-at-startup "awww-daemon"
 spawn-at-startup "generate-colors"
 spawn-sh-at-startup "clipse -listen"
 spawn-sh-at-startup "eww daemon"
-spawn-sh-at-startup "eww open bar"
 hotkey-overlay {
   skip-at-startup
 }

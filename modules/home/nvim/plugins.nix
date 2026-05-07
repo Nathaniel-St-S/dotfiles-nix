@@ -36,7 +36,7 @@
           autoInstall.enable = true;
           # autoInstall.enableWarnings = true;
           lintersByFt = {
-            zig = [ "zig" ];
+            # zig = [ "zig" ];
             c = [ "cppcheck" ];
             nix = [ "statix" ];
             python = [ "ruff" ];
@@ -235,34 +235,10 @@
 
         web-devicons.enable = true;
 
-        nvim-colorizer = {
+        colorizer = {
           enable = true;
           settings = {
-            filetypes = [
-              "html"
-              "json"
-              "kdl"
-              "css"
-              "scss"
-              "toml"
-              "yaml"
-              "nix"
-              "sass"
-              "less"
-              "typescript"
-              "javascript"
-              "lua"
-              "zig"
-              "rust"
-              "c"
-              "go"
-              "bash"
-              "sh"
-              "zsh"
-              "nu"
-              "text"
-              "conf"
-            ];
+            filetypes = [ "*" ];
             user_default_options = {
               RGB = true;
               RRGGBB = true;
@@ -274,7 +250,7 @@
               css = true;
               css_fn = true;
               tailwind = true;
-              mode = "background";
+              mode = "foreground";
               sass = {
                 enabled = true;
                 parsers = [ "css" ];
@@ -328,6 +304,7 @@
         dap-ui.enable = true;
 
         mini-pairs.enable = true;
+        mini-ai.enable = true;
 
         tmux-navigator.enable = true;
 

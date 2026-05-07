@@ -120,7 +120,7 @@
       local function macro_recording()
         local reg = vim.fn.reg_recording()
         if reg == "" then return "" end
-        return "@" .. reg
+        return "\u{eab5}@" .. reg .. "\u{eab6} "
       end
 
       _G.mode_icon       = mode_icon
@@ -133,11 +133,11 @@
       _G.macro_recording = macro_recording
 
       local active_statusline = table.concat {
-        -- " ",
+        " ",
         -- "%#StatusLineMode#",     "%{v:lua.mode_icon()}",
-        "%#StatusLine#",         " \u{eab5}",
+        -- "%#StatusLine#",         " \u{eab5}",
         "%#StatusLineError#",    "%{v:lua.macro_recording()}",
-        "%#StatusLine#",         "\u{eab6} ",
+        -- "%#StatusLine#",         "\u{eab6} ",
         "%#StatusLineFile#",     "%{v:lua.file_type()}",
                                  "%{&buftype=='nofile'?''':fnamemodify(expand('%'),':~:.')} ",
         "%#StatusLineModified#", "%{&modified?'\u{ea71} ':'''}",

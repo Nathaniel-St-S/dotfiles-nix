@@ -69,13 +69,7 @@
               # Programming languages
               zig
               typst
-              racket
               python315
-
-              # Formatters
-              nixfmt
-              nixfmt-tree
-
             ]
           else
             [
