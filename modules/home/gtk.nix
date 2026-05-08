@@ -4,18 +4,15 @@
     { pkgs, ... }:
     {
       home.packages = with pkgs; [
-        (graphite-gtk-theme.override {
-          themeVariants = [ "default" ];
-          colorVariants = [ "dark" ];
-        })
-        papirus-icon-theme
+        adw-gtk3 # GTK3 backport of libadwaita
+        kora-icon-theme
         adwaita-qt
       ];
 
       xdg.configFile."gtk-3.0/settings.ini".text = /* ini */ ''
         [Settings]
-        gtk-theme-name=Graphite-Dark
-        gtk-icon-theme-name=Papirus-Dark
+        gtk-theme-name=adw-gtk3-dark
+        gtk-icon-theme-name=kora
         gtk-cursor-theme-name=Bibata-Modern-Ice
         gtk-cursor-theme-size=24
         gtk-font-name=Rubik 11
@@ -25,8 +22,8 @@
 
       xdg.configFile."gtk-4.0/settings.ini".text = /* ini */ ''
         [Settings]
-        gtk-theme-name=Graphite-Dark
-        gtk-icon-theme-name=Papirus-Dark
+        gtk-theme-name=adw-gtk3-dark
+        gtk-icon-theme-name=kora
         gtk-cursor-theme-name=Bibata-Modern-Ice
         gtk-cursor-theme-size=24
         gtk-font-name=Rubik 11
@@ -34,8 +31,8 @@
       '';
 
       dconf.settings."org/gnome/desktop/interface" = {
-        gtk-theme = "Graphite-Dark";
-        icon-theme = "Papirus-Dark";
+        gtk-theme = "adw-gtk3-dark";
+        icon-theme = "kora";
         cursor-theme = "Bibata-Modern-Ice";
         cursor-size = 24;
         color-scheme = "prefer-dark";
@@ -52,10 +49,9 @@
       };
 
       home.sessionVariables = {
-        GTK_THEME = "Graphite-Dark";
+        GTK_THEME = "adw-gtk3-dark";
         QT_QPA_PLATFORMTHEME = "gtk2";
         QT_STYLE_OVERRIDE = "adwaita-dark";
       };
-
     };
 }

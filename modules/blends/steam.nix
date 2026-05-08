@@ -38,9 +38,7 @@
       home-manager.users.${username} = {
         home.persistence."/persist".directories = [
           ".local/share/Steam"
-          ".steam"
         ];
-        # home.persistence."/persist".files = [ ".steampid" ];
       };
     };
 }

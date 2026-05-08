@@ -89,9 +89,10 @@
           home = "cd ~";
           last = "cd -";
 
-          ls = "ls -asd";
+          ls = "ls -as";
+          lk = "ls -asd";
           lr = "ls -a **/*";
-          lls = "ls -lad";
+          lls = "ls -la";
 
           tree = "tree -aCAFl -I .git/ --dirsfirst -L 3";
           treed = "tree -CAFd";

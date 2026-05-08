@@ -54,22 +54,13 @@
           with pkgs;
           if cfg.packageSet == "desktop" then
             [
-              #Core Utils
+              #Core
               pciutils
               inputs.agenix.packages.${pkgs.stdenv.hostPlatform.system}.default
-
-              # Nice to haves
-              sioyek
-              loupe
 
               # Compression tools
               zip
               unzip
-
-              # Programming languages
-              zig
-              typst
-              python315
             ]
           else
             [
@@ -166,7 +157,6 @@
               # Mail service
               msmtp
               mailutils
-
             ];
       };
     };

@@ -261,7 +261,7 @@
               color = "rgba(FFFFFFDD)";
               font_size = 24;
               font_family = "Pacifico Regular";
-              position = "0, -80";
+              position = "0, -120";
               halign = "center";
               valign = "center";
             }

@@ -9,7 +9,10 @@
           pkgs.xdg-desktop-portal-gtk
           pkgs.xdg-desktop-portal-wlr
         ];
-        config.common.default = "wlr";
+        config.common = {
+          default = "wlr";
+          "org.freedesktop.impl.portal.Settings" = "gtk";
+        };
       };
     };
 }
