@@ -282,9 +282,22 @@ let
                 except Exception:
                     return str(_FALLBACK_COVER)
 
-            art_url  = playerctl("metadata", "mpris:artUrl",   player=player)
-            track_id = playerctl("metadata", "mpris:trackid",  player=player)
-            track_id = re.sub(r"[/: ]", "", track_id)[-16:] or "default"
+            art_url  = playerctl("metadata", "mpris:artUrl",  player=player)
+            track_id = playerctl("metadata", "mpris:trackid", player=player)
+            page_url = playerctl("metadata", "xesam:url",     player=player)
+
+            yt_id = None
+            if page_url:
+                m = re.search(r"(?:v=|youtu\.be/)([^&?/]+)", page_url)
+                if m:
+                    yt_id = m.group(1)
+
+            if yt_id:
+                track_id = yt_id
+                if not art_url:
+                    art_url = f"https://img.youtube.com/vi/{yt_id}/maxresdefault.jpg"
+
+            track_id = re.sub(r"[^a-zA-Z0-9_-]", "", track_id)[-16:] or "default"
             cover    = TMP / f"cover-{track_id}.png"
 
             if art_url and not (cover.exists() and cover.stat().st_size > 0):
@@ -295,6 +308,15 @@ let
                     )
                 except Exception:
                     pass
+                if yt_id:
+                    try:
+                        subprocess.run(
+                            ["convert", str(cover), "-gravity", "Center",
+                             "-extent", "720x720", str(cover)],
+                            capture_output=True, check=True,
+                        )
+                    except Exception:
+                        pass
 
             if cover.exists() and cover.stat().st_size > 0:
                 return str(cover)
@@ -304,7 +326,6 @@ let
                 import shutil
                 shutil.copy2(str(_FALLBACK_COVER), str(fallback))
             return str(fallback)
-
 
         def music_percent(player: str) -> str:
             pos    = playerctl("position", player=player)
