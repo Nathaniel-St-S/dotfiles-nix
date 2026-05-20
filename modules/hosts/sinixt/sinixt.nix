@@ -42,7 +42,7 @@ in
             enable = true;
             theme = "lone";
           };
-          kernel = "zen";
+          kernel = "cachyos";
         };
       }
       {
