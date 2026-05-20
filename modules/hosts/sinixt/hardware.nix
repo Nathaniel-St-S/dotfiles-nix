@@ -1,11 +1,23 @@
 { ... }:
 {
   flake.hardware.sinixt =
-    { config, lib, modulesPath, ... }:
+    {
+      config,
+      lib,
+      modulesPath,
+      ...
+    }:
     {
       imports = [ (modulesPath + "/installer/scan/not-detected.nix") ];
 
-      boot.initrd.availableKernelModules = [ "nvme" "ahci" "xhci_pci" "usbhid" "usb_storage" "sd_mod" ];
+      boot.initrd.availableKernelModules = [
+        "nvme"
+        "ahci"
+        "xhci_pci"
+        "usbhid"
+        "usb_storage"
+        "sd_mod"
+      ];
       boot.initrd.kernelModules = [ ];
       boot.kernelModules = [ "kvm-amd" ];
       boot.extraModulePackages = [ ];
@@ -34,9 +46,19 @@
       fileSystems."/boot" = {
         device = "/dev/disk/by-uuid/E851-7EA7";
         fsType = "vfat";
-        options = [ "fmask=0022" "dmask=0022" ];
+        options = [
+          "fmask=0022"
+          "dmask=0022"
+        ];
       };
-
+      fileSystems."/data" = {
+        device = "/dev/disk/by-uuid/54c815da-63b0-41ae-85a3-e9a213577240";
+        fsType = "ext4";
+        options = [
+          "defaults"
+          "nofail"
+        ];
+      };
       swapDevices = [ ];
       nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
       hardware.cpu.amd.updateMicrocode = lib.mkDefault config.hardware.enableRedistributableFirmware;

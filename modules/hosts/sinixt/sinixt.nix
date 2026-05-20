@@ -21,7 +21,10 @@ in
         home-manager = {
           useGlobalPkgs = true;
           useUserPackages = true;
-          extraSpecialArgs = { inherit inputs; username = username; };
+          extraSpecialArgs = {
+            inherit inputs;
+            username = username;
+          };
           sharedModules = [
             # inputs.nix-index-database.homeModules.nix-index
             # inputs.spicetify-nix.homeManagerModules.spicetify
@@ -51,6 +54,7 @@ in
         system.stateVersion = "25.11";
       }
       {
+        systemd.tmpfiles.rules = [ "d /data/${username} 0700 nathaniels users -" ];
         boot.initrd.systemd.enable = true;
         boot.initrd.systemd.services.rollback = {
           description = "Rollback btrfs root to blank snapshot";
