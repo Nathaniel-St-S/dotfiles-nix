@@ -1,4 +1,9 @@
-{ inputs, self, ... }:
+{
+  inputs,
+  self,
+  pkgs,
+  ...
+}:
 let
   username = "nathaniels";
   n = self.nixosModules;
@@ -27,6 +32,7 @@ in
             "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAINiXoh2BrTzjZZLCbyCMEOC0qBLs54hd6y4v4lIxfolU savoury.nathaniel@gmail.com"
             "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIP8Jt519Su1Eu/JNwrdt2rFz/eyQpwNAdhvMJW8V6V2l savoury.nathaniel@gmail.com"
           ];
+          packages = with pkgs; [ neovim ];
         };
       }
       {
@@ -64,8 +70,9 @@ in
           cpu.intel.updateMicrocode = true;
         };
       }
-      { my.packageSet = "server"; }
       {
+        my.flakePath = "/srv/server-config";
+        my.packageSet = "server";
         my.username = username;
         system.stateVersion = "25.11";
       }

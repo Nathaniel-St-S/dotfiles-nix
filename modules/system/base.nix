@@ -21,6 +21,10 @@
           type = lib.types.str;
           default = "25.11";
         };
+        flakePath = lib.mkOption {
+          type = lib.types.str;
+          default = "/home/${config.my.username}/dotfiles";
+        };
       };
     };
 }
