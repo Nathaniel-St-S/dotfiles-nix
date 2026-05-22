@@ -60,7 +60,7 @@ in
           zoxide
           nushell
           nvim
-          # tmux
+          tmux
         ];
       };
 
@@ -80,7 +80,7 @@ in
           hypridle
           hyprlock
           sunsetr
-          # sioyek
+          sioyek
           clipse
           rofi
           zen
@@ -95,7 +95,7 @@ in
         ];
         home-manager.users.${config.my.username}.imports = with hm; [
           addmovies
-          # addmusic
+          addmusic
           devshell-init
           sysinfo
           colors
@@ -110,35 +110,6 @@ in
           env
           git
           xdg
-        ];
-      };
-
-    home-server =
-      { config, ... }:
-      {
-        imports = with n; [
-          base
-          boot
-          extraHardware
-          locale
-          nh
-          packages
-          settings
-          ssh
-          user
-          # vpn
-          server-notifications
-        ];
-        home-manager.users.${config.my.username}.imports = with hm; [
-          dev
-          devshell-init
-          env
-          git
-          nix-index
-          oh-my-posh
-          sysinfo
-          zoxide
-          zsh
         ];
       };
   };
