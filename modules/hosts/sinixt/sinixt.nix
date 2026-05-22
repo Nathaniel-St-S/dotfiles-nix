@@ -13,7 +13,7 @@ in
       p.bin
       p.graphical
       p.hmBase
-      n.steam
+      n.games
       n.vpn
       n.keyd
       n.impermanence

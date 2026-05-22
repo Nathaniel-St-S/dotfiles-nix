@@ -15,7 +15,6 @@ in
       p.graphical
       p.hmBase
 
-      # n.steam
       n.vpn
       n.keyd
       n.impermanence
