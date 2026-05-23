@@ -136,6 +136,16 @@ let
         def cmd_brightness(args):
             if args.action == "icon": print(brightness_icon())
 
+        def sunsetr_running() -> bool:
+            return bool(run(["pgrep", "-x", "sunsetr"]))
+
+        def cmd_sunsetr(args):
+            if args.action == "toggle":
+                if sunsetr_running():
+                    popen("sunsetr", "stop")
+                else:
+                    popen("sunsetr", "restart")
+
         def volume_pct() -> int:
             raw = run(["wpctl", "get-volume", "@DEFAULT_AUDIO_SINK@"])
             m = re.search(r"(\d+\.\d+)", raw)
@@ -687,6 +697,7 @@ let
             for name, choices in [
                 ("battery",    ["icon", "percent"]),
                 ("brightness", ["icon"]),
+                ("sunsetr",    ["toggle"]),
                 ("volume",     ["icon"]),
                 ("wifi",       ["icon", "name"]),
                 ("vpn",        ["toggle"]),
@@ -725,6 +736,7 @@ let
         _DISPATCH = {
             "battery":    cmd_battery,
             "brightness": cmd_brightness,
+            "sunsetr":    cmd_sunsetr,
             "volume":     cmd_volume,
             "wifi":       cmd_wifi,
             "vpn":        cmd_vpn,

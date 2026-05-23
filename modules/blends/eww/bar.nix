@@ -55,6 +55,7 @@
           (defwidget bright-widget []
             (eventbox :onhover "''${eww} update bright=true"
                       :onhoverlost "''${eww} update bright=false"
+                      :onrightclick "eww-ctl sunsetr toggle"
               (box :orientation "v" :space-evenly "false" :spacing 2
                 (revealer :transition "slideup" :reveal bright :duration "550ms"
                   (scale :class "bribar"
