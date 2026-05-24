@@ -132,27 +132,6 @@
           }
 
           {
-            mode = [
-              "n"
-              "v"
-              "x"
-            ];
-            key = ";";
-            action = ":";
-            options.noremap = true;
-          }
-          {
-            mode = [
-              "n"
-              "v"
-              "x"
-            ];
-            key = ":";
-            action = ";";
-            options.noremap = true;
-          }
-
-          {
             mode = "n";
             key = "<C-w>l";
             action = "<C-w><";
