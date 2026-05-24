@@ -57,10 +57,14 @@
       config.boot = {
         blacklistedKernelModules = [ "algif_aead" ];
         loader = {
-          systemd-boot.enable = cfg.bootloader == "systemd-boot";
+          systemd-boot = lib.mkIf (cfg.bootloader == "systemd-boot") {
+            enable = true;
+            configurationLimit = 5;
+          };
           grub = lib.mkIf (cfg.bootloader == "grub") {
             enable = true;
             efiSupport = true;
+            configurationLimit = 5;
             device = "nodev";
           };
           efi.canTouchEfiVariables = true;
