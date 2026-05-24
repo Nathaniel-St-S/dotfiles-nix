@@ -19,7 +19,7 @@
         '';
       };
 
-      age.secrets."${username}-password".file = "${inputs.secrets}/age/${username}.age";
+      age.secrets."${username}-password".file = "${inputs.secrets}/users/${username}/password.age";
 
       users.users.root.hashedPassword = "!";
 

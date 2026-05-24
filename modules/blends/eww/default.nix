@@ -780,7 +780,7 @@ in
     in
     {
       age.secrets.weather = {
-        file = "${inputs.secrets}/weather.age";
+        file = "${inputs.secrets}/misc/weather.age";
         owner = username;
       };
 
