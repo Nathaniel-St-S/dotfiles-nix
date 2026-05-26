@@ -19,7 +19,7 @@ in
     {
       pkgs,
       osConfig,
-      username,
+      flakePath,
       ...
     }:
     {
@@ -60,15 +60,15 @@ in
         plugins.lsp.servers.nixd.settings.nixd = {
           formatting.command = [ "nixfmt" ];
           nixpkgs.expr = ''
-            let flake = builtins.getFlake "path:/home/${username}/dotfiles";
+            let flake = builtins.getFlake "path:${flakePath}";
             in flake.inputs.nixpkgs.legacyPackages.${pkgs.stdenv.hostPlatform.system}
           '';
           options = {
             nixos."expr" = ''
-              (builtins.getFlake "path:/home/${username}/dotfiles").nixosConfigurations.${osConfig.networking.hostName}.options
+              (builtins.getFlake "path:${flakePath}").nixosConfigurations.${osConfig.networking.hostName}.options
             '';
             "home-manager"."expr" = ''
-              (builtins.getFlake "path:/home/${username}/dotfiles").nixosConfigurations.${osConfig.networking.hostName}.options.home-manager.users.type.getSubOptions []
+              (builtins.getFlake "path:${flakePath}").nixosConfigurations.${osConfig.networking.hostName}.options.home-manager.users.type.getSubOptions []
             '';
           };
         };

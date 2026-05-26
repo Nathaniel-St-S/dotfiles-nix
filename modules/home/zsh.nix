@@ -1,7 +1,7 @@
 { ... }:
 {
   flake.homeManagerModules.zsh =
-    { pkgs, config, ... }:
+    { pkgs, config, flakePath, ... }:
     {
       home = {
         sessionVariables.ZDOTDIR = "$HOME/.config/zsh";
@@ -45,7 +45,7 @@
           rollback = "nh os rollback";
           gcollect = "nh clean all --keep-since 7d --keep 3";
           gcollectd = "nh clean all --nogcroots";
-          flakeup = "nix flake update";
+          flakeup = "nix flake update --flake ${flakePath}";
           optimize = "sudo nix-store --optimize";
 
           mkdir = "mkdir -p -v";

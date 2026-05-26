@@ -1,7 +1,7 @@
 { ... }:
 {
   flake.homeManagerModules.devshell-init =
-    { pkgs, ... }:
+    { pkgs, flakePath, ... }:
     let
       devshell-init = pkgs.writeShellApplication {
         name = "devshell-init";
@@ -38,7 +38,7 @@
           elif $git; then
             flake="github:the-nix-way/dev-templates#$name"
           else
-            flake="$HOME/dotfiles#$name"
+            flake="${flakePath}#$name"
           fi
 
           if $git; then

@@ -1,7 +1,7 @@
 { ... }:
 {
   flake.homeManagerModules.nushell =
-    { pkgs, config, ... }:
+    { pkgs, config, flakePath, ... }:
     let
       dataDir = config.xdg.dataHome;
       cacheDir = config.xdg.cacheHome;
@@ -103,7 +103,7 @@
           rollback = "nh os rollback";
           gcollect = "nh clean all --keep-since 7d --keep 3";
           gcollectd = "nh clean all --nogcroots";
-          flakeup = "nix flake update";
+          flakeup = "nix flake update --flake ${flakePath}";
           optimize = "sudo nix-store --optimize";
 
           x = "exit";
