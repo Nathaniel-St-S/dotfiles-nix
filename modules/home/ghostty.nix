@@ -1,4 +1,4 @@
-{ ... }:
+_:
 {
   flake.homeManagerModules.ghostty =
     { pkgs, config, ... }:
@@ -33,14 +33,13 @@
 
           custom-shader = "cursor_smear.glsl";
 
-          config-file = "${config.home.homeDirectory}/.cache/wal/ghostty.conf";
+          config-file = "${config.xdg.cacheHome}/wal/ghostty.conf";
 
-          # Keynbinds
           keybind = "ctrl+enter=unbind";
         };
       };
 
-      home.file.".config/ghostty/cursor_smear.glsl".text = /* glsl */ ''
+      xdg.configFile."ghostty/cursor_smear.glsl".text = /* glsl */ ''
         // Cursor trail shader that creates a hexagonal trailing effect
         //
         // The effect works by:

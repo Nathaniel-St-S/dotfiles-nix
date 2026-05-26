@@ -1,5 +1,4 @@
-{ ... }:
-{
+_: {
   flake.templates = {
     c = {
       path = ../templates/c-cpp;
@@ -8,6 +7,10 @@
     zig = {
       path = ../templates/zig;
       description = "Zig development environment";
+    };
+    python = {
+      path = ../templates/python;
+      description = "Python development environment";
     };
     typst = {
       path = ../templates/typst;

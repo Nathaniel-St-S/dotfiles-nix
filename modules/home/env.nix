@@ -1,5 +1,4 @@
-{ ... }:
-{
+_: {
   flake.homeManagerModules.env =
     { lib, pkgs, ... }:
     {

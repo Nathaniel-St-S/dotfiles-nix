@@ -73,7 +73,6 @@ in
           };
         };
 
-        # Experimental new UI
         extraConfigLua = /* lua */ ''
           require("vim._core.ui2").enable({})
         '';

@@ -1,13 +1,8 @@
-{ ... }:
-{
+_: {
   flake.nixosModules.eww =
     { config, ... }:
-    let
-      username = config.my.username;
-    in
     {
-
-      home-manager.users.${username} = {
+      home-manager.users.${config.my.username} = {
         xdg.configFile."eww/dashboard/eww.yuck".text = /* yuck */ ''
 
           (defpoll NAME  :interval "5m"  :initial "kinixys"    "hostname")

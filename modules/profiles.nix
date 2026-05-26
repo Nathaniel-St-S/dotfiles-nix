@@ -13,7 +13,6 @@ in
           audio
           base
           boot
-          extraHardware
           locale
           networking
           packages
@@ -33,7 +32,6 @@ in
           n.fonts
           n.nh
           n.portal
-          n.printing
         ];
       };
 
@@ -42,7 +40,7 @@ in
       {
         imports = [
           p.base
-          n.power
+          n.laptop
           n.bluetooth
         ];
       };

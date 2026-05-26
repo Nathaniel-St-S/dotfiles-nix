@@ -1,5 +1,4 @@
-{ ... }:
-{
+_: {
   flake.nixosModules.networking = {
     networking = {
       networkmanager = {
@@ -8,11 +7,7 @@
           backend = "wpa_supplicant";
         };
       };
-      firewall = {
-        enable = true;
-        # allowedTCPPorts = [ 57621 ];
-        # allowedUDPPorts = [ 5353 ];
-      };
+      firewall.enable = true;
     };
     services.tailscale.enable = true;
 

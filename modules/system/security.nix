@@ -1,5 +1,4 @@
-{ ... }:
-{
+_: {
   flake.nixosModules.security = {
     security = {
       polkit = {

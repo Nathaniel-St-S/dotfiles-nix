@@ -1,7 +1,6 @@
-{ ... }:
-{
+_: {
   flake.homeManagerModules.hyprlock =
-    { pkgs, username, ... }:
+    { pkgs, config, ... }:
     let
       hyprlock-battery-info = pkgs.writeShellApplication {
         name = "hyprlock-battery-info";
@@ -188,7 +187,7 @@
 
           background = [
             {
-              path = "/home/${username}/.cache/current-wallpaper";
+              path = "${config.xdg.cacheHome}/current-wallpaper";
               blur_size = 15;
               blur_passes = 2;
               brightness = 0.33;

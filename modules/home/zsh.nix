@@ -1,7 +1,11 @@
-{ ... }:
-{
+_: {
   flake.homeManagerModules.zsh =
-    { pkgs, config, flakePath, ... }:
+    {
+      pkgs,
+      config,
+      flakePath,
+      ...
+    }:
     {
       home = {
         sessionVariables.ZDOTDIR = "$HOME/.config/zsh";
@@ -46,7 +50,6 @@
           gcollect = "nh clean all --keep-since 7d --keep 3";
           gcollectd = "nh clean all --nogcroots";
           flakeup = "nix flake update --flake ${flakePath}";
-          optimize = "sudo nix-store --optimize";
 
           mkdir = "mkdir -p -v";
           path = "echo -e \${PATH//:/\\\\n}";
@@ -121,12 +124,10 @@
           bindkey '^f' forward-char
           bindkey '^b' backward-char
 
-          # Searches for text in all files in the current folder
           ftext() {
             grep -iIHrn --color=always "$1" . | less -r
           }
 
-          # Extracts any archive(s)
           extract() {
             for archive in "$@"; do
               if [ -f "$archive" ]; then
@@ -164,7 +165,6 @@
              cd $out
           }
 
-          # Make a new directory and cd into it
           mkcd() {
             case "$1" in
               */..|*/../) cd -- "$1";; 
@@ -178,6 +178,5 @@
         '';
 
       };
-
     };
 }

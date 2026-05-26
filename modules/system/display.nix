@@ -1,7 +1,9 @@
-{ ... }:
-{
+_: {
   flake.nixosModules.display =
     { pkgs, ... }:
+    let
+      sddm-theme = pkgs.sddm-astronaut.override { embeddedTheme = "pixel_sakura"; };
+    in
     {
       services.seatd.enable = true;
 
@@ -11,24 +13,17 @@
         theme = "sddm-astronaut-theme";
         package = pkgs.kdePackages.sddm;
         extraPackages =
-          let
-            theme = pkgs.sddm-astronaut.override { embeddedTheme = "pixel_sakura"; };
-          in
           [
-            theme
+            sddm-theme
             pkgs.kdePackages.qtmultimedia
           ];
       };
 
       environment.systemPackages =
         with pkgs;
-        let
-          sddm-theme = pkgs.sddm-astronaut.override { embeddedTheme = "pixel_sakura"; };
-        in
         [
           sddm-theme
           kdePackages.qtmultimedia
         ];
-
     };
 }

@@ -1,5 +1,4 @@
-{ ... }:
-{
+_: {
   flake.nixosModules.niri =
     { config, ... }:
     let
@@ -54,19 +53,21 @@
             imagemagick
             niri-generate-colors
           ];
+          colors.onReload = [ "niri-generate-colors" ];
 
           services.udiskie.enable = true;
 
-          home.persistence."/persist".files = [ ".config/niri/colors.kdl" ];
-          colors.onReload = [ "niri-generate-colors" ];
+          home = {
+            persistence."/persist".files = [ ".config/niri/colors.kdl" ];
 
-          home.file = {
-            ".config/niri/config.kdl".source = ./config.kdl;
-            ".config/niri/binds.kdl".source = ./binds.kdl;
-            ".config/niri/outputs.kdl".source = ./outputs.kdl;
-            ".config/niri/startup.kdl".source = ./startup.kdl;
-            ".config/niri/animations.kdl".source = ./animations.kdl;
-            ".config/niri/rules.kdl".source = ./rules.kdl;
+            file = {
+              ".config/niri/config.kdl".source = ./config.kdl;
+              ".config/niri/binds.kdl".source = ./binds.kdl;
+              ".config/niri/outputs.kdl".source = ./outputs.kdl;
+              ".config/niri/startup.kdl".source = ./startup.kdl;
+              ".config/niri/animations.kdl".source = ./animations.kdl;
+              ".config/niri/rules.kdl".source = ./rules.kdl;
+            };
           };
         };
     };

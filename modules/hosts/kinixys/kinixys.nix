@@ -37,6 +37,9 @@ in
                 stateVersion = "25.11";
               };
               programs.home-manager.enable = true;
+              xdg.configFile."git/allowed_signers".text = ''
+                ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAINiXoh2BrTzjZZLCbyCMEOC0qBLs54hd6y4v4lIxfolU savoury.nathaniel@gmail.com
+              '';
             };
           };
         }
@@ -49,7 +52,7 @@ in
             enable = true;
             theme = "lone";
           };
-          kernel = "cachyos";
+          kernel = "zen";
         };
       }
       {

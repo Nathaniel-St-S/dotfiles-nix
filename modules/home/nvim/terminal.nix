@@ -1,5 +1,4 @@
-{ ... }:
-{
+_: {
   flake.homeManagerModules.nvim = {
     programs.nixvim.extraConfigLua = /* lua */ ''
       local terminal_state = {

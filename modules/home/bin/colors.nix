@@ -5,11 +5,10 @@
       config,
       lib,
       pkgs,
-      username,
       ...
     }:
     let
-      backgroundsPath = "/home/${username}/Pictures/Wallpapers";
+      backgroundsPath = "/{config.home.homeDirectory}/Pictures/Wallpapers";
       reloadCommands = lib.concatStringsSep "\n" config.colors.onReload;
 
       generate-colors = pkgs.writeShellApplication {

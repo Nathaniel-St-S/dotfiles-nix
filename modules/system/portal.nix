@@ -1,5 +1,4 @@
-{ ... }:
-{
+_: {
   flake.nixosModules.portal =
     { pkgs, ... }:
     {
@@ -14,5 +13,6 @@
           "org.freedesktop.impl.portal.Settings" = "gtk";
         };
       };
+      services.printing.enable = true;
     };
 }

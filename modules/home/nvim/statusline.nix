@@ -1,5 +1,4 @@
-{ ... }:
-{
+_: {
   flake.homeManagerModules.nvim = {
     programs.nixvim.extraConfigLua = /* lua */ ''
       local function set_highlights()
@@ -35,19 +34,6 @@
         return "\u{f101} " .. repo .. " \u{e725} " .. head
       end
 
-      local function mode_icon()
-        local modes = {
-          n       = " \u{f36f} NORMAL",  i  = " \u{f36f} INSERT",
-          v       = " \u{f36f} VISUAL",  V  = " \u{f36f} V-LINE",
-          ["\22"] = " \u{f36f} V-BLOCK", c  = " \u{f36f} COMMAND",
-          s       = " \u{f36f} SELECT",  S  = " \u{f36f} S-LINE",
-          ["\19"] = " \u{f36f} S-BLOCK", R  = " \u{f36f} REPLACE",
-          r       = " \u{f36f} REPLACE", ["!"] = " \u{f36f} SHELL",
-          t       = " \u{f36f} TERMINAL",
-        }
-        return modes[vim.fn.mode()]
-      end
-
       local function file_type()
         local icons = {
           lua = "\u{e620} ", python = "\u{e73c} ", javascript = "\u{e74e} ",
@@ -72,18 +58,6 @@
         local ft = vim.bo.filetype
         if ft == "" then return "\u{f09a8} " end
         return icons[ft] or ""
-      end
-
-      local function file_size()
-        local size = vim.fn.getfsize(vim.fn.expand('%'))
-        if size < 0 then return "" end
-        if size < 1024 then
-          return "\u{f1c9} " .. size .. "B"
-        elseif size < 1024 * 1024 then
-          return "\u{f1c9} " .. string.format("%.1fK", size / 1024)
-        else
-          return "\u{f1c9} " .. string.format("%.1fM", size / (1024 * 1024))
-        end
       end
 
       local function buffer_count()
@@ -123,10 +97,8 @@
         return "\u{eab5}@" .. reg .. "\u{eab6} "
       end
 
-      _G.mode_icon       = mode_icon
       _G.git_branch      = git_branch
       _G.file_type       = file_type
-      _G.file_size       = file_size
       _G.diagnostics     = diagnostics
       _G.buffer_count    = buffer_count
       _G.search_count    = search_count
@@ -134,10 +106,7 @@
 
       local active_statusline = table.concat {
         " ",
-        -- "%#StatusLineMode#",     "%{v:lua.mode_icon()}",
-        -- "%#StatusLine#",         " \u{eab5}",
         "%#StatusLineError#",    "%{v:lua.macro_recording()}",
-        -- "%#StatusLine#",         "\u{eab6} ",
         "%#StatusLineFile#",     "%{v:lua.file_type()}",
                                  "%{&buftype=='nofile'?''':fnamemodify(expand('%'),':~:.')} ",
         "%#StatusLineModified#", "%{&modified?'\u{ea71} ':'''}",
@@ -147,10 +116,7 @@
         "%#StatusLine#",         "%=",
         "%#StatusLineSearch#",   "%{v:lua.search_count()}",
         "%{%v:lua.diagnostics()%}",
-        -- "%#StatusLine#",         "%=",
         "%#StatusLineBuf#",      "%{v:lua.buffer_count()} ",
-        -- "%#StatusLineSize#",     "%{v:lua.file_size()} ",
-        -- "%#StatusLineEnc#",      "%{toupper(&fileencoding)} ",
         "%#StatusLine#",
       }
 

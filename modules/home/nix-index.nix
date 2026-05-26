@@ -1,5 +1,4 @@
-{ ... }:
-{
+_: {
   flake.homeManagerModules.nix-index = {
     programs.nix-index-database.comma.enable = true;
     programs.nix-index = {

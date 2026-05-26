@@ -1,7 +1,6 @@
-{ ... }:
-{
+_: {
   flake.homeManagerModules.git =
-    { pkgs, username, ... }:
+    { pkgs, config, ... }:
     {
       home.packages = with pkgs; [
         wget
@@ -9,15 +8,11 @@
         difftastic
       ];
 
-      home.file.".config/git/allowed_signers".text = ''
-        ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAINiXoh2BrTzjZZLCbyCMEOC0qBLs54hd6y4v4lIxfolU savoury.nathaniel@gmail.com
-      '';
-
       programs.git = {
         enable = true;
 
         signing = {
-          key = "/home/${username}/.ssh/id_ed25519";
+          key = "${config.home.homeDirectory}/.ssh/id_ed25519";
           signByDefault = true;
         };
 
@@ -78,7 +73,7 @@
 
           gpg = {
             format = "ssh";
-            "ssh".allowedSignersFile = "/home/${username}/.config/git/allowed_signers";
+            "ssh".allowedSignersFile = "${config.xdg.configHome}/git/allowed_signers";
           };
 
           alias = {

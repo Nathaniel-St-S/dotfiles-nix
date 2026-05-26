@@ -20,12 +20,12 @@ I use these apps
 
 ### Core
 - **Shell**: zsh (nushell for interactive)
-- **Terminal**: ghostty
+- **Terminal**: kitty
 - **Editor**: neovim
 - **WM**: niri
 
 ### Desktop Environment
-- **Bar / Launcher / Dashboard / Notifications**: eww (custom)
+- **Bar / Launcher / Dashboard**: eww (custom)
 - **Lock Screen**: hyprlock
 - **Idle Daemon**: hypridle
 - **Display Manager**: sddm
@@ -90,7 +90,6 @@ Prefix a file with `_` if you don't want it to be imported.
 ```nix
 { inputs, self, ... }:
 let
-  username = "<username>";
   n = self.nixosModules;
   p = self.profiles;
 in
@@ -103,26 +102,29 @@ in
       p.bin
       p.graphical
       p.hmBase
-      {
-        home-manager = {
-          useGlobalPkgs = true;
-          useUserPackages = true;
-          extraSpecialArgs = { inherit inputs; username = username; };
-          sharedModules = [
-            inputs.nix-index-database.homeModules.nix-index
-            inputs.spicetify-nix.homeManagerModules.spicetify
-          ];
-          users.${username} = {
-            home.username = username;
-            home.homeDirectory = "/home/${username}";
-            home.stateVersion = "25.11"; # Or whatever version your Nix is on
-            programs.home-manager.enable = true;
+      (
+        { config, ... }:
+        {
+          home-manager = {
+            useGlobalPkgs = true;
+            useUserPackages = true;
+            extraSpecialArgs = { inherit inputs; };
+            sharedModules = [
+              inputs.nix-index-database.homeModules.nix-index
+              inputs.spicetify-nix.homeManagerModules.spicetify
+            ];
+            users.${username} = {
+              home.username = config.my.username;
+              home.homeDirectory = "/home/${config.my.username}";
+              home.stateVersion = "25.11"; # Or whatever version your Nix is on
+              programs.home-manager.enable = true;
+            };
           };
-        };
-      }
+        }
+      )
       {
         networking.hostName = "<hostname>";
-        my.username = username;
+        my.username = "<username>";
         system.stateVersion = "25.11"; # Update here as well
       }
     ];
@@ -151,13 +153,12 @@ generate-colors || random-wallpaper
 Managed via `keyd`:
 - CapsLock → Escape (tap) / Control (hold)
 - Tab → Meta (hold) / Tab (tap)
-- Shift+Space → Delete
 - Meta+Alt+R/S/P → reboot / suspend / poweroff
 
 #### Theming
 Wallpaper changes automatically update all application themes via `generate-colors`, which:
 1. Runs pywal to generate a colorscheme from the wallpaper
-2. Updates colors for eww, niri borders, and ghostty
+2. Updates colors for eww, niri borders, and kitty
 3. Reloads eww styles and niri config
 
 ---
@@ -189,9 +190,6 @@ gcollectd
 
 # Update flake inputs
 flakeup
-
-# Optimise nix store
-optimize
 ```
 
 ### Theming

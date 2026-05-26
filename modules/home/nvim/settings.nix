@@ -1,5 +1,4 @@
-{ ... }:
-{
+_: {
   flake.homeManagerModules.nvim = {
     programs.nixvim.opts = {
       number = true;
@@ -55,7 +54,6 @@
         foldsep = " ";
         foldinner = " ";
       };
-      # updatetime = 300;
     };
 
     programs.nixvim.extraConfigLua = /* lua */ ''
@@ -139,12 +137,6 @@
           vim.opt_local.spell     = true
         end,
       })
-      -- vim.api.nvim_create_autocmd("FileType", {
-      --   pattern  = "typst",
-      --   callback = function()
-      --     vim.keymap.set("i", "$", "$$<Left>", { buffer = true })
-      --   end,
-      -- })
     '';
   };
 }

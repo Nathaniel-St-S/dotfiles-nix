@@ -1,5 +1,4 @@
-{ ... }:
-{
+_: {
   flake.nixosModules.games =
     { pkgs, config, ... }:
     let
@@ -46,6 +45,7 @@
       ];
 
       home-manager.users.${username} = {
+        programs.rofi.plugins = with pkgs; [ rofi-games ];
         home.persistence."/persist".directories = [
           ".local/share/Steam"
           ".local/share/Heroic"

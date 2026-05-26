@@ -57,8 +57,6 @@
             ".cache/wal"
             ".cache/awww"
           ];
-
-          files = [ ];
         };
       };
     };

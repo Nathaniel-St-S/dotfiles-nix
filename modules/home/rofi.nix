@@ -1,5 +1,4 @@
-{ ... }:
-{
+_: {
   flake.homeManagerModules.rofi =
     { pkgs, ... }:
     let
@@ -31,9 +30,6 @@
       home.packages = [ rofi-generate-colors ];
       programs.rofi = {
         enable = true;
-        # plugins = with pkgs; [ rofimoji rofi-calc rofi-games ];
-        # iwmenu
-        # bzmenu
       };
 
       home.persistence."/persist".files = [ ".config/rofi/colors.rasi" ];

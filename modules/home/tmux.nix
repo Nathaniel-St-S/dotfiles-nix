@@ -1,5 +1,4 @@
-{ ... }:
-{
+_: {
   flake.homeManagerModules.tmux =
     { pkgs, ... }:
     let
@@ -36,22 +35,25 @@
       '';
     in
     {
-      home.packages = [ tmux-menu tmux-scratch ];
+      home.packages = [
+        tmux-menu
+        tmux-scratch
+      ];
 
       home.file.".local/share/tmux/plugins/tpm".source = pkgs.fetchFromGitHub {
         owner = "tmux-plugins";
-        repo  = "tpm";
-        rev   = "v3.1.0";
-        hash  = "sha256-CeI9Wq6tHqV68woE11lIY4cLoNY8XWyXyMHTDmFKJKI=";
+        repo = "tpm";
+        rev = "v3.1.0";
+        hash = "sha256-CeI9Wq6tHqV68woE11lIY4cLoNY8XWyXyMHTDmFKJKI=";
       };
 
       programs.tmux = {
-        enable        = true;
-        baseIndex     = 1;
-        escapeTime    = 0;
-        mouse         = true;
-        keyMode       = "vi";
-        terminal      = "screen-256color";
+        enable = true;
+        baseIndex = 1;
+        escapeTime = 0;
+        mouse = true;
+        keyMode = "vi";
+        terminal = "screen-256color";
         sensibleOnTop = false;
 
         plugins = with pkgs.tmuxPlugins; [

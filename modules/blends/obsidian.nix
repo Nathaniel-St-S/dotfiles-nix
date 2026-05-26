@@ -1,5 +1,4 @@
-{ ... }:
-{
+_: {
   flake.nixosModules.obsidian =
     { pkgs, config, ... }:
     let
@@ -26,7 +25,7 @@
       };
 
       obsidianFullCalendar = pkgs.stdenv.mkDerivation rec {
-        pname = "obsidian-git";
+        pname = "obsidian-full-calendar";
         version = "0.10.7";
 
         src = pkgs.fetchurl {
@@ -264,7 +263,7 @@
 
       home-manager.users.${username} = {
 
-      home.persistence."/persist".directories = [ ".config/obsidian" ];
+        home.persistence."/persist".directories = [ ".config/obsidian" ];
 
         programs.obsidian = {
           enable = true;

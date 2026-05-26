@@ -1,5 +1,4 @@
-{ ... }:
-{
+_: {
   flake.homeManagerModules.oh-my-posh =
     { pkgs, config, ... }:
     let

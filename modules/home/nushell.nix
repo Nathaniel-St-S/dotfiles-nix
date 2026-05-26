@@ -1,7 +1,11 @@
-{ ... }:
-{
+_: {
   flake.homeManagerModules.nushell =
-    { pkgs, config, flakePath, ... }:
+    {
+      pkgs,
+      config,
+      flakePath,
+      ...
+    }:
     let
       dataDir = config.xdg.dataHome;
       cacheDir = config.xdg.cacheHome;
@@ -104,7 +108,6 @@
           gcollect = "nh clean all --keep-since 7d --keep 3";
           gcollectd = "nh clean all --nogcroots";
           flakeup = "nix flake update --flake ${flakePath}";
-          optimize = "sudo nix-store --optimize";
 
           x = "exit";
           halt = "sudo halt";
@@ -182,17 +185,12 @@
             buffer_editor: "nvim"
           }
 
-          # LS commands
           def lf [] {
             ls | where type == file
           }
 
           def ldir [] {
             ls | where type == dir
-          }
-
-          def lk [] {
-            ls | sort-by size --reverse
           }
 
           def lc [] {
@@ -228,7 +226,6 @@
             | flatten
           }
 
-          # Extract archives
           def extract [...archives: string] {
             for archive in $archives {
               if not ($archive | path exists) {
@@ -247,7 +244,6 @@
                 "tbz2" => { tar xvjf $archive }
                 "tgz" => { tar xvzf $archive }
                 _ => {
-                  # Try to detect tar archives by full extension
                   if ($archive | str ends-with ".tar.bz2") {
                     tar xvjf $archive
                   } else if ($archive | str ends-with ".tar.gz") {
@@ -260,7 +256,6 @@
             }
           }
 
-          # Make a new directory and cd into it
           def --env mkcd [path: string] {
             mkdir $path
             cd $path

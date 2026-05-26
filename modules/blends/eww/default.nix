@@ -1,7 +1,7 @@
-{ ... }:
+_:
 let
   mkEwwCtl =
-    { pkgs, username }:
+    { pkgs }:
     let
       quotes-json = pkgs.writeText "eww-quotes.json" (builtins.readFile ./assets/quotes.json);
 
@@ -23,7 +23,7 @@ let
         ASSETS   = CONFIG / "assets"
         TMP      = Path("/tmp")
 
-        USERNAME    = os.environ.get("EWW_USERNAME", os.environ.get("USER", ""))
+        USERNAME    = os.environ.get("USER", "")
         QUOTES_FILE = Path(os.environ.get("EWW_QUOTES_FILE", str(ASSETS / "quotes.json")))
 
         def run(cmd: list, default: str = "") -> str:
@@ -761,7 +761,6 @@ let
       '';
 
       script = pkgs.writeShellScriptBin "eww-ctl" ''
-        export EWW_USERNAME="${username}"
         export EWW_QUOTES_FILE="${quotes-json}"
         exec ${pkgs.python3}/bin/python3 ${python-script} "$@"
       '';
@@ -787,7 +786,7 @@ in
       home-manager.users.${username} =
         { pkgs, ... }:
         let
-          eww-ctl = mkEwwCtl { inherit pkgs username; };
+          eww-ctl = mkEwwCtl { inherit pkgs; };
         in
         {
           home.packages = with pkgs; [

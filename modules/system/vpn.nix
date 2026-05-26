@@ -1,48 +1,54 @@
-{ ... }:
-{
+_: {
   flake.nixosModules.vpn =
     { pkgs, config, ... }:
     {
       services.mullvad-vpn.enable = true;
       services.resolved.enable = true;
 
-      networking.firewall.allowedUDPPorts = [ 41641 ];
-      networking.firewall.checkReversePath = "loose";
-      networking.nftables.enable = true;
-      networking.nftables.checkRuleset = false;
-
-      networking.nftables.tables.mullvad-tailscale = {
-        family = "inet";
-        content = ''
-          chain bypass-out {
-            type route hook output priority -1; policy accept;
-            ip daddr 100.64.0.0/10   ct mark set 0x00000f41 meta mark set 0x6d6f6c65
-            ip daddr 100.100.100.100 ct mark set 0x00000f41 meta mark set 0x6d6f6c65
-            ip6 daddr fd7a:115c::/32 ct mark set 0x00000f41 meta mark set 0x6d6f6c65
-          }
-          chain bypass-in {
-            type filter hook input priority -1; policy accept;
-            ip saddr 100.64.0.0/10   ct mark set 0x00000f41 meta mark set 0x6d6f6c65
-            ip6 saddr fd7a:115c::/32 ct mark set 0x00000f41 meta mark set 0x6d6f6c65
-          }
-        '';
+      networking = {
+        firewall = {
+          allowedUDPPorts = [ 41641 ];
+          checkReversePath = "loose";
+        };
+        nftables = {
+          enable = true;
+          checkRuleset = false;
+          tables.mullvad-tailscale = {
+            family = "inet";
+            content = ''
+              chain bypass-out {
+                type route hook output priority -1; policy accept;
+                ip daddr 100.64.0.0/10   ct mark set 0x00000f41 meta mark set 0x6d6f6c65
+                ip daddr 100.100.100.100 ct mark set 0x00000f41 meta mark set 0x6d6f6c65
+                ip6 daddr fd7a:115c::/32 ct mark set 0x00000f41 meta mark set 0x6d6f6c65
+              }
+              chain bypass-in {
+                type filter hook input priority -1; policy accept;
+                ip saddr 100.64.0.0/10   ct mark set 0x00000f41 meta mark set 0x6d6f6c65
+                ip6 saddr fd7a:115c::/32 ct mark set 0x00000f41 meta mark set 0x6d6f6c65
+              }
+            '';
+          };
+        };
       };
 
-      systemd.services.tailscaled.serviceConfig.ExecStartPost =
-        pkgs.writeShellScript "tailscale-nft-cgroup" ''
-          ${pkgs.nftables}/bin/nft add rule inet mullvad-tailscale bypass-out \
+      systemd.services = {
+        tailscaled = {
+          serviceConfig.ExecStartPost = pkgs.writeShellScript "tailscale-nft-cgroup" ''
+            ${pkgs.nftables}/bin/nft add rule inet mullvad-tailscale bypass-out \
             socket cgroupv2 level 2 "system.slice/tailscaled.service" \
             ct mark set 0x00000f41 meta mark set 0x6d6f6c65
+          '';
+          after = [ "mullvad-daemon.service" ];
+          wants = [ "mullvad-daemon.service" ];
+          partOf = [ "nftables.service" ];
+        };
+
+        mullvad-daemon.postStart = ''
+          while ! ${config.services.mullvad-vpn.package}/bin/mullvad status >/dev/null 2>&1; do sleep 1; done
+          ${config.services.mullvad-vpn.package}/bin/mullvad auto-connect set on
         '';
-
-      systemd.services.tailscaled.after = [ "mullvad-daemon.service" ];
-      systemd.services.tailscaled.wants = [ "mullvad-daemon.service" ];
-      systemd.services.tailscaled.partOf = [ "nftables.service" ];
-
-      systemd.services.mullvad-daemon.postStart = ''
-        while ! ${config.services.mullvad-vpn.package}/bin/mullvad status >/dev/null 2>&1; do sleep 1; done
-        ${config.services.mullvad-vpn.package}/bin/mullvad auto-connect set on
-      '';
+      };
 
       environment.persistence."/persist".directories = [
         "/etc/mullvad-vpn"

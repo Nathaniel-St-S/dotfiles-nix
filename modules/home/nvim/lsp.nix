@@ -1,5 +1,4 @@
-{ ... }:
-{
+_: {
   flake.homeManagerModules.nvim = {
     programs.nixvim.extraConfigLua = /* lua */ ''
       vim.api.nvim_create_autocmd("LspAttach", {

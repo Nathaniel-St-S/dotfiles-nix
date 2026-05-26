@@ -1,5 +1,4 @@
-{ ... }:
-{
+_: {
   flake.nixosModules.boot =
     {
       lib,
@@ -52,6 +51,14 @@
           ];
           default = "default";
         };
+        limitBoots = lib.mkOption {
+          type = lib.types.bool;
+          default = false;
+        };
+        bootLimit = lib.mkOption {
+          type = lib.types.int;
+          default = 5;
+        };
       };
 
       config.boot = {
@@ -59,16 +66,16 @@
         loader = {
           systemd-boot = lib.mkIf (cfg.bootloader == "systemd-boot") {
             enable = true;
-            configurationLimit = 5;
+            configurationLimit = lib.mkIf cfg.limitBoots cfg.bootLimit;
           };
           grub = lib.mkIf (cfg.bootloader == "grub") {
             enable = true;
             efiSupport = true;
-            configurationLimit = 5;
+            configurationLimit = lib.mkIf cfg.limitBoots cfg.bootLimit;
             device = "nodev";
           };
           efi.canTouchEfiVariables = true;
-          timeout = cfg.timeout;
+          inherit (cfg) timeout;
         };
 
         plymouth = lib.mkIf cfg.plymouth.enable {
