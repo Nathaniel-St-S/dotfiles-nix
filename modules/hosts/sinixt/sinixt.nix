@@ -1,6 +1,5 @@
 { inputs, self, ... }:
 let
-  username = "nathaniels";
   n = self.nixosModules;
   p = self.profiles;
 in
@@ -17,26 +16,30 @@ in
       n.vpn
       n.keyd
       n.impermanence
-      {
-        home-manager = {
-          useGlobalPkgs = true;
-          useUserPackages = true;
-          extraSpecialArgs = {
-            inherit inputs;
-            username = username;
+      (
+        { config, ... }:
+        {
+          home-manager = {
+            useGlobalPkgs = true;
+            useUserPackages = true;
+            extraSpecialArgs = {
+              inherit inputs;
+            };
+            sharedModules = [
+              # inputs.nix-index-database.homeModules.nix-index
+              # inputs.spicetify-nix.homeManagerModules.spicetify
+            ];
+            users.${config.my.username} = {
+              home = {
+                username = config.my.username;
+                homeDirectory = "/home/${config.my.username}";
+                stateVersion = "25.11";
+              };
+              programs.home-manager.enable = true;
+            };
           };
-          sharedModules = [
-            # inputs.nix-index-database.homeModules.nix-index
-            # inputs.spicetify-nix.homeManagerModules.spicetify
-          ];
-          users.${username} = {
-            home.username = username;
-            home.homeDirectory = "/home/${username}";
-            home.stateVersion = "25.11";
-            programs.home-manager.enable = true;
-          };
-        };
-      }
+        }
+      )
       {
         my.boot = {
           timeout = 0;
@@ -50,11 +53,18 @@ in
       }
       {
         networking.hostName = "sinixt";
-        my.username = username;
         system.stateVersion = "25.11";
       }
+      (
+        { config, ... }:
+        let
+          username = config.my.username;
+        in
+        {
+          systemd.tmpfiles.rules = [ "d /data/${username} 0700 ${username} users -" ];
+        }
+      )
       {
-        systemd.tmpfiles.rules = [ "d /data/${username} 0700 nathaniels users -" ];
         boot.initrd.systemd.enable = true;
         boot.initrd.systemd.services.rollback = {
           description = "Rollback btrfs root to blank snapshot";

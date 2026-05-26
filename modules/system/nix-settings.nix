@@ -1,10 +1,7 @@
 { ... }:
 {
   flake.nixosModules.settings =
-    { config, ... }:
-    let
-      stateVersion = config.my.stateVersion;
-    in
+    { ... }:
     {
       nix.settings = {
         substituters = [
@@ -26,6 +23,5 @@
         max-jobs = "auto";
         cores = 0;
       };
-      system.stateVersion = stateVersion;
     };
 }

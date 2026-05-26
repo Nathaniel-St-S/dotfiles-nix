@@ -13,17 +13,16 @@
           type = lib.types.str;
           default = "nathaniels";
         };
-        homeDirectory = lib.mkOption {
-          type = lib.types.str;
-          default = "/home/${config.my.username}";
-        };
-        stateVersion = lib.mkOption {
-          type = lib.types.str;
-          default = "25.11";
-        };
         flakePath = lib.mkOption {
           type = lib.types.str;
           default = "/home/${config.my.username}/dotfiles";
+        };
+      };
+
+      config = {
+        home-manager.extraSpecialArgs = {
+          username = config.my.username;
+          flakePath = config.my.flakePath;
         };
       };
     };
