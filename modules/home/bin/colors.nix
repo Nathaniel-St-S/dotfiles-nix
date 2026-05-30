@@ -8,7 +8,7 @@
       ...
     }:
     let
-      backgroundsPath = "/{config.home.homeDirectory}/Pictures/Wallpapers";
+      backgroundsPath = "${config.home.homeDirectory}/Pictures/Wallpapers";
       reloadCommands = lib.concatStringsSep "\n" config.colors.onReload;
 
       generate-colors = pkgs.writeShellApplication {
