@@ -280,6 +280,7 @@ _: {
 
           mini-pairs.enable = true;
           mini-ai.enable = true;
+          mini-surround.enable = true;
 
           tmux-navigator.enable = true;
 
