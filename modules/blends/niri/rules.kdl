@@ -46,6 +46,11 @@ window-rule {
 }
 
 window-rule {
+  match app-id=r#"^system-config-printer$"#
+  default-column-width { proportion 1.0; }
+}
+
+window-rule {
   match title="obsidian"
   default-column-width { proportion 1.0; }
 }

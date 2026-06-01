@@ -70,6 +70,7 @@ in
           n.niri
           n.eww
           n.files
+          n.printing
           # n.obsidian
           # n.spicetify
         ];
