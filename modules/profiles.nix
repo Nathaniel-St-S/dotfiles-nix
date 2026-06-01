@@ -69,6 +69,7 @@ in
           p.shell
           n.niri
           n.eww
+          n.files
           # n.obsidian
           # n.spicetify
         ];
