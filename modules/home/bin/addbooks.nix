@@ -228,14 +228,15 @@
                     echo "Format: .$FILE_EXT"
                     echo "File: $(basename "$FILE_PATH")"
 
-                    if ! ssh "$SERVER" "mkdir -p \"\$TARGET_DIR\""; then
+                    printf -v SAFE_DIR "%q" "$TARGET_DIR"
+                    if ! ssh "$SERVER" mkdir -p "$SAFE_DIR"; then
                       echo "❌ ERROR: Failed to create remote directory: $TARGET_DIR"
                       FAILED=$((FAILED + 1))
                       echo ""
                       continue
                     fi
 
-                    if rsync -aPvh "$FILE_PATH" "$SERVER:$TARGET_DIR/$FINAL_TITLE.$FILE_EXT"; then
+                    if rsync -aPvhs "$FILE_PATH" "$SERVER:$TARGET_DIR/$FINAL_TITLE.$FILE_EXT"; then
                       echo "✓ Success"
                       SUCCESS=$((SUCCESS + 1))
                     else
@@ -279,7 +280,8 @@
                   echo "============================================"
                   echo ""
 
-                  if ! ssh "$SERVER" "mkdir -p \"\$TARGET_DIR\""; then
+                  printf -v SAFE_DIR "%q" "$TARGET_DIR"
+                  if ! ssh "$SERVER" mkdir -p "$SAFE_DIR"; then
                     echo "❌ ERROR: Failed to create remote directory: $TARGET_DIR"
                     exit 1
                   fi
@@ -321,7 +323,7 @@
                         echo "Copying folder: $NEW_NAME"
                       fi
 
-                      if rsync -aPvh "$FILE_PATH/" "$SERVER:$TARGET_DIR/$NEW_NAME/"; then
+                      if rsync -aPvhs "$FILE_PATH/" "$SERVER:$TARGET_DIR/$NEW_NAME/"; then
                         echo "✓ Success"
                         SUCCESS=$((SUCCESS + 1))
                       else
@@ -336,7 +338,7 @@
                         echo "Copying: $NEW_NAME"
                       fi
 
-                      if rsync -aPvh "$FILE_PATH" "$SERVER:$TARGET_DIR/$NEW_NAME"; then
+                      if rsync -aPvhs "$FILE_PATH" "$SERVER:$TARGET_DIR/$NEW_NAME"; then
                         echo "✓ Success"
                         SUCCESS=$((SUCCESS + 1))
                       else
