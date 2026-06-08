@@ -8,6 +8,11 @@ _: {
           main = {
             capslock = "overload(control, esc)";
             tab = "overload(meta, tab)";
+            f9 = "toggle(gaming)";
+          };
+          gaming = {
+            capslock = "capslock";
+            tab = "tab";
           };
           "shift:S" = {
             capslock = "capslock";
