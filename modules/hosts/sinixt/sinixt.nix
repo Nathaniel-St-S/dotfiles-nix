@@ -16,6 +16,7 @@ in
       n.vpn
       n.keyd
       n.impermanence
+      n.discord
       (
         { config, ... }:
         {

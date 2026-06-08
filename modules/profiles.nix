@@ -73,7 +73,6 @@ in
           n.printing
           # n.obsidian
           # n.spicetify
-          n.discord
         ];
         home-manager.users.${config.my.username}.imports = with hm; [
           gtk
