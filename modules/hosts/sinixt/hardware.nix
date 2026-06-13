@@ -52,8 +52,8 @@
         ];
       };
       fileSystems."/data" = {
-        device = "/dev/disk/by-uuid/54c815da-63b0-41ae-85a3-e9a213577240";
-        fsType = "ext4";
+        device = "/dev/disk/by-uuid/9b794f49-2ee9-4d6b-9176-a13eab0d3f81";
+        fsType = "btrfs";
         options = [
           "defaults"
           "nofail"

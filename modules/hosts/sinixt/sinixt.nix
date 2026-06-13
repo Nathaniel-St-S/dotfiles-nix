@@ -65,7 +65,18 @@ in
           username = config.my.username;
         in
         {
-          systemd.tmpfiles.rules = [ "d /data/${username} 0700 ${username} users -" ];
+          systemd.services.init-data-dir = {
+            description = "Create /data user directory";
+            wantedBy = [ "multi-user.target" ];
+            after = [ "data.mount" ];
+            requires = [ "data.mount" ];
+            serviceConfig.Type = "oneshot";
+            script = ''
+              mkdir -p /data/${username}
+              chown ${username}:users /data/${username}
+              chmod 0700 /data/${username}
+            '';
+          };
         }
       )
       {
