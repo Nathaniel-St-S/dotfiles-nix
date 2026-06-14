@@ -40,6 +40,10 @@ _: {
           # Compression tools
           zip
           unzip
+
+          #Programming languages
+          zig
+          python3
         ];
       };
     };
