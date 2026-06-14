@@ -444,6 +444,42 @@ let
                 dt, di = t2 - t1, i2 - i1
                 print(int((1 - di / dt) * 100) if dt else 0)
 
+
+        _DISK_SKIP_FSTYPES = {
+            "tmpfs", "devtmpfs", "efivarfs", "overlay", "proc", "sysfs",
+            "cgroup", "cgroup2", "devpts", "none", "squashfs", "autofs",
+            "binfmt_misc", "mqueue", "pstore", "bpf", "tracefs",
+            "configfs", "debugfs", "fusectl", "hugetlbfs", "ramfs",
+        }
+
+        def _human_bytes(b: float) -> str:
+            for unit in ("B", "K", "M", "G", "T"):
+                if b < 1024:
+                    return f"{b:.0f}{unit}" if unit == "B" else f"{b:.1f}{unit}"
+                b /= 1024
+            return f"{b:.1f}P"
+
+        def _disk_usage_total() -> str:
+            out = run(["df", "-B1", "--output=source,fstype,size,used"])
+            seen = set()
+            total_size = total_used = 0
+            for line in out.splitlines()[1:]:
+                parts = line.split()
+                if len(parts) != 4:
+                    continue
+                source, fstype, size, used = parts
+                if fstype in _DISK_SKIP_FSTYPES:
+                    continue
+                if not source.startswith("/dev"):
+                    continue
+                if source in seen:
+                    continue
+                seen.add(source)
+                total_size += int(size)
+                total_used += int(used)
+            return f"{_human_bytes(total_used)} / {_human_bytes(total_size)}"
+
+
         def cmd_task(args):
             if args.action == "up":
                 out = run(["uptime", "-p"])
@@ -459,8 +495,7 @@ let
                 print(f"{int((user + sys_t) * 100 / total)}%" if total else "0%")
 
             elif args.action == "disk":
-                parts = run(["df", "-h", "/"]).splitlines()[-1].split()
-                print(f"{parts[2]} / {parts[3]}")
+                print(_disk_usage_total())
 
             elif args.action == "mem":
                 info  = _read_meminfo()
@@ -474,7 +509,7 @@ let
 
         def _todo_items() -> list:
             raw   = run(["todo.sh", "list"])
-            lines = raw.splitlines()[:-2]  # drop trailing summary lines
+            lines = raw.splitlines()[:-2]
             lines = [_ANSI.sub("", l) for l in lines]
             return [l for l in lines if not re.match(r"\d+\s+x", l)]
 

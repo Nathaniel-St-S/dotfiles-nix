@@ -246,7 +246,7 @@ _: {
           	(box	:orientation "v"
           			:class "applications"
           			:space-evenly "false"
-          			:spacing 12
+          			:spacing 17
           	(button :class "app-zen-browser"
           			:onclick "eww-ctl open zen-browser" "")
           	(button :class "app-codeberg"
@@ -324,6 +324,14 @@ _: {
           				:text "")
           		(label  :class "uptime-text"
           				:text "''${uptime} uptime"))
+              (box	:class "cpu-usage"
+                  :orientation "h"
+                  :space-evenly "false"
+                  :spacing 20
+              (label 	:class "tasklabel-cpu"
+                  :text "")
+              (label  :class "cpu-usage-text"
+                  :text "''${cpuavg} avg"))
           		(box	:class "mem-usage"
           				:orientation "h"
           				:space-evenly "false"
@@ -728,6 +736,23 @@ _: {
 
           .dashboard .todo,
           .dashboard .uptime {
+              font-family: "Maple Mono NF CN";
+              font-style: italic;
+              font-size: 1em;
+          }
+
+          .dashboard .tasklabel-todo,
+          .dashboard .tasklabel-time,
+          .dashboard .tasklabel-cpu {
+              font-family: "Maple Mono NF CN";
+              font-size: 1.3em;
+              font-weight: bold;
+          }
+
+          .dashboard .todo,
+          .dashboard .uptime,
+          .dashboard .cpu-usage,
+          .dashboard .cpu-usage-text {
               font-family: "Maple Mono NF CN";
               font-style: italic;
               font-size: 1em;
