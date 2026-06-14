@@ -10,24 +10,53 @@ _: {
               zls.enable = true;
               nixd.enable = true;
               bashls.enable = true;
+              just.enable = true;
               clangd.enable = true;
               lua_ls.enable = true;
               pyright.enable = true;
               tinymist.enable = true;
               marksman.enable = true;
-              # cssls.enable = true;
-              # emmet_language_server.enable = true;
-              # html.enable = true;
-              # jsonls.enable = true;
-              # ts_ls.enable = true;
-              # eslint.enable = true;
-              # elmls.enable = true;
-              # gopls.enable = true;
-              # rust_analyzer = {
-              #   enable = true;
-              #   installCargo = true;
-              #   installRustc = true;
-              # };
+              cssls.enable = true;
+              emmet_language_server.enable = true;
+              html.enable = true;
+              jsonls.enable = true;
+              ts_ls.enable = true;
+              eslint.enable = true;
+              elmls.enable = true;
+              gopls.enable = true;
+              rust_analyzer = {
+                enable = true;
+                installCargo = true;
+                installRustc = true;
+              };
+            };
+          };
+          conform-nvim = {
+            enable = true;
+            settings.formatters_by_ft = {
+              nix = [ "nixfmt" ];
+              lua = [ "stylua" ];
+              python = [ "ruff_format" ];
+              zig = [ "zigfmt" ];
+              c = [ "clang_format" ];
+              cpp = [ "clang_format" ];
+              sh = [ "shfmt" ];
+              bash = [ "shfmt" ];
+              json = [ "prettier" ];
+              yaml = [ "prettier" ];
+              html = [ "prettier" ];
+              css = [ "prettier" ];
+              scss = [ "prettier" ];
+              javascript = [ "prettier" ];
+              typescript = [ "prettier" ];
+              javascriptreact = [ "prettier" ];
+              typescriptreact = [ "prettier" ];
+              markdown = [ "prettier" ];
+              toml = [ "taplo" ];
+              go = [ "gofumpt" ];
+              rust = [ "rustfmt" ];
+              typst = [ "typstyle" ];
+              elm = [ "elm_format" ];
             };
           };
 
@@ -283,6 +312,8 @@ _: {
           mini-surround.enable = true;
 
           tmux-navigator.enable = true;
+
+          just.enable = true;
 
           typst-vim.enable = true;
           typst-preview.enable = true;

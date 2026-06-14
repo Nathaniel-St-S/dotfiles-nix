@@ -43,17 +43,27 @@ in
         ];
 
         extraPackages = with pkgs; [
-          ripgrep
-          fd
-          ruff
-          zls
-          shellcheck
+          clang-tools
           cppcheck
-          nixfmt
-          nixfmt-tree
-          statix
+          elmPackages.elm-format
+          fd
+          gofumpt
           luajitPackages.luacheck
           markdownlint-cli
+          nixfmt
+          nixfmt-tree
+          prettier
+          ripgrep
+          ruff
+          rustfmt
+          shellcheck
+          shfmt
+          statix
+          stylua
+          taplo
+          typstyle
+          zig
+          zls
         ];
 
         plugins.lsp.servers.nixd.settings.nixd = {

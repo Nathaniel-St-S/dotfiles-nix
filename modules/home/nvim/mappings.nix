@@ -200,7 +200,7 @@ _: {
           {
             mode = "n";
             key = "<leader>f";
-            action = ":lua vim.lsp.buf.format({ async = true })<CR>";
+            action = ":lua require('conform').format({ async = true, lsp_fallback = true })<CR>";
             options = o;
           }
           {
