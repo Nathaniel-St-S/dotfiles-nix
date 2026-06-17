@@ -60,6 +60,11 @@ window-rule {
   default-column-width { proportion 1.0; }
 }
 
+window-rule {
+  match app-id=r#"^vesktop$"#
+  default-column-width { proportion 1.0; }
+}
+
 layer-rule {
   match namespace="^awww-daemon$"
   place-within-backdrop true

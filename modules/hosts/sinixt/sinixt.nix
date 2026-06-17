@@ -2,6 +2,7 @@
 let
   n = self.nixosModules;
   p = self.profiles;
+  h = self.homeManagerModules;
 in
 {
   flake.nixosConfigurations.sinixt = inputs.nixpkgs.lib.nixosSystem {
@@ -16,7 +17,6 @@ in
       n.vpn
       n.keyd
       n.impermanence
-      n.discord
       (
         { config, ... }:
         {
@@ -29,6 +29,7 @@ in
             sharedModules = [
               # inputs.nix-index-database.homeModules.nix-index
               inputs.spicetify-nix.homeManagerModules.spicetify
+              h.vesktop
             ];
             users.${config.my.username} = {
               home = {

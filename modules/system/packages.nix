@@ -33,7 +33,7 @@ _: {
         nixpkgs.config.allowUnfreePredicate =
           pkg: config.my.allowUnfree || builtins.elem (lib.getName pkg) config.my.allowedUnfreePackages;
         environment.systemPackages = with pkgs; [
-          #Core
+          # Core
           pciutils
           inputs.agenix.packages.${pkgs.stdenv.hostPlatform.system}.default
 
@@ -41,9 +41,12 @@ _: {
           zip
           unzip
 
-          #Programming languages
+          # Programming languages
           zig
           python3
+
+          # Editing
+          easyeffects
         ];
       };
     };
