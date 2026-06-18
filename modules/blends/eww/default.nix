@@ -691,7 +691,7 @@ let
             window = args.window
 
             if window == "wifi":
-                popen("kitty", "--class=popup-term", "-e", "nmtui"); return
+                popen("nm-connection-editor"); return
 
             if window == "audio":
                 popen("pwvucontrol"); return
@@ -833,6 +833,7 @@ in
             brightnessctl
             wireplumber
             networkmanager
+            networkmanagerapplet
             inotify-tools
             jq
             dbus
