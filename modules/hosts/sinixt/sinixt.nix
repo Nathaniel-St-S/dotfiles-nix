@@ -77,7 +77,7 @@ in
               mkdir -p /data/${username}
               chown ${username}:users /data/${username}
               chmod 0700 /data/${username}
-              ln -s /data/${username}/ /home/${username}/data
+              ln -sfn /data/${username}/ /home/${username}/data
             '';
           };
         }
