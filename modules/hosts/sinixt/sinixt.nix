@@ -17,6 +17,7 @@ in
       n.vpn
       n.keyd
       n.impermanence
+      n.zram
       (
         { config, ... }:
         {

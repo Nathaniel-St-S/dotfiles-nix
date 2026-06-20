@@ -59,7 +59,13 @@
           "nofail"
         ];
       };
-      swapDevices = [ ];
+      swapDevices = [
+        {
+          device = "/persist/swapfile";
+          size = 8192;
+          options = [ "pri=10" ];
+        }
+      ];
       nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
       hardware.enableRedistributableFirmware = true;
       hardware.cpu.amd.updateMicrocode = lib.mkDefault config.hardware.enableRedistributableFirmware;
