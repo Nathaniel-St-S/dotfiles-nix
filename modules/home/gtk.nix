@@ -49,7 +49,7 @@ _: {
 
       home.sessionVariables = {
         GTK_THEME = "adw-gtk3-dark";
-        QT_QPA_PLATFORMTHEME = "gtk2";
+        QT_QPA_PLATFORMTHEME = "gtk3";
         QT_STYLE_OVERRIDE = "adwaita-dark";
       };
     };
