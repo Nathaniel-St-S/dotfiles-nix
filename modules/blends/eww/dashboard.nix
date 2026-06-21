@@ -47,6 +47,7 @@ _: {
           (defpoll cpuavg     :interval "60s" :initial "0%"    "eww-ctl task cpuavg")
           (defpoll disk-usage :interval "1h"  :initial "N/A"   "eww-ctl task disk")
           (defpoll mem-usage  :interval "30s" :initial "0 / 0" "eww-ctl task mem")
+          (defpoll swap-usage :interval "30s" :initial "0 / 0" "eww-ctl task swap")
 
           (defwidget profile []
               (box :orientation "v"
@@ -339,7 +340,7 @@ _: {
           		(label 	:class "tasklabel-mem"
           				:text "")
           		(label  :class "mem-usage"
-          				:text "''${mem-usage} used"))
+          				:text "''${mem-usage} used │ (''${swap-usage} swap)"))
           		(box	:class "disk-usage"
           			:orientation "h"
           			:space-evenly "false"

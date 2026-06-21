@@ -477,7 +477,7 @@ let
                 seen.add(source)
                 total_size += int(size)
                 total_used += int(used)
-            return f"{_human_bytes(total_used)} / {_human_bytes(total_size)}"
+            return f"{_human_bytes(total_used)} / {_human_bytes(total_size - total_used)}"
 
 
         def cmd_task(args):
@@ -503,7 +503,13 @@ let
                 used  = total
                 for k in ("MemFree", "Buffers", "Cached", "SReclaimable"):
                     used -= info.get(k, 0)
-                print(f"{used // 1024}kb / {total // 1024}kb")
+                print(f"{used // 1024 // 1024}G / {total // 1024 // 1024}G")
+
+            elif args.action == "swap":
+                info  = _read_meminfo()
+                total = info.get("SwapTotal", 0)
+                used  = total - info.get("SwapFree", 0)
+                print(f"{used // 1024 // 1024}G / {total // 1024 // 1024}G")
 
         _ANSI = re.compile(r"\x1b\[[0-9;]*[JKmsu]")
 
@@ -739,7 +745,7 @@ let
                 ("colors",     ["generate"]),
                 ("quotes",     ["quote", "author", "update"]),
                 ("sysinfo",    ["mem", "cpu"]),
-                ("task",       ["up", "cpuavg", "disk", "mem"]),
+                ("task",       ["up", "cpuavg", "disk", "mem", "swap"]),
                 ("weather",    ["getdata", "icon", "city", "country", "temp", "hex", "stat"]),
                 ("music",      ["next", "previous", "toggle", "title", "artist", "album",
                                 "status", "statusicon", "player", "coverloc",
