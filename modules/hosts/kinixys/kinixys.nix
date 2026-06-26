@@ -61,6 +61,12 @@ in
         system.stateVersion = "25.11";
       }
       {
+        services.logind.settings.Login = {
+          HandleLidSwitch = "suspend";
+          HandleLidSwitchExternalPower = "suspend";
+        };
+      }
+      {
 
         boot.initrd.systemd.enable = true;
         boot.initrd.systemd.services.rollback = {

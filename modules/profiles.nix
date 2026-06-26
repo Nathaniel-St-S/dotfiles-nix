@@ -40,7 +40,7 @@ in
       {
         imports = [
           p.base
-          n.laptop
+          n.power
           n.bluetooth
         ];
       };

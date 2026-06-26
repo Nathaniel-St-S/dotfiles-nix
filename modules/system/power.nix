@@ -1,5 +1,5 @@
 _: {
-  flake.nixosModules.laptop = {
+  flake.nixosModules.power = {
     powerManagement.enable = true;
     services = {
       thermald.enable = true;
@@ -32,10 +32,6 @@ _: {
           START_CHARGE_THRESH_BAT0 = 65;
           STOP_CHARGE_THRESH_BAT0 = 90;
         };
-      };
-      logind.settings.Login = {
-        HandleLidSwitch = "suspend";
-        HandleLidSwitchExternalPower = "suspend";
       };
     };
   };
