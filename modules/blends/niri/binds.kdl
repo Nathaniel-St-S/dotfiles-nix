@@ -3,10 +3,10 @@ binds {
   Mod+W              { spawn "eww-ctl" "popup" "bar"; }
   Mod+V              { spawn "kitty" "--class=popup-term" "-e" "clipse"; }
   Mod+N              { spawn "eww-ctl" "popup" "notification-center"; }
+  Mod+E              { spawn "nautilus"; }
   Mod+S              { spawn "spotify" "--enable-features=UseOzonePlatform,WaylandWindowDecorations" "--ozone-platform=wayland" "%U"; }
   Mod+Shift+O        { spawn "obsidian" "--enable-features=UseOzonePlatform,WaylandWindowDecorations" "--ozone-platform=wayland" "%U"; }
   Mod+Return         { spawn "kitty" "-e" "nu"; }
-  Mod+Alt+Return     { spawn "kitty"; }
   Mod+Space          { spawn-sh "rofi -show drun || pkill rofi"; }
   Mod+Shift+W        { spawn "waypaper"; }
   Mod+Shift+B        { spawn "eww-ctl" "popup" "dashboard"; }
