@@ -2,54 +2,54 @@ _: {
   flake.homeManagerModules.clipse =
     {
       lib,
-      pkgs,
       config,
+      pkgs,
       ...
     }:
     let
-      clipseConfig = pkgs.writeText "clipse-config.json" ''
-        {
-            "allowDuplicates": false,
-            "historyFile": "clipboard_history.json",
-            "maxHistory": 100,
-            "logFile": "clipse.log",
-            "themeFile": "custom_theme.json",
-            "tempDir": "tmp_files",
-            "imageDisplay": {
-                "type": "kitty",
-                "scaleX": 9,
-                "scaleY": 9,
-                "heightCut": 2
-            },
-            "keyBindings": {
-                "choose": "enter",
-                "clearSelected": "S",
-                "down": "down",
-                "end": "end",
-                "filter": "/",
-                "home": "home",
-                "more": "?",
-                "nextPage": "right",
-                "prevPage": "left",
-                "preview": " ",
-                "quit": "q",
-                "remove": "x",
-                "selectDown": "ctrl+down",
-                "selectSingle": "s",
-                "selectUp": "ctrl+up",
-                "togglePin": "p",
-                "togglePinned": "tab",
-                "up": "up",
-                "yankFilter": "ctrl+s"
-            }
-        }
-      '';
+      clipseConfig = {
+        allowDuplicates = false;
+        historyFile = "clipboard_history.json";
+        maxHistory = 100;
+        logFile = "clipse.log";
+        themeFile = "custom_theme.json";
+        tempDir = "tmp_files";
+        imageDisplay = {
+          type = "kitty";
+          scaleX = 9;
+          scaleY = 9;
+          heightCut = 2;
+        };
+        keyBindings = {
+          choose = "enter";
+          clearSelected = "S";
+          down = "down, j";
+          end = "end";
+          filter = "/";
+          home = "home";
+          more = "?";
+          nextPage = "right,l";
+          prevPage = "left,h";
+          preview = "i";
+          quit = "q,esc";
+          remove = "x";
+          selectDown = "ctrl+down,J";
+          selectSingle = "s,V";
+          selectUp = "ctrl+up,K";
+          togglePin = "p";
+          togglePinned = "tab";
+          up = "up,k";
+          yankFilter = "ctrl+s";
+        };
+      };
     in
     {
       home = {
         packages = with pkgs; [
           clipse
         ];
+
+        file.".config/clipse/config.json".text = builtins.toJSON clipseConfig;
 
         file.".config/wal/templates/colors-clipse.json".text = ''
           {{
@@ -84,11 +84,6 @@ _: {
 
         activation.clipseWalTheme = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
           mkdir -p "${config.home.homeDirectory}/.config/clipse"
-
-          if [ ! -f "${config.home.homeDirectory}/.config/clipse/config.json" ]; then
-            cp ${clipseConfig} "${config.home.homeDirectory}/.config/clipse/config.json"
-            chmod 644 "${config.home.homeDirectory}/.config/clipse/config.json"
-          fi
 
           ln -sf "${config.home.homeDirectory}/.cache/wal/colors-clipse.json" \
                  "${config.home.homeDirectory}/.config/clipse/custom_theme.json"
