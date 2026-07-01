@@ -18,6 +18,7 @@ in
       n.keyd
       n.impermanence
       n.zram
+      n.power
       (
         { config, ... }:
         {
