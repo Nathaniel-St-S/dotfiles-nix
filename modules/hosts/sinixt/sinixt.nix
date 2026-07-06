@@ -19,6 +19,7 @@ in
       n.impermanence
       n.zram
       n.power
+      n.obs
       (
         { config, ... }:
         {
