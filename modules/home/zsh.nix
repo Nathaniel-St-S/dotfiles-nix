@@ -18,8 +18,6 @@ _: {
           ripgrep
           fd
         ];
-
-        persistence."/persist".files = [ ".config/zsh/.zsh_history" ];
       };
 
       programs.zsh = {

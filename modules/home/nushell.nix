@@ -20,8 +20,6 @@ _: {
         tree
       ];
 
-      home.persistence."/persist".files = [ ".config/nushell/history.sqlite3" ];
-
       programs.nushell = {
         enable = true;
 
