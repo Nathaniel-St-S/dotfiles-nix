@@ -45,8 +45,8 @@ _: {
           zig
           python3
 
-          # Editing
-          easyeffects
+          # Office suite
+          libreoffice
         ];
       };
     };
