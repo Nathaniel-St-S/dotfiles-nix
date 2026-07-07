@@ -48,6 +48,8 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    eww-config.url = "git+ssh://git@codeberg.org/Nathaniel-St-S/eww-config?ref=master&shallow=1";
+
     agenix = {
       url = "github:ryantm/agenix";
       inputs.nixpkgs.follows = "nixpkgs";

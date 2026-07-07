@@ -30,6 +30,7 @@ in
             sharedModules = [
               # inputs.nix-index-database.homeModules.nix-index
               inputs.spicetify-nix.homeManagerModules.spicetify
+              inputs.eww-config.homeManagerModules.default
             ];
             users.${config.my.username} = {
               home = {
@@ -56,6 +57,15 @@ in
           kernel = "zen";
         };
       }
+      (
+        { config, ... }:
+        {
+          age.secrets.weather = {
+            file = "${inputs.secrets}/misc/weather.age";
+            owner = config.my.username;
+          };
+        }
+      )
       {
         networking.hostName = "kinixys";
         system.stateVersion = "25.11";

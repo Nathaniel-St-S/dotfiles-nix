@@ -68,10 +68,8 @@ in
         imports = [
           p.shell
           n.niri
-          n.eww
           n.files
           n.printing
-          # n.obsidian
           n.spicetify
         ];
         home-manager.users.${config.my.username}.imports = with hm; [
