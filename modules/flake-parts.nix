@@ -1,21 +1,41 @@
-{ inputs, lib, ... }:
-{
+{ inputs, lib, ... }: {
   options.flake = inputs.flake-parts.lib.mkSubmoduleOptions {
-    homeManagerModules = lib.mkOption {
-      type = lib.types.attrsOf lib.types.deferredModule;
+
+    modules = lib.mkOption {
       default = { };
+      type = lib.types.attrsOf (
+        lib.types.submodule (
+          { ... }: {
+            options = {
+              system = lib.mkOption {
+                type = lib.types.deferredModule;
+                default = { };
+              };
+              home = lib.mkOption {
+                type = lib.types.deferredModule;
+                default = { };
+              };
+            };
+          }
+        )
+      );
+
+      apply = lib.mapAttrs (
+        _name: value: { ... }: {
+          imports = [ value.system ];
+          home-manager.sharedModules = [ value.home ];
+        }
+      );
     };
-    hardware = lib.mkOption {
-      type = lib.types.attrsOf lib.types.deferredModule;
-      default = { };
-    };
+
     profiles = lib.mkOption {
       type = lib.types.attrsOf lib.types.deferredModule;
       default = { };
     };
-  };
 
-  config = {
-    systems = [ "x86_64-linux" ];
+    hardware = lib.mkOption {
+      type = lib.types.attrsOf lib.types.deferredModule;
+      default = { };
+    };
   };
 }

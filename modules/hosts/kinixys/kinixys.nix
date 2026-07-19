@@ -1,23 +1,12 @@
 { inputs, self, ... }:
 let
-  n = self.nixosModules;
   p = self.profiles;
 in
 {
   flake.nixosConfigurations.kinixys = inputs.nixpkgs.lib.nixosSystem {
     specialArgs = { inherit inputs self; };
     modules = [
-      self.hardware.kinixys
-
-      p.laptop
-      p.bin
-      p.graphical
-      p.hmBase
-
-      n.vpn
-      n.keyd
-      n.impermanence
-      n.zram
+      p.kinixys
       (
         { config, ... }:
         {
@@ -28,9 +17,7 @@ in
               inherit inputs;
             };
             sharedModules = [
-              # inputs.nix-index-database.homeModules.nix-index
-              inputs.spicetify-nix.homeManagerModules.spicetify
-              inputs.eww-config.homeManagerModules.default
+              inputs.nix-index-database.homeModules.nix-index
             ];
             users.${config.my.username} = {
               home = {
@@ -54,18 +41,9 @@ in
             enable = true;
             theme = "lone";
           };
-          kernel = "zen";
+          kernel = "default";
         };
       }
-      (
-        { config, ... }:
-        {
-          age.secrets.weather = {
-            file = "${inputs.secrets}/misc/weather.age";
-            owner = config.my.username;
-          };
-        }
-      )
       {
         networking.hostName = "kinixys";
         system.stateVersion = "25.11";

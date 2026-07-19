@@ -1,6 +1,5 @@
-{ ... }:
-{
-  flake.homeManagerModules.sysinfo =
+_: {
+  flake.modules.sysinfo.home =
     { pkgs, ... }:
     let
       sysinfo = pkgs.writeShellScriptBin "sysinfo" /* bash */ ''

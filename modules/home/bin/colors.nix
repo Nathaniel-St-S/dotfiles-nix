@@ -1,6 +1,5 @@
-{ ... }:
-{
-  flake.homeManagerModules.colors =
+_: {
+  flake.modules.colors.home =
     {
       config,
       lib,
@@ -44,6 +43,9 @@
             echo "Reloading eww styles..."
             eww reload
           fi
+
+          swaync-client --reload-config
+          swaync-client --reload-css
 
           echo "POST-COMMAND FINISHED at $(date)"
           echo "---"

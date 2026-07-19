@@ -1,114 +1,136 @@
 { config, ... }:
 let
-  n = config.flake.nixosModules;
-  hm = config.flake.homeManagerModules;
+  m = config.flake.modules;
   p = config.flake.profiles;
+  h = config.flake.hardware;
 in
 {
   flake.profiles = {
-    minimal =
-      { ... }:
-      {
-        imports = with n; [
-          audio
-          base
-          boot
-          locale
-          networking
-          packages
-          security
-          settings
-          ssh
-          user
-        ];
-      };
+    minimal = {
+      imports = with m; [
+        audio
+        globals
+        boot
+        locale
+        networking
+        packages
+        security
+        settings
+        ssh
+        user
+      ];
+    };
 
-    base =
-      { ... }:
-      {
-        imports = [
-          p.minimal
-          n.display
-          n.fonts
-          n.nh
-          n.portal
-        ];
-      };
+    nixosCore = {
+      imports = [
+        p.minimal
+      ]
+      ++ (with m; [
+        display
+        fonts
+        nh
+        portal
+      ]);
+    };
 
-    laptop =
-      { ... }:
-      {
-        imports = [
-          p.base
-          n.power
-          n.bluetooth
-        ];
-      };
+    shell = {
+      imports = with m; [
+        nh
+        zsh
+        oh-my-posh
+        # nix-index
+        zoxide
+        nushell
+        nvim
+        tmux
+      ];
+    };
 
-    shell =
-      { config, ... }:
-      {
-        imports = with n; [
-          nh
-        ];
-        home-manager.users.${config.my.username}.imports = with hm; [
-          zsh
-          oh-my-posh
-          # nix-index
-          zoxide
-          nushell
-          nvim
-          tmux
-        ];
-      };
+    graphical = {
+      imports = with m; [
+        eww
+        mpv
+        niri
+        files
+        printing
+        spotify
+        gtk
+        zen
+        rofi
+        kitty
+        clipse
+        loupe
+        swaync
+        sunsetr
+        hypridle
+        hyprlock
+        batsignal
+      ];
+    };
 
-    graphical =
-      { config, ... }:
-      {
-        imports = [
-          p.shell
-          n.niri
-          n.files
-          n.printing
-          n.spicetify
-        ];
-        home-manager.users.${config.my.username}.imports = with hm; [
-          gtk
-          kitty
-          hypridle
-          hyprlock
-          sunsetr
-          sioyek
-          clipse
-          rofi
-          zen
-        ];
-      };
+    bin = {
+      imports = with m; [
+        addbooks
+        addmovies
+        addmusic
+        devshell-init
+        sysinfo
+        colors
+      ];
+    };
 
-    bin =
-      { config, ... }:
-      {
-        imports = with n; [
-          addbooks
-        ];
-        home-manager.users.${config.my.username}.imports = with hm; [
-          addmovies
-          addmusic
-          devshell-init
-          sysinfo
-          colors
-        ];
-      };
+    homeManagerCore = {
+      imports = with m; [
+        dev
+        sessionVars
+        git
+        xdg
+      ];
+    };
 
-    hmBase =
-      { config, ... }:
-      {
-        home-manager.users.${config.my.username}.imports = with hm; [
-          dev
-          env
-          git
-          xdg
-        ];
-      };
+    kinixys = {
+      imports = [
+        h.kinixys
+      ]
+      ++ (with p; [
+        nixosCore
+        homeManagerCore
+        bin
+        shell
+        graphical
+      ])
+      ++ (with m; [
+        mullvad
+        keyd
+        impermanence
+        zram
+        power
+        bluetooth
+      ]);
+    };
+
+    sinixt = {
+      imports = [
+        h.sinixt
+      ]
+      ++ (with p; [
+        nixosCore
+        homeManagerCore
+        bin
+        shell
+        graphical
+      ])
+      ++ (with m; [
+        mullvad
+        keyd
+        impermanence
+        zram
+        games
+        power
+        editing
+        vesktop
+      ]);
+    };
+
   };
 }

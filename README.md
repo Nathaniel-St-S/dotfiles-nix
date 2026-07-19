@@ -8,6 +8,9 @@
 ### Eww Bar & Dashboard
 ![Eww Bar & Dashboard](pics/eww_bar_dashboard.png)
 
+### Eww Quick Panel
+![Quick Panel](pics/quickpanel.png)
+
 ## Table of Contents
 - [Screenshots](#screenshots)
 - [Applications](#applications)
@@ -25,20 +28,20 @@ I use these apps
 - **WM**: niri
 
 ### Desktop Environment
-- **Bar / Launcher / Dashboard**: eww (custom)
+- **Bar and Dashboard**: eww
 - **Lock Screen**: hyprlock
 - **Idle Daemon**: hypridle
+- **Notifications**: swaync
 - **Display Manager**: sddm
 - **Wallpaper**: waypaper + awww
 - **Theming**: pywal
 
 ### Apps
 - **Browser**: zen
-- **Music**: spotify + spicetify
 
 ### System
 - **Keyboard Remapping**: keyd
-- **Power Management**: tlp (laptop only)
+- **Power Management**: autocpu-freq
 
 ---
 
@@ -90,7 +93,7 @@ Prefix a file with `_` if you don't want it to be imported.
 ```nix
 { inputs, self, ... }:
 let
-  n = self.nixosModules;
+  m = self.modules;
   p = self.profiles;
 in
 {
@@ -98,10 +101,12 @@ in
     specialArgs = { inherit inputs self; };
     modules = [
       self.hardware.<hostname>
-      p.laptop  # Lid switching behaviour and tlp power management
+      p.nixosCore
+      p.shell
       p.bin
       p.graphical
-      p.hmBase
+      p.homeManagerCore
+      m.zram # If you prefer to have zram swap on your systems
       (
         { config, ... }:
         {
@@ -111,7 +116,6 @@ in
             extraSpecialArgs = { inherit inputs; };
             sharedModules = [
               inputs.nix-index-database.homeModules.nix-index
-              inputs.spicetify-nix.homeManagerModules.spicetify
             ];
             users.${username} = {
               home.username = config.my.username;
@@ -154,6 +158,8 @@ Managed via `keyd`:
 - CapsLock → Escape (tap) / Control (hold)
 - Tab → Meta (hold) / Tab (tap)
 - Meta+Alt+R/S/P → reboot / suspend / poweroff
+- Escape → grave (`)
+- Shift+Escape → tilde (~)
 
 #### Theming
 Wallpaper changes automatically update all application themes via `generate-colors`, which:

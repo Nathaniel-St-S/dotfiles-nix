@@ -1,6 +1,5 @@
-{ ... }:
-{
-  flake.homeManagerModules.devshell-init =
+_: {
+  flake.modules.devshell-init.home =
     { pkgs, flakePath, ... }:
     let
       devshell-init = pkgs.writeShellApplication {

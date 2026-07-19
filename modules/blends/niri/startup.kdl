@@ -1,9 +1,0 @@
-spawn-at-startup "sunsetr"
-spawn-at-startup "hypridle"
-spawn-at-startup "awww-daemon"
-spawn-at-startup "generate-colors"
-spawn-sh-at-startup "clipse -listen"
-spawn-sh-at-startup "eww daemon"
-hotkey-overlay {
-  skip-at-startup
-}

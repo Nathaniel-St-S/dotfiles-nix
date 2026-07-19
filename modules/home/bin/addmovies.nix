@@ -1,6 +1,5 @@
-{ ... }:
-{
-  flake.homeManagerModules.addmovies =
+_: {
+  flake.modules.addmovies.home =
     { pkgs, ... }:
     let
       addmovies = pkgs.writeShellApplication {

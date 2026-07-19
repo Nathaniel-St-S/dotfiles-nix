@@ -1,25 +1,12 @@
 { inputs, self, ... }:
 let
-  n = self.nixosModules;
   p = self.profiles;
-  h = self.homeManagerModules;
 in
 {
   flake.nixosConfigurations.sinixt = inputs.nixpkgs.lib.nixosSystem {
     specialArgs = { inherit inputs self; };
     modules = [
-      self.hardware.sinixt
-      p.base
-      p.bin
-      p.graphical
-      p.hmBase
-      n.games
-      n.vpn
-      n.keyd
-      n.impermanence
-      n.zram
-      n.power
-      n.editing
+      p.sinixt
       (
         { config, ... }:
         {
@@ -30,10 +17,7 @@ in
               inherit inputs;
             };
             sharedModules = [
-              # inputs.nix-index-database.homeModules.nix-index
-              inputs.spicetify-nix.homeManagerModules.spicetify
-              inputs.eww-config.homeManagerModules.default
-              h.vesktop
+              inputs.nix-index-database.homeModules.nix-index
             ];
             users.${config.my.username} = {
               home = {
@@ -57,22 +41,13 @@ in
             enable = true;
             theme = "lone";
           };
-          kernel = "xanmod";
+          kernel = "cachyos";
         };
       }
       {
         networking.hostName = "sinixt";
         system.stateVersion = "25.11";
       }
-      (
-        { config, ... }:
-        {
-          age.secrets.weather = {
-            file = "${inputs.secrets}/misc/weather.age";
-            owner = config.my.username;
-          };
-        }
-      )
       (
         { config, ... }:
         let
