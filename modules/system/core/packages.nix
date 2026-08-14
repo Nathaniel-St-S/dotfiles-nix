@@ -46,10 +46,6 @@ _: {
           python3
           typst
 
-          # Office suite
-          libreoffice
-          kdePackages.okular
-
           # Desktop
           mission-center
         ];

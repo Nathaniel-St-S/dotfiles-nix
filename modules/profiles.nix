@@ -65,6 +65,7 @@ in
         hypridle
         hyprlock
         batsignal
+        libreoffice
       ];
     };
 
