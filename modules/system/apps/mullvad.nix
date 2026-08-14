@@ -21,11 +21,13 @@ _: {
                 ip daddr 100.64.0.0/10   ct mark set 0x00000f41 meta mark set 0x6d6f6c65
                 ip daddr 100.100.100.100 ct mark set 0x00000f41 meta mark set 0x6d6f6c65
                 ip6 daddr fd7a:115c::/32 ct mark set 0x00000f41 meta mark set 0x6d6f6c65
+                ip daddr 192.168.122.0/24 ct mark set 0x00000f41 meta mark set 0x6d6f6c65
               }
               chain bypass-in {
                 type filter hook input priority -1; policy accept;
                 ip saddr 100.64.0.0/10   ct mark set 0x00000f41 meta mark set 0x6d6f6c65
                 ip6 saddr fd7a:115c::/32 ct mark set 0x00000f41 meta mark set 0x6d6f6c65
+                ip saddr 192.168.122.0/24 ct mark set 0x00000f41 meta mark set 0x6d6f6c65
               }
             '';
           };

@@ -129,6 +129,7 @@ in
         power
         editing
         vesktop
+        virtualMachines
       ]);
     };
 

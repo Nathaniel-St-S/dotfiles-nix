@@ -9,7 +9,7 @@ let
         owner = "uZer";
         repo = "pywal16.nvim";
         rev = "main";
-        hash = "sha256-4lpXzQ13Px/FKoVZmXLbpOZ1SbZ2DPCvKiDUeMDQ0kY=";
+        hash = "sha256-1NQiYh1F0pTn6ZdIo4LioB5EoMx/+cUc7bk7ShBOmJE=";
       };
       nvimRequireCheck = "pywal16";
     };

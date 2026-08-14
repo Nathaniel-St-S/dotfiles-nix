@@ -24,8 +24,7 @@
           directories = [
             "/var/db/sudo"
             "/var/lib/nixos"
-            "/var/lib/systemd/backlight"
-            "/var/lib/systemd/coredump"
+            "/var/lib/systemd"
             "/var/log"
           ]
           ++ config.my.persistence.directories;
