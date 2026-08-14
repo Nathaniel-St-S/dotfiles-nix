@@ -20,6 +20,7 @@
       ];
       boot.initrd.kernelModules = [ ];
       boot.kernelModules = [ "kvm-amd" ];
+      boot.kernelParams = [ "amdgpu.ppfeaturemask=0xfffd7fff" ];
       boot.extraModulePackages = [ ];
 
       fileSystems."/" = {

@@ -26,6 +26,7 @@ _: {
         };
 
         environment.systemPackages = with pkgs; [ heroic ];
+        services.lact.enable = true;
 
         hardware.graphics = {
           enable = true;
