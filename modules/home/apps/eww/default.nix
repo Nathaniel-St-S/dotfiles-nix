@@ -554,6 +554,15 @@ let
             if window == "audio":
                 popen("pwvucontrol"); return
 
+            if window == "bars":
+                bars = ["bar0", "bar1"]
+                for b in bars:
+                    if not _eww_open(b):
+                        popen("eww", "open", b)
+                    else:
+                        popen("eww", "close", b)
+                return
+
             if _eww_open(window): popen("eww", "close", window)
             else:                 popen("eww", "open",  window)
 
@@ -584,7 +593,8 @@ let
             _s("workspace")
             _s("pfp")
 
-            _a(_s("popup"), "window")
+            popup_sp = _s("popup")
+            _a(popup_sp, "window")
 
             nof = _s("notif")
             ns  = nof.add_subparsers(dest="action", required=True)

@@ -136,8 +136,20 @@ _: {
           (bar-top)
           (bar-end)))
 
-      (defwindow bar
+      (defwindow bar0
         :monitor 0
+        :geometry (geometry :x "0"
+                            :y "0"
+                            :width "10px"
+                            :height "100%"
+                            :anchor "center right")
+        :stacking "overlay"
+        :exclusive true
+        :focusable false
+        (bar))
+
+      (defwindow bar1
+        :monitor 1
         :geometry (geometry :x "0"
                             :y "0"
                             :width "10px"

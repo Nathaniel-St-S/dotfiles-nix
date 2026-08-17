@@ -4,7 +4,7 @@ _: {
     {
       xdg.configFile."niri/binds.kdl".text = /* kdl */ ''
         binds {
-          Mod+W              { spawn "eww-ctl" "popup" "bar"; }
+          Mod+W              { spawn "eww-ctl" "popup" "bars"; }
           Mod+V              { spawn "${pkgs.kitty}/bin/kitty" "--class=popup-term" "-e" "clipse"; }
           Mod+N              { spawn "${pkgs.swaynotificationcenter}/bin/swaync-client" "-t"; }
           Mod+E              { spawn "${pkgs.nautilus}/bin/nautilus"; }
