@@ -66,6 +66,7 @@ in
         hyprlock
         batsignal
         libreoffice
+        nextcloud
       ];
     };
 
