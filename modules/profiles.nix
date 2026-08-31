@@ -127,10 +127,10 @@ in
         keyd
         impermanence
         zram
-        games
+        # games
         power
-        editing
-        vesktop
+        # editing
+        # vesktop
         virtualMachines
       ]);
     };
