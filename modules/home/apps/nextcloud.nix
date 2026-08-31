@@ -15,6 +15,8 @@ _: {
 
           # So that the nextcloud login is remembered
           ".local/share/keyrings"
+          # The above path is also needed for VSCode.
+          # If Nextcloud is ever removed, make sure to update vscode.
         ];
         # So that the nextcloud bookmark isnt' forgotten
         files = [ ".config/gtk-3.0/bookmarks" ];
