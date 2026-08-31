@@ -40,11 +40,37 @@ _: {
 
         programs.vscode = {
           enable = true;
-          package = pkgs.vscode.override {
-            commandLineArgs = ''
-              --extensions-dir ''${XDG_DATA_HOME:-$HOME/.local/share}/vscode/extensions
-              --password-store=gnome-libsecret
-            '';
+          package = pkgs.vscode-with-extensions.override {
+            vscode = pkgs.vscode.override {
+              commandLineArgs = "--password-store=gnome-libsecret";
+            };
+
+            vscodeExtensions =
+              (with pkgs.vscode-extensions; [
+                # --- Language & Core ---
+                vadimcn.vscode-lldb
+                asvetliakov.vscode-neovim # Embedded Neovim extension
+                ms-python.python # Python base support
+                ms-python.vscode-pylance # Python language server / intellisense
+                charliermarsh.ruff # Python linter + formatter
+                ziglang.vscode-zig # Zig language support
+                jnoortheen.nix-ide # Nix language support
+                elmtooling.elm-ls-vscode # Elm language support
+
+                # --- AI Completion & Chat ---
+                github.copilot-chat # Copilot Chat panel & inline edit
+
+                # --- Productivity & Diagnostics ---
+                usernamehw.errorlens
+                myriad-dreamin.tinymist
+                yzhang.markdown-all-in-one
+                tamasfe.even-better-toml
+                eamodio.gitlens
+                pkief.material-icon-theme
+              ])
+              ++ [
+                poimandres-theme
+              ];
           };
           profiles = {
             default = {
@@ -75,8 +101,11 @@ _: {
                 "editor.formatOnSave" = true;
 
                 # --- Neovim Integration ---
+                "extensions.experimental.affinity" = {
+                  "asvetliakov.vscode-neovim" = 1;
+                };
                 "vscode-neovim.neovimExecutablePaths.linux" = "${pkgs.neovim}/bin/nvim";
-                "vscode-neovim.neovimInitVimPaths.linux" = "${config.xdg.configHome}/nvim/init.lua"; # Optional custom init.lua
+                "vscode-neovim.neovimInitVimPaths.linux" = "${config.xdg.configHome}/vscode-nvim/init.lua"; # Optional custom init.lua
 
                 # --- Python Setup (Pyright + Ruff) ---
                 "python.analysis.indexing" = true;
@@ -98,25 +127,107 @@ _: {
                   "editor.defaultFormatter" = "ziglang.vscode-zig";
                 };
               };
-              extensions =
-                (with pkgs.vscode-extensions; [
-                  asvetliakov.vscode-neovim # Embedded Neovim extension
-                  ms-python.python # Python base support
-                  ms-python.vscode-pylance # Python language server / intellisense
-                  charliermarsh.ruff # Python linter + formatter
-                  ziglang.vscode-zig # Zig language support
-                  jnoortheen.nix-ide # Nix language support
-
-                  # --- AI Completion & Chat ---
-                  github.copilot # Ghost-text code suggestions
-                  github.copilot-chat # Copilot Chat panel & inline edit
-                ])
-                ++ [
-                  poimandres-theme
-                ];
             };
           };
         };
+        xdg.configFile."vscode-nvim/init.lua".text = /* lua */ ''
+          if not vim.g.vscode then return end
+
+          local vscode = require("vscode")
+          local map = vim.keymap.set
+          local o = { noremap = true, silent = true }
+
+          vim.g.mapleader = " "
+          vim.g.maplocalleader = " "
+
+          -- Core editing options ported from your Nixvim config
+          vim.opt.clipboard = "unnamedplus"
+          vim.opt.ignorecase = true
+          vim.opt.smartcase = true
+          vim.opt.scrolloff = 15
+          vim.opt.sidescrolloff = 15
+
+          -- 
+          -- Standard Keymaps
+          --
+          map("n", "<leader>h", ":let @/ = '''<CR>", o)
+          map("n", "<leader>p", '"0p', o)
+          map("n", "x", '"_x', o)
+
+          map("v", "p", '"_dP', o)
+          map("v", "<", "<gv", o)
+          map("v", ">", ">gv", o)
+          map("v", "=", "=gv", o)
+
+          -- Centered scrolling & searching
+          map("n", "<C-d>", "<C-d>zz", o)
+          map("n", "<C-u>", "<C-u>zz", o)
+          map("n", "n", "nzzzv", o)
+          map("n", "N", "Nzzzv", o)
+
+          -- Move lines
+          map("n", "<M-j>", ":m .+1<CR>==", o)
+          map("n", "<M-k>", ":m .-2<CR>==", o)
+          map("v", "<M-j>", ":m '>+1<CR>gv=gv", o)
+          map("v", "<M-k>", ":m '<-2<CR>gv=gv", o)
+
+          --
+          -- VSCode Command Delegations
+          -- (Bridging your Nixvim workflow to VSCode's UI)
+          --
+
+          -- Oil -> VSCode Explorer
+          map("n", "<leader>e", function() vscode.call("workbench.view.explorer") end, o)
+
+          -- Window & Split Management
+          map("n", "<leader>wc", function() vscode.call("workbench.action.closeActiveEditor") end, o)
+          map("n", "<leader>ws", function() vscode.call("workbench.action.splitEditorDown") end, o)
+          map("n", "<leader>wv", function() vscode.call("workbench.action.splitEditor") end, o)
+          map("n", "<C-h>", function() vscode.call("workbench.action.navigateLeft") end, o)
+          map("n", "<C-j>", function() vscode.call("workbench.action.navigateDown") end, o)
+          map("n", "<C-k>", function() vscode.call("workbench.action.navigateUp") end, o)
+          map("n", "<C-l>", function() vscode.call("workbench.action.navigateRight") end, o)
+
+          -- LSP (Formatting, Diagnostics, Definitions)
+          map("n", "<leader>f", function() vscode.call("editor.action.formatDocument") end, o)
+          map("n", "<leader>o", function() vscode.call("editor.action.showHover") end, o)
+          map("n", "<leader>ln", function() vscode.call("editor.action.marker.next") end, o)
+          map("n", "<leader>lp", function() vscode.call("editor.action.marker.prev") end, o)
+          map("n", "<leader>td", function() vscode.call("editor.action.revealDefinition") end, o)
+          map("n", "<leader>tr", function() vscode.call("editor.action.referenceSearch.trigger") end, o)
+
+          -- Telescope Equivalents
+          map("n", "<leader>T", function() vscode.call("workbench.action.quickOpen") end, o)
+          map("n", "<leader>tf", function() vscode.call("workbench.action.quickOpen") end, o)
+          map("n", "<leader>tg", function() vscode.call("workbench.action.quickOpen") end, o)
+          map("n", "<leader>tl", function() vscode.call("workbench.action.findInFiles") end, o)
+          map("n", "<leader>tb", function() vscode.call("workbench.action.showAllEditors") end, o)
+          map("n", "<leader>tc", function() vscode.call("workbench.action.showCommands") end, o)
+
+          -- DAP Equivalents (Debugging)
+          map("n", "<leader>dc", function() vscode.call("workbench.action.debug.start") end, o)
+          map("n", "<leader>dt", function() vscode.call("workbench.action.debug.stop") end, o)
+          map("n", "<leader>db", function() vscode.call("editor.debug.action.toggleBreakpoint") end, o)
+          map("n", "<leader>di", function() vscode.call("workbench.action.debug.stepInto") end, o)
+          map("n", "<leader>ds", function() vscode.call("workbench.action.debug.stepOver") end, o)
+          map("n", "<leader>do", function() vscode.call("workbench.action.debug.stepOut") end, o)
+
+          -- Gitsigns Equivalents
+          map("n", "<leader>gb", function() vscode.call("editor.action.dirtydiff.next") end, o)
+
+          -- Custom TODO/Tag jumps using VSCode native search
+          local todo_tags = {
+            { key = "t", tag = "TODO"  },
+            { key = "f", tag = "FIXME" },
+            { key = "e", tag = "ERROR" },
+            { key = "h", tag = "HACK"  },
+            { key = "n", tag = "NOTE"  },
+          }
+          for _, item in ipairs(todo_tags) do
+            map("n", "]n" .. item.key, function() vim.fn.search([[\<]] .. item.tag .. [[\>]], "W")  end, o)
+            map("n", "[n" .. item.key, function() vim.fn.search([[\<]] .. item.tag .. [[\>]], "bW") end, o)
+          end
+        '';
       };
   };
 }
