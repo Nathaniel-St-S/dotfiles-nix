@@ -41,7 +41,10 @@ _: {
         programs.vscode = {
           enable = true;
           package = pkgs.vscode.override {
-            commandLineArgs = "--extensions-dir \${XDG_DATA_HOME:-$HOME/.local/share}/vscode/extensions";
+            commandLineArgs = ''
+              --extensions-dir ''${XDG_DATA_HOME:-$HOME/.local/share}/vscode/extensions
+              --password-store=gnome-libsecret
+            '';
           };
           profiles = {
             default = {

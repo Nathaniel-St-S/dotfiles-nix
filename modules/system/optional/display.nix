@@ -6,6 +6,7 @@ _: {
     in
     {
       services.seatd.enable = true;
+      security.pam.services.sddm.enableGnomeKeyring = true;
 
       services.displayManager.sddm = {
         enable = true;

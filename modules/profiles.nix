@@ -67,6 +67,7 @@ in
         batsignal
         libreoffice
         nextcloud
+        vscode # [TODO]: Remove after marco's AI class.
       ];
     };
 
