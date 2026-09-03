@@ -26,6 +26,8 @@ _: {
           #   installCargo = true;
           #   installRustc = true;
           # };
+          clojure_lsp.enable = true;
+          jdtls.enable = true;
         };
       };
 
@@ -55,6 +57,8 @@ _: {
           # go = [ "gofumpt" ];
           # rust = [ "rustfmt" ];
           # elm = [ "elm_format" ];
+          clojure = [ "cljstyle" ]; # Or zprint
+          java = [ "google-java-format" ];
         };
       };
 
@@ -70,6 +74,8 @@ _: {
           sh = [ "shellcheck" ];
           bash = [ "shellcheck" ];
           markdown = [ "markdownlint" ];
+          clojure = [ "clj-kondo" ];
+          java = [ "checkstyle" ];
         };
       };
 

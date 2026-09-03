@@ -294,7 +294,8 @@ _: {
             (makeTemplateCmd "rs")
             (makeTemplateCmd "zig")
             (makeTemplateCmd "elm")
-            (makeTemplateCmd "typ")
+            (makeTemplateCmd "clj")
+            (makeTemplateCmd "java")
           ];
       };
     };

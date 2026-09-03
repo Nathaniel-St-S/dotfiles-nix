@@ -105,6 +105,22 @@ _: {
 
         #linebreak()
       '';
+
+      "${config.xdg.userDirs.templates}/template.clj".text = ''
+        (ns main)
+
+        (defn -main
+          [& args]
+          (println "Hello, World!"))
+      '';
+
+      "${config.xdg.userDirs.templates}/template.java".text = ''
+        public class Main {
+            public static void main(String[] args) {
+                System.out.println("Hello, World!");
+            }
+        }
+      '';
     };
   };
 }
