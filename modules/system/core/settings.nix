@@ -27,11 +27,6 @@ _: {
       };
     };
 
-    services.journald.extraConfig = ''
-      SystemMaxUse=500M
-      MaxRetentionSec=2week
-    '';
-
     documentation = {
       enable = false;
       man.enable = false;
