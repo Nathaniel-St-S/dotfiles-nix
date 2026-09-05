@@ -13,6 +13,19 @@ let
       };
       nvimRequireCheck = "pywal16";
     };
+  tabout-nvim =
+    pkgs:
+    pkgs.vimUtils.buildVimPlugin {
+      pname = "tabout.nvim";
+      version = "master";
+      src = pkgs.fetchFromGitHub {
+        owner = "abecodes";
+        repo = "tabout.nvim";
+        rev = "master";
+        hash = "sha256-5T/nefCPCR2K1vySTG0vzh5+6weHinBLahPBL37+VtY=";
+      };
+      nvimRequireCheck = "tabout";
+    };
 in
 {
   flake.modules.nvim.home =
@@ -47,6 +60,7 @@ in
 
         extraPlugins = with pkgs.vimPlugins; [
           (pywal16-nvim pkgs)
+          (tabout-nvim pkgs)
           plenary-nvim
         ];
 

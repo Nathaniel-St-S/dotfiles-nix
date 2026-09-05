@@ -255,6 +255,28 @@ _: {
           vim.api.nvim_set_hl(0, "BlinkCmpSel", { bold = true, italic = true })
           vim.api.nvim_set_hl(0, "BlinkCmpSignatureHelpActiveParameter",
             { bold = true, italic = true, underdotted = true })
+
+          require("tabout").setup({
+            tabkey = "<Tab>",
+            backwards_tabkey = "<S-Tab>",
+            act_as_tab = true,
+            act_as_shift_tab = false,
+            default_tab = "<C-t>",
+            default_shift_tab = "<C-d>",
+            enable_backwards = true,
+            completion = false,
+            ignore_beginning = true,
+            exclude = {},
+            tabouts = {
+              { open = "'", close = "'" },
+              { open = "|", close = "|" },
+              { open = "\"", close = "\"" },
+              { open = "`", close = "`" },
+              { open = "(", close = ")" },
+              { open = "[", close = "]" },
+              { open = "{", close = "}" },
+            },
+          })
         '';
 
         /*
@@ -290,12 +312,12 @@ _: {
           [
             (makeTemplateCmd "c")
             (makeTemplateCmd "cpp")
+            (makeTemplateCmd "clj")
+            (makeTemplateCmd "elm")
+            (makeTemplateCmd "java")
             (makeTemplateCmd "py")
             (makeTemplateCmd "rs")
             (makeTemplateCmd "zig")
-            (makeTemplateCmd "elm")
-            (makeTemplateCmd "clj")
-            (makeTemplateCmd "java")
           ];
       };
     };
