@@ -1,6 +1,6 @@
 _: {
   flake.modules.gtk.home =
-    { pkgs, ... }:
+    { config, pkgs, ... }:
     {
       home.packages = with pkgs; [
         adw-gtk3 # GTK3 backport of libadwaita
@@ -8,32 +8,47 @@ _: {
         adwaita-qt
       ];
 
-      /*
-        If is use the nixos option for this it makes a ~/.gtk3 file or whatever.
-        it's annoying that not everything respects xdg base directory paths :(
-        we finally got firefox too.
-      */
-      xdg.configFile."gtk-3.0/settings.ini".text = /* ini */ ''
-        [Settings]
-        gtk-theme-name=adw-gtk3-dark
-        gtk-icon-theme-name=kora
-        gtk-cursor-theme-name=Bibata-Modern-Ice
-        gtk-cursor-theme-size=24
-        gtk-font-name=Rubik 11
-        gtk-application-prefer-dark-theme=1
-        gtk-decoration-layout=close,maximize,minimize:menu
-      '';
+      gtk = {
+        enable = true;
 
-      # Same with this.
-      xdg.configFile."gtk-4.0/settings.ini".text = /* ini */ ''
-        [Settings]
-        gtk-theme-name=adw-gtk3-dark
-        gtk-icon-theme-name=kora
-        gtk-cursor-theme-name=Bibata-Modern-Ice
-        gtk-cursor-theme-size=24
-        gtk-font-name=Rubik 11
-        gtk-application-prefer-dark-theme=1
-      '';
+        theme = {
+          name = "adw-gtk3-dark";
+          package = pkgs.adw-gtk3;
+        };
+        iconTheme = {
+          name = "kora";
+          package = pkgs.kora-icon-theme;
+        };
+        cursorTheme = {
+          name = "Bibata-Modern-Ice";
+          size = 24;
+        };
+        font = {
+          name = "Rubik";
+          size = 11;
+        };
+
+        # I'm so glad I found this. This one fucking line solves the entire problem I was having with gtk.
+        # Fuck nix and their awful ass documentation
+        gtk2.configLocation = "${config.xdg.configHome}/gtk-2.0/gtkrc";
+
+        gtk3 = {
+          extraConfig = {
+            gtk-application-prefer-dark-theme = 1;
+            gtk-decoration-layout = "close,maximize,minimize:menu";
+          };
+          bookmarks = [
+            "file:///home/nathaniels/Documents"
+            "file:///home/nathaniels/Downloads"
+            "file:///home/nathaniels/Projects"
+            "file:///home/nathaniels/dotfiles Dotfiles"
+            "file:/// Root"
+          ];
+        };
+        gtk4.extraConfig = {
+          gtk-application-prefer-dark-theme = 1;
+        };
+      };
 
       dconf.settings."org/gnome/desktop/interface" = {
         gtk-theme = "adw-gtk3-dark";
@@ -43,7 +58,6 @@ _: {
         color-scheme = "prefer-dark";
         font-name = "Rubik 11";
       };
-
       qt = {
         enable = true;
         platformTheme.name = "gtk3";
@@ -52,7 +66,6 @@ _: {
           name = "adwaita-dark";
         };
       };
-
       home.sessionVariables = {
         GTK_THEME = "adw-gtk3-dark";
         QT_QPA_PLATFORMTHEME = "gtk3";
