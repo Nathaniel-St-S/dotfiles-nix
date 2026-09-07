@@ -72,6 +72,11 @@ _: {
         match namespace="^awww-daemon$"
         place-within-backdrop true
       }
+
+      layer-rule {
+        match namespace="^noctalia-wallpaper"
+        place-within-backdrop true
+      }
     '';
   };
 }

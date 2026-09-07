@@ -48,10 +48,6 @@
                 mode = "0700";
               }
               ".local/state/wireplumber"
-              ".config/waypaper"
-              ".cache/waypaper"
-              ".cache/wal"
-              ".cache/awww"
             ];
           };
         };

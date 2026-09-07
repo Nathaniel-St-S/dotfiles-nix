@@ -1,5 +1,5 @@
 _: {
-  flake.modules.display.system =
+  flake.modules.sddm.system =
     { pkgs, ... }:
     let
       sddm-theme = pkgs.sddm-astronaut.override { embeddedTheme = "pixel_sakura"; };

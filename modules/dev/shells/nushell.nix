@@ -15,7 +15,6 @@
     {
 
       home.packages = with pkgs; [
-        bat
         tree
       ];
 
@@ -185,6 +184,15 @@
               block:                       white
               hints:                       dark_gray
             }
+
+            hooks: {
+              pre_prompt: [{||
+                if ("${cacheDir}/noctalia/ls_colors" | path exists) {
+                  $env.LS_COLORS = (open --raw "${cacheDir}/noctalia/ls_colors" | str trim)
+                }
+              }]
+            }
+
             buffer_editor: "nvim"
           }
 
@@ -198,10 +206,6 @@
 
           def lc [] {
             ls | sort-by modified
-          }
-
-          def cat [path: string] {
-            bat --style=plain -P --color=always $path
           }
 
           def ftext [pattern: string] {

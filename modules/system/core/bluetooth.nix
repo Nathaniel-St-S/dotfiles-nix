@@ -4,7 +4,8 @@ _: {
       enable = true;
       powerOnBoot = true;
     };
-    services.blueman.enable = true;
+    # noctalia has a built in bluetooth manager
+    # services.blueman.enable = true;
 
     my.persistence.directories = [
       "/var/lib/bluetooth"

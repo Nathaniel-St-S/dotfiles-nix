@@ -249,8 +249,8 @@ _: {
         };
 
         extraConfigLua = /* lua */ ''
-          require("pywal16").setup()
-          vim.cmd.colorscheme("pywal16")
+          -- require("pywal16").setup()
+          -- vim.cmd.colorscheme("pywal16")
 
           vim.api.nvim_set_hl(0, "BlinkCmpSel", { bold = true, italic = true })
           vim.api.nvim_set_hl(0, "BlinkCmpSignatureHelpActiveParameter",

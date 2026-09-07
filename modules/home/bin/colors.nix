@@ -98,5 +98,12 @@ _: {
         generate-colors
         random-wallpaper
       ];
+
+      my.persistence.directories = [
+        ".config/waypaper"
+        ".cache/waypaper"
+        ".cache/wal"
+        ".cache/awww"
+      ];
     };
 }

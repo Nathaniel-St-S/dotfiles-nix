@@ -4,18 +4,22 @@ _: {
     {
       xdg.configFile."niri/binds.kdl".text = /* kdl */ ''
         binds {
-          Mod+W              { spawn "eww-ctl" "popup" "bars"; }
-          Mod+V              { spawn "${pkgs.kitty}/bin/kitty" "--class=popup-term" "-e" "clipse"; }
-          Mod+N              { spawn "${pkgs.swaynotificationcenter}/bin/swaync-client" "-t"; }
+          // Mod+W              { spawn "eww-ctl" "popup" "bars"; }
+          Mod+V              { spawn "noctalia" "msg" "panel-toggle" "clipboard"; }
+          // Mod+V              { spawn "{pkgs.kitty}/bin/kitty" "--class=popup-term" "-e" "clipse"; }
+          // Mod+N              { spawn "{pkgs.swaynotificationcenter}/bin/swaync-client" "-t"; }
           Mod+E              { spawn "${pkgs.nautilus}/bin/nautilus"; }
           Mod+Return         { spawn "${pkgs.kitty}/bin/kitty" "-e" "nu"; }
-          Mod+Space          { spawn-sh "${pkgs.rofi}/bin/rofi -show drun || pkill rofi"; }
-          Mod+Shift+W        { spawn "${pkgs.waypaper}/bin/waypaper"; }
-          Mod+Shift+N        { spawn "eww-ctl" "popup" "quickpanel"; }
-          Mod+Shift+B        { spawn "eww-ctl" "popup" "dashboard"; }
-          Mod+Alt+w          { spawn "random-wallpaper"; }
+          Mod+Space          { spawn "noctalia" "msg" "panel-toggle" "launcher"; }
+          // Mod+Space          { spawn-sh "{pkgs.rofi}/bin/rofi -show drun || pkill rofi"; }
+          Mod+W              { spawn "noctalia" "msg" "panel-toggle" "wallpaper"; }
+          // Mod+Shift+W        { spawn "{pkgs.waypaper}/bin/waypaper"; }
+          // Mod+Shift+N        { spawn "eww-ctl" "popup" "quickpanel"; }
+          // Mod+Shift+B        { spawn "eww-ctl" "popup" "dashboard"; }
+          // Mod+Alt+w          { spawn "random-wallpaper"; }
           Mod+B              { spawn "${inputs.zen-browser.packages.${pkgs.stdenv.hostPlatform.system}.beta}/bin/zen-beta"; }
-          Mod+Alt+X          { spawn "hyprlock"; }
+          Mod+Alt+X          { spawn "noctalia" "msg" "session" "lock"; }
+          // Mod+Alt+X          { spawn "hyprlock"; }
 
           Mod+O repeat=false { toggle-overview; }
 

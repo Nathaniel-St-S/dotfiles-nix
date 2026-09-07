@@ -1,18 +1,18 @@
 { inputs, ... }:
 let
-  pywal16-nvim =
-    pkgs:
-    pkgs.vimUtils.buildVimPlugin {
-      pname = "pywal16.nvim";
-      version = "main";
-      src = pkgs.fetchFromGitHub {
-        owner = "uZer";
-        repo = "pywal16.nvim";
-        rev = "main";
-        hash = "sha256-o5CY9gEWP44y6KshlTY6bX7Tnk3oUlKCB/ks3HXQOj4=";
-      };
-      nvimRequireCheck = "pywal16";
-    };
+  # pywal16-nvim =
+  #   pkgs:
+  #   pkgs.vimUtils.buildVimPlugin {
+  #     pname = "pywal16.nvim";
+  #     version = "main";
+  #     src = pkgs.fetchFromGitHub {
+  #       owner = "uZer";
+  #       repo = "pywal16.nvim";
+  #       rev = "main";
+  #       hash = "sha256-o5CY9gEWP44y6KshlTY6bX7Tnk3oUlKCB/ks3HXQOj4=";
+  #     };
+  #     nvimRequireCheck = "pywal16";
+  #   };
   tabout-nvim =
     pkgs:
     pkgs.vimUtils.buildVimPlugin {
@@ -59,7 +59,8 @@ in
         vimdiffAlias = true;
 
         extraPlugins = with pkgs.vimPlugins; [
-          (pywal16-nvim pkgs)
+          # (pywal16-nvim pkgs)
+          base16-nvim
           (tabout-nvim pkgs)
           plenary-nvim
         ];

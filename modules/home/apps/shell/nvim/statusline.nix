@@ -1,29 +1,45 @@
 _: {
   flake.modules.nvim.home = {
     programs.nixvim.extraConfigLua = /* lua */ ''
-      local function set_highlights()
-        local ok, pywal = pcall(require, "pywal16.core")
-        local colors = ok and pywal.get_colors() or {
-          foreground = "#f8f8f2", color1 = "#ff5555", color2 = "#50fa7b",
-          color3 = "#ffb86c",    color4 = "#8be9fd", color5 = "#bd93f9",
-          color6 = "#ff79c6",    color8 = "#6272a4",
-        }
-        vim.api.nvim_set_hl(0, "StatusLineBold",     { fg = colors.foreground, bold = true })
-        vim.api.nvim_set_hl(0, "StatusLineMode",     { fg = colors.color6, bold = true })
-        vim.api.nvim_set_hl(0, "StatusLineFile",     { fg = colors.foreground })
-        vim.api.nvim_set_hl(0, "StatusLineGit",      { fg = colors.color4 })
-        vim.api.nvim_set_hl(0, "StatusLineError",    { fg = colors.color1 })
-        vim.api.nvim_set_hl(0, "StatusLineWarn",     { fg = colors.color3 })
-        vim.api.nvim_set_hl(0, "StatusLineSearch",   { fg = colors.color2 })
-        vim.api.nvim_set_hl(0, "StatusLineSize",     { fg = colors.color8 })
-        vim.api.nvim_set_hl(0, "StatusLineEnc",      { fg = colors.color8 })
-        vim.api.nvim_set_hl(0, "StatusLineBuf",      { fg = colors.color5 })
-        vim.api.nvim_set_hl(0, "StatusLineModified", { fg = colors.color3 })
-        vim.api.nvim_set_hl(0, "StatusLineRO",       { fg = colors.color1 })
-      end
+      -- local function set_highlights()
+      --   local ok, pywal = pcall(require, "pywal16.core")
+      --   local colors = ok and pywal.get_colors() or {
+      --     foreground = "#f8f8f2", color1 = "#ff5555", color2 = "#50fa7b",
+      --     color3 = "#ffb86c",    color4 = "#8be9fd", color5 = "#bd93f9",
+      --     color6 = "#ff79c6",    color8 = "#6272a4",
+      --   }
+      --   vim.api.nvim_set_hl(0, "StatusLineBold",     { fg = colors.foreground, bold = true })
+      --   vim.api.nvim_set_hl(0, "StatusLineMode",     { fg = colors.color6, bold = true })
+      --   vim.api.nvim_set_hl(0, "StatusLineFile",     { fg = colors.foreground })
+      --   vim.api.nvim_set_hl(0, "StatusLineGit",      { fg = colors.color4 })
+      --   vim.api.nvim_set_hl(0, "StatusLineError",    { fg = colors.color1 })
+      --   vim.api.nvim_set_hl(0, "StatusLineWarn",     { fg = colors.color3 })
+      --   vim.api.nvim_set_hl(0, "StatusLineSearch",   { fg = colors.color2 })
+      --   vim.api.nvim_set_hl(0, "StatusLineSize",     { fg = colors.color8 })
+      --   vim.api.nvim_set_hl(0, "StatusLineEnc",      { fg = colors.color8 })
+      --   vim.api.nvim_set_hl(0, "StatusLineBuf",      { fg = colors.color5 })
+      --   vim.api.nvim_set_hl(0, "StatusLineModified", { fg = colors.color3 })
+      --   vim.api.nvim_set_hl(0, "StatusLineRO",       { fg = colors.color1 })
+      -- end
 
-      vim.api.nvim_create_autocmd("VimEnter",    { callback = set_highlights })
-      vim.api.nvim_create_autocmd("ColorScheme", { callback = set_highlights })
+      -- vim.api.nvim_create_autocmd("VimEnter",    { callback = set_highlights })
+      -- vim.api.nvim_create_autocmd("ColorScheme", { callback = set_highlights })
+      require("matugen").setup()
+      local base16 = require("base16-colorscheme")
+      local colors = base16.colors
+
+      vim.api.nvim_set_hl(0, "StatusLineBold",     { fg = colors.base05, bold = true })
+      vim.api.nvim_set_hl(0, "StatusLineMode",     { fg = colors.base0C, bold = true })
+      vim.api.nvim_set_hl(0, "StatusLineFile",     { fg = colors.base05 })
+      vim.api.nvim_set_hl(0, "StatusLineGit",      { fg = colors.base0D })
+      vim.api.nvim_set_hl(0, "StatusLineError",    { fg = colors.base08 })
+      vim.api.nvim_set_hl(0, "StatusLineWarn",     { fg = colors.base0A })
+      vim.api.nvim_set_hl(0, "StatusLineSearch",   { fg = colors.base0B })
+      vim.api.nvim_set_hl(0, "StatusLineSize",     { fg = colors.base03 })
+      vim.api.nvim_set_hl(0, "StatusLineEnc",      { fg = colors.base03 })
+      vim.api.nvim_set_hl(0, "StatusLineBuf",      { fg = colors.base0E })
+      vim.api.nvim_set_hl(0, "StatusLineModified", { fg = colors.base0A })
+      vim.api.nvim_set_hl(0, "StatusLineRO",       { fg = colors.base08 })
 
       local function git_branch()
         local head = vim.b.gitsigns_head or ""

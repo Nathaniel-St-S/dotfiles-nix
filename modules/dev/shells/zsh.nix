@@ -12,7 +12,6 @@ _: {
         file.".zshenv".enable = false;
 
         packages = with pkgs; [
-          bat
           tree
         ];
       };
@@ -61,9 +60,6 @@ _: {
           chmod = "chmod --preserve-root";
           chgrp = "chgrp --preserve-root";
           rm = "rm -I -v --preserve-root";
-
-          cat = "bat --style=plain -P --color=always";
-          bat = "bat --style=numbers,changes --color=always";
 
           home = "cd ~";
           last = "cd -";

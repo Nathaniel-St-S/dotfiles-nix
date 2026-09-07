@@ -26,7 +26,8 @@ in
         p.minimal
       ]
       ++ (with m; [
-        display
+        # sddm
+        noctalia-greeter
         fonts
         nh
         portal
@@ -48,7 +49,7 @@ in
 
     graphical = {
       imports = with m; [
-        eww
+        # eww
         mpv
         niri
         files
@@ -56,15 +57,17 @@ in
         spotify
         gtk
         zen
-        rofi
+        noctalia
+        # rofi
         kitty
-        clipse
+        # ghostty
+        # clipse
         loupe
-        swaync
-        sunsetr
-        hypridle
-        hyprlock
-        batsignal
+        # swaync
+        # sunsetr
+        # hypridle
+        # hyprlock
+        # batsignal
         libreoffice
         nextcloud
         vscode # [TODO]: Remove after marco's AI class.
@@ -77,8 +80,8 @@ in
         addmovies
         addmusic
         devshell-init
-        sysinfo
-        colors
+        # sysinfo
+        # colors
       ];
     };
 
