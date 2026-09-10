@@ -310,6 +310,7 @@ _: {
             };
           in
           [
+            (makeTemplateCmd "typ")
             (makeTemplateCmd "c")
             (makeTemplateCmd "cpp")
             (makeTemplateCmd "clj")
