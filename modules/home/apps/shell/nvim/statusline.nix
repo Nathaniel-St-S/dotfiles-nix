@@ -148,6 +148,44 @@ _: {
       vim.api.nvim_create_autocmd({ "RecordingEnter", "RecordingLeave" }, {
         callback = function() vim.cmd("redrawstatus") end,
       })
+      local function clear_bg()
+        local base16 = require("base16-colorscheme").colors
+        local transparent_bgs = {
+          [base16.base00] = true,
+          [base16.base01] = true,
+        }
+
+        local all = vim.api.nvim_get_hl(0, {})
+        for group, attrs in pairs(all) do
+          if attrs.bg and not attrs.link then
+            local hex = string.format("#%06x", attrs.bg)
+            if transparent_bgs[hex] then
+              attrs.bg = nil
+              vim.api.nvim_set_hl(0, group, attrs)
+            end
+          end
+        end
+        for _, group in ipairs({ "StatusLine", "StatusLineNC" }) do
+          local attrs = vim.api.nvim_get_hl(0, { name = group, link = false })
+          attrs.bg = nil
+          vim.api.nvim_set_hl(0, group, attrs)
+        end
+      end
+      vim.api.nvim_create_autocmd("VimEnter", { callback = clear_bg })
+
+      if _G.__statusline_signal then
+        _G.__statusline_signal:stop()
+        _G.__statusline_signal:close()
+      end
+
+      local signal = vim.uv.new_signal()
+      _G.__statusline_signal = signal
+      signal:start(
+        "sigusr1",
+        vim.schedule_wrap(function()
+          vim.defer_fn(clear_bg, 50)
+        end)
+      )
     '';
   };
 }

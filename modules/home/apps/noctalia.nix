@@ -75,7 +75,7 @@
 
             greeter_sync = {
               auto_sync = true;
-              privilege_command = "kitty -e pkexec";
+              privilege_command = "ghostty -e pkexec";
             };
           };
 
@@ -119,9 +119,9 @@
                 "gtk3"
                 "gtk4"
                 # "qt"
-                "kitty"
+                # "kitty"
                 "niri"
-                # "ghostty"
+                "ghostty"
               ];
               enable_community_templates = true;
               community_ids = [
@@ -335,7 +335,8 @@
 
       my.persistence = {
         files = [
-          ".config/kitty/themes/noctalia.conf"
+          # ".config/kitty/themes/noctalia.conf"
+          ".config/ghostty/themes/noctalia"
           ".config/niri/noctalia.kdl"
           ".config/nvim/lua/matugen.lua"
         ];

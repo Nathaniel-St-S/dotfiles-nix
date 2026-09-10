@@ -3,8 +3,8 @@ _: {
     { pkgs, config, ... }:
     {
       home.packages = with pkgs; [
-        pywal
-        chafa
+        # pywal
+        # chafa
       ];
 
       /*
@@ -36,7 +36,8 @@ _: {
 
           custom-shader = "cursor_smear.glsl";
 
-          config-file = "${config.xdg.cacheHome}/wal/ghostty.conf";
+          # config-file = "?${config.xdg.cacheHome}/wal/ghostty.conf";
+          theme = "${config.xdg.configHome}/ghostty/themes/noctalia";
 
           keybind = "ctrl+enter=unbind";
         };

@@ -9,7 +9,7 @@ _: {
           // Mod+V              { spawn "{pkgs.kitty}/bin/kitty" "--class=popup-term" "-e" "clipse"; }
           // Mod+N              { spawn "{pkgs.swaynotificationcenter}/bin/swaync-client" "-t"; }
           Mod+E              { spawn "${pkgs.nautilus}/bin/nautilus"; }
-          Mod+Return         { spawn "${pkgs.kitty}/bin/kitty" "-e" "nu"; }
+          Mod+Return         { spawn "${pkgs.ghostty}/bin/ghostty" "-e" "nu"; }
           Mod+Space          { spawn "noctalia" "msg" "panel-toggle" "launcher"; }
           // Mod+Space          { spawn-sh "{pkgs.rofi}/bin/rofi -show drun || pkill rofi"; }
           Mod+W              { spawn "noctalia" "msg" "panel-toggle" "wallpaper"; }

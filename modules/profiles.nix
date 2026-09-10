@@ -59,8 +59,8 @@ in
         zen
         noctalia
         # rofi
-        kitty
-        # ghostty
+        # kitty
+        ghostty
         # clipse
         loupe
         # swaync
