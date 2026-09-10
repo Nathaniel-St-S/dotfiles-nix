@@ -142,7 +142,10 @@
           };
 
           plugins = {
-            enabled = [ "noctalia/bongocat" ];
+            enabled = [
+              "noctalia/bongocat"
+              "dotnetrob/cat"
+            ];
             auto_update = "official";
           };
 
@@ -163,6 +166,7 @@
             start = [
               "control-center"
               "privacy"
+              "dotnetrob/cat:cat"
               "tray"
             ];
             center = [
@@ -228,6 +232,12 @@
               audio_spectrum = true;
               tappy_mode = true;
               use_mpris_filter = true;
+            };
+
+            "dotnetrob/cat:cat" = {
+              poll_interval = 5;
+              walk_threshold = 10;
+              run_threshold = 50;
             };
 
             workspaces = {
