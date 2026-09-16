@@ -52,7 +52,10 @@ _: {
         ];
         # colors.onReload = [ "niri-generate-colors" ];
 
-        services.udiskie.enable = true;
+        services.udiskie = {
+          enable = true;
+          settings.program_options.file_manager = "nautilus";
+        };
 
         # my.persistence.files = [ ".config/niri/colors.kdl" ];
 
