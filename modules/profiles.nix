@@ -76,9 +76,9 @@ in
 
     bin = {
       imports = with m; [
-        addbooks
-        addmovies
-        addmusic
+        # addbooks
+        # addmovies
+        # addmusic
         devshell-init
         # sysinfo
         # colors
