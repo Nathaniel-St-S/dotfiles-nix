@@ -1,20 +1,20 @@
-{ inputs, ... }: {
+_: {
   flake.modules.noctalia-greeter.system =
     { pkgs, ... }:
     {
-      imports = [ inputs.noctalia-greeter.nixosModules.default ];
-      services.seatd.enable = true;
-      programs.noctalia-greeter = {
-        enable = true;
-        settings = {
-          cursor = {
-            theme = "Bibata-Modern-Ice";
-            size = 24;
-            path = "${pkgs.bibata-cursors}/share/icons";
+      services = {
+        seatd.enable = true;
+        displayManager.noctalia-greeter = {
+          enable = true;
+          cursorTheme = {
+            package = pkgs.bibata-cursors;
+            name = "Bibata-Modern-Ice";
           };
-          keyboard.layout = "us";
+          settings = {
+            cursor.size = 24;
+            keyboard.layout = "us";
+          };
         };
-        passwordless-sync-users = [ "nathaniels" ];
       };
     };
 }

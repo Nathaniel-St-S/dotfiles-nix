@@ -1,31 +1,33 @@
 _: {
-  flake.modules.security.system = { pkgs, ... }: {
-    security = {
-      polkit = {
-        enable = true;
-        enablePkexecWrapper = true;
-        extraConfig = ''
-          polkit.addRule(function(action, subject) {
-            var allowedUsers = ["nathaniels"];
-            if (action.id == "org.noctalia.greeter.sync-appearance" &&
-                action.lookup("program") == "${pkgs.noctalia-greeter}/bin/noctalia-greeter-apply-appearance" &&
-                action.lookup("user") == "root" &&
-                subject.local && subject.active &&
-                allowedUsers.indexOf(subject.user) >= 0) {
-              return polkit.Result.YES;
-            }
-          });
-        '';
+  flake.modules.security.system =
+    { config, pkgs, ... }:
+    {
+      security = {
+        polkit = {
+          enable = true;
+          enablePkexecWrapper = true;
+          extraConfig = ''
+            polkit.addRule(function(action, subject) {
+              var allowedUsers = ["${config.my.username}"];
+              if (action.id == "org.noctalia.greeter.sync-appearance" &&
+                  action.lookup("program") == "${pkgs.noctalia-greeter}/bin/noctalia-greeter-apply-appearance" &&
+                  action.lookup("user") == "root" &&
+                  subject.local && subject.active &&
+                  allowedUsers.indexOf(subject.user) >= 0) {
+                return polkit.Result.YES;
+              }
+            });
+          '';
+        };
+        sudo = {
+          enable = true;
+          wheelNeedsPassword = true;
+          extraConfig = ''
+            Defaults insults
+          '';
+        };
+        protectKernelImage = true;
       };
-      sudo = {
-        enable = true;
-        wheelNeedsPassword = true;
-        extraConfig = ''
-          Defaults insults
-        '';
-      };
-      protectKernelImage = true;
-    };
 
-  };
+    };
 }
