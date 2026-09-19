@@ -7,7 +7,7 @@ _: {
           zls.enable = true;
           nixd.enable = true;
           bashls.enable = true;
-          just.enable = true;
+          # just.enable = true;
           clangd.enable = true;
           basedpyright.enable = true;
           tinymist.enable = true;
@@ -26,8 +26,8 @@ _: {
           #   installCargo = true;
           #   installRustc = true;
           # };
-          clojure_lsp.enable = true;
-          jdtls.enable = true;
+          # clojure_lsp.enable = true;
+          # jdtls.enable = true;
         };
       };
 
@@ -57,8 +57,8 @@ _: {
           # go = [ "gofumpt" ];
           # rust = [ "rustfmt" ];
           # elm = [ "elm_format" ];
-          clojure = [ "cljstyle" ]; # Or zprint
-          java = [ "google-java-format" ];
+          # clojure = [ "cljstyle" ]; # Or zprint
+          # java = [ "google-java-format" ];
         };
       };
 
@@ -74,8 +74,8 @@ _: {
           sh = [ "shellcheck" ];
           bash = [ "shellcheck" ];
           markdown = [ "markdownlint" ];
-          clojure = [ "clj-kondo" ];
-          java = [ "checkstyle" ];
+          # clojure = [ "clj-kondo" ];
+          # java = [ "checkstyle" ];
         };
       };
 
@@ -89,8 +89,8 @@ _: {
           { path = "nixvim"; }
         ];
       };
-      just.enable = true;
-      typst-vim.enable = true;
+      # just.enable = true;
+      # typst-vim.enable = true;
     };
 
     programs.nixvim.extraConfigLua = /* lua */ ''
