@@ -75,7 +75,7 @@ _: {
           header: [
             #set text(8pt)
             #smallcaps[Nathaniel Savoury]
-            #h(1fr) _Todays, date_ 
+            #h(1fr) #context datetime.today().display("[month repr:long] [day], [year]")
             #v(-5pt)
             #line(
               length: 100%,

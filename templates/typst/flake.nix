@@ -42,6 +42,7 @@
                 cetz-plot
               ]);
             shellHook = ''
+              unset SOURCE_DATE_EPOCH
               echo " Typst $(typst --version)"
             '';
           };
