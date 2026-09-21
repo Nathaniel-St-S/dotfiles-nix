@@ -74,6 +74,15 @@ in
       ];
     };
 
+    editing = {
+      imports = with m; [
+        art
+        blender
+        davinciResolve
+        obs
+      ];
+    };
+
     bin = {
       imports = with m; [
         # addbooks
@@ -113,6 +122,8 @@ in
         power
         bluetooth
         fingerprint
+        # art
+        obs
       ]);
     };
 
@@ -134,7 +145,6 @@ in
         zram
         # games
         power
-        # editing
         # vesktop
         virtualMachines
       ]);

@@ -48,8 +48,6 @@ _: {
 
           # Desktop
           mission-center
-          drawy
-          easyeffects
         ];
       };
     };
