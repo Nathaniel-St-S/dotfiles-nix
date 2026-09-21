@@ -112,6 +112,7 @@ in
         zram
         power
         bluetooth
+        fingerprint
       ]);
     };
 
