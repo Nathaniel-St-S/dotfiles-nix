@@ -107,6 +107,9 @@ _: {
           Print              { screenshot; }
           Ctrl+Print         { screenshot-screen; }
           Alt+Print          { screenshot-window; }
+          Mod+Shift+C        { set-dynamic-cast-window; }
+          Mod+Alt+C          { set-dynamic-cast-monitor; }
+          Mod+Shift+E        { clear-dynamic-cast-target; }
 
           Mod+Shift+X        { quit; }
 

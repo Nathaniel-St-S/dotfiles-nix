@@ -7,6 +7,28 @@ _: {
       }
 
       window-rule {
+          match is-window-cast-target=true
+
+          focus-ring {
+              active-color "#fc8427"
+              inactive-color "#ff9f60"
+          }
+
+          border {
+              inactive-color "#ff9f60"
+          }
+
+          shadow {
+              color "#ff9f60"
+          }
+
+          tab-indicator {
+              active-color "#fc8427"
+              inactive-color "#ff9f60"
+          }
+      }
+
+      window-rule {
         match app-id=r#"^popup.term$"#
         open-floating true
         default-column-width { proportion 0.8; }
