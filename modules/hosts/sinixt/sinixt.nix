@@ -80,7 +80,7 @@ in
           serviceConfig.Type = "oneshot";
           script = ''
             mkdir -p /btrfs_tmp
-            mount -t btrfs -o subvol=/ /dev/disk/by-uuid/1988a842-3cfa-429c-a912-27b4a246d3fb /btrfs_tmp
+            mount -t btrfs -o subvol=/ /dev/disk/by-uuid/442fc753-1feb-4476-8ec4-ccd35afa2ca5 /btrfs_tmp
             delete_subvolume_recursively() {
               IFS=$'\n'
               for i in $(btrfs subvolume list -o "$1" | cut -f 9- -d ' '); do

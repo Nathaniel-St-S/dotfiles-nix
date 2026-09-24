@@ -24,28 +24,28 @@
       boot.extraModulePackages = [ ];
 
       fileSystems."/" = {
-        device = "/dev/disk/by-uuid/1988a842-3cfa-429c-a912-27b4a246d3fb";
+        device = "/dev/disk/by-uuid/442fc753-1feb-4476-8ec4-ccd35afa2ca5";
         fsType = "btrfs";
         options = [ "subvol=@" ];
       };
       fileSystems."/nix" = {
-        device = "/dev/disk/by-uuid/1988a842-3cfa-429c-a912-27b4a246d3fb";
+        device = "/dev/disk/by-uuid/442fc753-1feb-4476-8ec4-ccd35afa2ca5";
         fsType = "btrfs";
         options = [ "subvol=@nix" ];
       };
       fileSystems."/persist" = {
-        device = "/dev/disk/by-uuid/1988a842-3cfa-429c-a912-27b4a246d3fb";
+        device = "/dev/disk/by-uuid/442fc753-1feb-4476-8ec4-ccd35afa2ca5";
         fsType = "btrfs";
         neededForBoot = true;
         options = [ "subvol=@persist" ];
       };
       fileSystems."/.snapshots" = {
-        device = "/dev/disk/by-uuid/1988a842-3cfa-429c-a912-27b4a246d3fb";
+        device = "/dev/disk/by-uuid/442fc753-1feb-4476-8ec4-ccd35afa2ca5";
         fsType = "btrfs";
         options = [ "subvol=@snapshots" ];
       };
       fileSystems."/boot" = {
-        device = "/dev/disk/by-uuid/E851-7EA7";
+        device = "/dev/disk/by-uuid/7A53-2719";
         fsType = "vfat";
         options = [
           "fmask=0022"
@@ -60,13 +60,6 @@
           "nofail"
         ];
       };
-      swapDevices = [
-        {
-          device = "/persist/swapfile";
-          size = 8192;
-          options = [ "pri=10" ];
-        }
-      ];
       nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
       hardware.amdgpu.opencl.enable = true;
       hardware.enableRedistributableFirmware = true;

@@ -26,28 +26,28 @@
       boot.extraModulePackages = [ ];
 
       fileSystems."/" = {
-        device = "/dev/disk/by-uuid/f8fc5ea4-f5ca-45f5-a234-2d65ccf3deef";
+        device = "/dev/disk/by-uuid/01609458-0afe-4c33-8b5e-cedaf29e0a8d";
         fsType = "btrfs";
         options = [ "subvol=@" ];
       };
       fileSystems."/nix" = {
-        device = "/dev/disk/by-uuid/f8fc5ea4-f5ca-45f5-a234-2d65ccf3deef";
+        device = "/dev/disk/by-uuid/01609458-0afe-4c33-8b5e-cedaf29e0a8d";
         fsType = "btrfs";
         options = [ "subvol=@nix" ];
       };
       fileSystems."/persist" = {
-        device = "/dev/disk/by-uuid/f8fc5ea4-f5ca-45f5-a234-2d65ccf3deef";
+        device = "/dev/disk/by-uuid/01609458-0afe-4c33-8b5e-cedaf29e0a8d";
         fsType = "btrfs";
         neededForBoot = true;
         options = [ "subvol=@persist" ];
       };
       fileSystems."/.snapshots" = {
-        device = "/dev/disk/by-uuid/f8fc5ea4-f5ca-45f5-a234-2d65ccf3deef";
+        device = "/dev/disk/by-uuid/01609458-0afe-4c33-8b5e-cedaf29e0a8d";
         fsType = "btrfs";
         options = [ "subvol=@snapshots" ];
       };
       fileSystems."/boot" = {
-        device = "/dev/disk/by-uuid/99CD-594C";
+        device = "/dev/disk/by-uuid/406B-3311";
         fsType = "vfat";
         options = [
           "fmask=0022"
