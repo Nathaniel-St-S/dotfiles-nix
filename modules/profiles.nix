@@ -143,6 +143,7 @@ in
         keyd
         impermanence
         zram
+        obs
         # games
         power
         # vesktop
