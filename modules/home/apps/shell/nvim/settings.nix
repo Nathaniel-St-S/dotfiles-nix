@@ -45,6 +45,7 @@ _: {
       shada = "'100,f1,/0";
       viewoptions = "folds,cursor";
       spelllang = "en_us";
+      nrformats = [ "bin" "hex" "alpha" ];
       fillchars = {
         eob = " ";
         fold = " ";
