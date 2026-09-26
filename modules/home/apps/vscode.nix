@@ -75,6 +75,9 @@ _: {
           profiles = {
             default = {
               userSettings = {
+                # --- Security ---
+                "security.workspace.trust.enabled" = false;
+
                 # --- Autocomplete & IntelliSense Triggers ---
                 "editor.inlineSuggest.enabled" = true;
                 "editor.suggestOnTriggerCharacters" = true;
