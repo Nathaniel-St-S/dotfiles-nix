@@ -122,6 +122,7 @@ in
         power
         bluetooth
         fingerprint
+        battery-protection
         # art
         obs
       ]);
