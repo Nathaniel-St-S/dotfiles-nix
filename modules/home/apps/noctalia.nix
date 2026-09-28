@@ -79,6 +79,17 @@
             };
           };
 
+          hot_corners = {
+            enabled = true;
+            delay_ms = 200;
+            top_left = {
+              action = "window_switcher";
+            };
+            top_right = {
+              action = "control_center";
+            };
+          };
+
           nightlight = {
             enabled = true;
             temperature_day = 6500;

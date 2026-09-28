@@ -90,6 +90,13 @@ _: {
         default-column-width { proportion 1.0; }
       }
 
+      window-rule {
+        match app-id="dev.noctalia.Noctalia"
+        open-floating true
+        default-column-width { fixed 1080; }
+        default-window-height { fixed 920; }
+      }
+
       layer-rule {
         match namespace="^awww-daemon$"
         place-within-backdrop true
@@ -98,6 +105,11 @@ _: {
       layer-rule {
         match namespace="^noctalia-wallpaper"
         place-within-backdrop true
+      }
+
+      debug {
+        // Allows notification actions and window activation from Noctalia.
+        honor-xdg-activation-with-invalid-serial
       }
     '';
   };
