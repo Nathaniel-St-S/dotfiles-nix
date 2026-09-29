@@ -146,9 +146,9 @@ in
         impermanence
         zram
         obs
-        # games
+        games
         power
-        # vesktop
+        vesktop
         virtualisation
         virtualMachines
       ]);
