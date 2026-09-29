@@ -125,6 +125,7 @@ in
         battery-protection
         # art
         obs
+        virtualisation
       ]);
     };
 
@@ -148,6 +149,7 @@ in
         # games
         power
         # vesktop
+        virtualisation
         virtualMachines
       ]);
     };
