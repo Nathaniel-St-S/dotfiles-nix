@@ -286,21 +286,21 @@
           idle.behavior = {
             dim = {
               enabled = true;
-              timeout = 150;
+              timeout = 270;
               command = "brightnessctl -s set 10";
               resume_command = "brightnessctl -r";
             };
 
             "kbd-backlight-off" = {
               enabled = true;
-              timeout = 180;
+              timeout = 480;
               command = "brightnessctl -sd rgb:kbd_backlight set 0";
               resume_command = "brightnessctl -rd rgb:kbd_backlight";
             };
 
             "screen-off" = {
               enabled = true;
-              timeout = 180;
+              timeout = 480;
               command = "noctalia msg dpms-off";
               resume_command = "noctalia msg dpms-on";
             };
