@@ -34,7 +34,6 @@ _: {
           pkg: config.my.allowUnfree || builtins.elem (lib.getName pkg) config.my.allowedUnfreePackages;
         environment.systemPackages = with pkgs; [
           # Core
-          pciutils
           inputs.agenix.packages.${pkgs.stdenv.hostPlatform.system}.default
 
           # Compression tools
@@ -45,9 +44,6 @@ _: {
           zig
           python3
           typst
-
-          # Desktop
-          mission-center
         ];
       };
     };
