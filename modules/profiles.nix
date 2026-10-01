@@ -26,8 +26,6 @@ in
         p.minimal
       ]
       ++ (with m; [
-        # sddm
-        noctalia-greeter
         fonts
         nh
         portal
@@ -50,7 +48,7 @@ in
     graphical = {
       imports = with m; [
         # eww
-        mpv
+        # mpv
         niri
         files
         printing
@@ -85,12 +83,12 @@ in
 
     bin = {
       imports = with m; [
-        # addbooks
-        # addmovies
-        # addmusic
+        addbooks
+        addmovies
+        addmusic
         devshell-init
-        # sysinfo
-        # colors
+        sysinfo
+        colors
       ];
     };
 
@@ -110,11 +108,12 @@ in
       ++ (with p; [
         nixosCore
         homeManagerCore
-        bin
+        # bin
         shell
         graphical
       ])
       ++ (with m; [
+        noctalia-greeter
         mullvad
         keyd
         impermanence
@@ -136,11 +135,12 @@ in
       ++ (with p; [
         nixosCore
         homeManagerCore
-        bin
+        # bin
         shell
         graphical
       ])
       ++ (with m; [
+        noctalia-greeter
         mullvad
         keyd
         impermanence
