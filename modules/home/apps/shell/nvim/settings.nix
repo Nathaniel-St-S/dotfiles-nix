@@ -54,6 +54,7 @@ _: {
         foldsep = " ";
         foldinner = " ";
       };
+      exrc = true;
     };
 
     programs.nixvim.extraConfigLua = /* lua */ ''

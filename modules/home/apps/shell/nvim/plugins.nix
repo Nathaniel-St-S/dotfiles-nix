@@ -170,7 +170,19 @@ _: {
             };
           };
 
-          telescope.enable = true;
+          telescope = {
+            enable = true;
+            settings = {
+              defaults.file_ignore_patterns = [
+                "^.git/"
+              ];
+              pickers.find_files = {
+                hidden = true;
+                no_ignore = true;
+              };
+              live_grep.additional_args = [ "--hidden" ];
+            };
+          };
 
           gitsigns = {
             enable = true;
@@ -236,7 +248,10 @@ _: {
           render-markdown.enable = true;
           markdown-preview.enable = true;
 
-          oil.enable = true;
+          oil = {
+            enable = true;
+            settings.view_options.show_hidden = true;
+          };
         };
 
         extraFiles = {
