@@ -21,7 +21,6 @@ _: {
         enable = true;
         bootCommands = "${setThresholds}";
         resumeCommands = "${setThresholds}";
-        powertop.enable = true;
       };
 
       services.udev.extraRules = ''
