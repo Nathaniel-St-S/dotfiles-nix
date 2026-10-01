@@ -193,10 +193,6 @@
               }]
             }
 
-            rm: {
-              always_trash: true
-            }
-
             buffer_editor: "nvim"
           }
 
