@@ -24,6 +24,10 @@
       boot.initrd.kernelModules = [ ];
       boot.kernelModules = [ "kvm-intel" ];
       boot.extraModulePackages = [ ];
+      boot.kernelParams = [
+        "i915.force_probe=!a7a1"
+        "xe.force_probe=a7a1"
+      ];
 
       fileSystems."/" = {
         device = "/dev/disk/by-uuid/01609458-0afe-4c33-8b5e-cedaf29e0a8d";
