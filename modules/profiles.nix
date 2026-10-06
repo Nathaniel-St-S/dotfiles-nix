@@ -146,7 +146,7 @@ in
         impermanence
         zram
         obs
-        games
+        steam
         power
         vesktop
         virtualisation
