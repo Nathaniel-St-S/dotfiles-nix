@@ -154,7 +154,7 @@
 
           plugins = {
             enabled = [
-              "noctalia/bongocat"
+              # "noctalia/bongocat"
               "dotnetrob/cat"
             ];
             auto_update = "official";
@@ -169,7 +169,7 @@
           };
 
           bar.default = {
-            position = "top";
+            position = "right";
             auto_hide = false;
             smart_auto_hide = true;
             reserve_space = false;
@@ -201,26 +201,26 @@
 
           };
 
-          bar.side = {
-            position = "right";
-            auto_hide = false;
-            reserve_space = false;
-            show_on_workspace_switch = false;
-            margin_ends = 425;
-            padding = 0;
-            thickness = 24;
-            scale = 0.85;
-            font_scale = 0.85;
-            start = [
-            ];
-            center = [
-              "noctalia/bongocat:cat"
-              "workspaces"
-            ];
-            end = [
-            ];
-
-          };
+          # bar.side = {
+          #   position = "right";
+          #   auto_hide = false;
+          #   reserve_space = false;
+          #   show_on_workspace_switch = false;
+          #   margin_ends = 425;
+          #   padding = 0;
+          #   thickness = 24;
+          #   scale = 0.85;
+          #   font_scale = 0.85;
+          #   start = [
+          #   ];
+          #   center = [
+          #     "noctalia/bongocat:cat"
+          #     "workspaces"
+          #   ];
+          #   end = [
+          #   ];
+          #
+          # };
 
           widget = {
             brightness = {
@@ -235,15 +235,15 @@
               show_label = false;
             };
 
-            "noctalia/bongocat:cat" = {
-              input_devices = [
-                "/dev/input/by-id/usb-Sino_Wealth_DIERYA_DK68SE-event-kbd"
-                "/dev/input/by-id/keyd-virtual-kbd"
-              ];
-              audio_spectrum = true;
-              tappy_mode = true;
-              use_mpris_filter = true;
-            };
+            # "noctalia/bongocat:cat" = {
+            #   input_devices = [
+            #     "/dev/input/by-id/usb-Sino_Wealth_DIERYA_DK68SE-event-kbd"
+            #     "/dev/input/by-id/keyd-virtual-kbd"
+            #   ];
+            #   audio_spectrum = true;
+            #   tappy_mode = true;
+            #   use_mpris_filter = true;
+            # };
 
             "dotnetrob/cat:cat" = {
               poll_interval = 5;
