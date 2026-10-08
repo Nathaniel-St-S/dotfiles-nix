@@ -38,6 +38,8 @@ _: {
     home = {
       my.persistence.directories = [
         ".local/share/Steam"
+        ".local/share/icons"
+        ".local/share/applications"
       ];
     };
   };
