@@ -68,6 +68,11 @@
               launcher_placement = "attached";
             };
 
+            launcher = {
+              categories = false;
+              app_grid = true;
+            };
+
             screen_corners = {
               enabled = true;
               size = 24;
@@ -137,6 +142,7 @@
               enable_community_templates = true;
               community_ids = [
                 "neovim"
+                "zen-browser"
               ];
               user = {
                 ls_colors = {

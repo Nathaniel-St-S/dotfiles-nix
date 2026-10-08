@@ -1,7 +1,12 @@
 { inputs, ... }:
 {
   flake.modules.zen.home =
-    { pkgs, lib, ... }:
+    {
+      lib,
+      config,
+      pkgs,
+      ...
+    }:
     {
 
       imports = [ inputs.zen-browser.homeModules.beta ];
@@ -120,7 +125,18 @@
             # ── Addresses ─────────────────────────────────────────────────
             "extensions.formautofill.addresses.enabled" = false;
             "extensions.formautofill.addresses.supported" = "off";
+
+            # ── Custom CSS ────────────────────────────────────────────────
+            "toolkit.legacyUserProfileCustomizations.stylesheets" = true;
           };
+
+          userChrome = ''
+            @import url("file://${config.xdg.cacheHome}/noctalia/zen-browser/zen-userChrome.css");
+          '';
+
+          userContent = ''
+            @import url("file://${config.xdg.cacheHome}/noctalia/zen-browser/zen-userContent.css");
+          '';
 
           /*
             The uuid for the mods.
