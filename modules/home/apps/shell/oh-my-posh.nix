@@ -24,11 +24,14 @@ _: {
         type = "path"
         style = "plain"
         foreground = "p:blue"
+        foreground_templates = ["{{ if not .Writable }}p:grey{{ end }}"]
         template = "{{ .Path }} "
 
         [blocks.segments.properties]
-        style = "full"
+        style = "fish"
         home_icon = "~"
+        dir_length = 3
+        full_length_dirs = 1
 
         [[blocks.segments]]
         type = "git"
@@ -48,35 +51,215 @@ _: {
         filler = "·"
 
         [[blocks.segments]]
-        type = "executiontime"
+        type = "zig"
         style = "plain"
         foreground = "p:yellow"
-        template = "{{ .FormattedMs }} "
+        template = "  {{ if .Error }}{{ .Error }}{{ else }}{{ .Full }}{{ end }}"
 
-        [blocks.segments.properties]
-        threshold = 5000
-        style = "roundrock"
+        [[blocks.segments]]
+        type = "nix-shell"
+        style = "plain"
+        foreground = "p:cyan"
+        template = "{{ if ne .Type \"unknown\" }} 󱄅 {{ .Type }}{{ end }}"
+
+        [[blocks.segments]]
+        type = "rust"
+        style = "plain"
+        foreground = "p:red"
+        template = "  {{ if .Error }}{{ .Error }}{{ else }}{{ .Full }}{{ end }}"
+
+        [[blocks.segments]]
+        type = "c"
+        style = "plain"
+        foreground = "p:blue"
+        template = "  {{ if .Error }}{{ .Error }}{{ else }}{{ .Full }}{{ end }}"
 
         [[blocks.segments]]
         type = "python"
         style = "plain"
         foreground = "p:grey"
-        template = "{{ if .Venv }}{{ .Venv }} {{ end }}"
+        template = "  {{ if .Error }}{{ .Error }}{{ else }}{{ .Full }} {{ if .Venv }}{{ .Venv }}{{ end }}{{ end }}"
 
         [blocks.segments.properties]
         display_default = false
         fetch_virtual_env = true
-        display_version = false
+        display_version = true
+
+        [[blocks.segments]]
+        type = "node"
+        style = "plain"
+        foreground = "p:green"
+        template = "  {{ if .Error }}{{ .Error }}{{ else }}{{ .Full }}{{ end }}"
+
+        [[blocks.segments]]
+        type = "go"
+        style = "plain"
+        foreground = "p:cyan"
+        template = " 󰟓 {{ if .Error }}{{ .Error }}{{ else }}{{ .Full }}{{ end }}"
+
+        [[blocks.segments]]
+        type = "java"
+        style = "plain"
+        foreground = "p:red"
+        template = "  {{ if .Error }}{{ .Error }}{{ else }}{{ .Full }}{{ end }}"
+
+        [[blocks.segments]]
+        type = "kotlin"
+        style = "plain"
+        foreground = "p:magenta"
+        template = "  {{ if .Error }}{{ .Error }}{{ else }}{{ .Full }}{{ end }}"
+
+        [[blocks.segments]]
+        type = "ruby"
+        style = "plain"
+        foreground = "p:red"
+        template = "  {{ if .Error }}{{ .Error }}{{ else }}{{ .Full }}{{ end }}"
+
+        [[blocks.segments]]
+        type = "lua"
+        style = "plain"
+        foreground = "p:blue"
+        template = "  {{ if .Error }}{{ .Error }}{{ else }}{{ .Full }}{{ end }}"
+
+        [[blocks.segments]]
+        type = "dotnet"
+        style = "plain"
+        foreground = "p:magenta"
+        template = " 󰪮 {{ if .Error }}{{ .Error }}{{ else }}{{ .Full }}{{ end }}"
+
+        [[blocks.segments]]
+        type = "haskell"
+        style = "plain"
+        foreground = "p:magenta"
+        template = "  {{ if .Error }}{{ .Error }}{{ else }}{{ .Full }}{{ end }}"
+
+        [[blocks.segments]]
+        type = "swift"
+        style = "plain"
+        foreground = "p:yellow"
+        template = "  {{ if .Error }}{{ .Error }}{{ else }}{{ .Full }}{{ end }}"
+
+        [[blocks.segments]]
+        type = "php"
+        style = "plain"
+        foreground = "p:magenta"
+        template = "  {{ if .Error }}{{ .Error }}{{ else }}{{ .Full }}{{ end }}"
+
+        [[blocks.segments]]
+        type = "elixir"
+        style = "plain"
+        foreground = "p:magenta"
+        template = "  {{ if .Error }}{{ .Error }}{{ else }}{{ .Full }}{{ end }}"
+
+        [[blocks.segments]]
+        type = "dart"
+        style = "plain"
+        foreground = "p:blue"
+        template = "  {{ if .Error }}{{ .Error }}{{ else }}{{ .Full }}{{ end }}"
+
+        [[blocks.segments]]
+        type = "scala"
+        style = "plain"
+        foreground = "p:red"
+        template = "  {{ if .Error }}{{ .Error }}{{ else }}{{ .Full }}{{ end }}"
+
+        [[blocks.segments]]
+        type = "angular"
+        style = "plain"
+        foreground = "p:red"
+        template = "  {{ if .Error }}{{ .Error }}{{ else }}{{ .Full }}{{ end }}"
+
+        [[blocks.segments]]
+        type = "bun"
+        style = "plain"
+        foreground = "p:magenta"
+        template = "  {{ if .Error }}{{ .Error }}{{ else }}{{ .Full }}{{ end }}"
+
+        [[blocks.segments]]
+        type = "cmake"
+        style = "plain"
+        foreground = "p:blue"
+        template = "  {{ if .Error }}{{ .Error }}{{ else }}{{ .Full }}{{ end }}"
+
+        [[blocks.segments]]
+        type = "crystal"
+        style = "plain"
+        foreground = "p:white"
+        template = "  {{ if .Error }}{{ .Error }}{{ else }}{{ .Full }}{{ end }}"
+
+        [[blocks.segments]]
+        type = "deno"
+        style = "plain"
+        foreground = "p:white"
+        template = "  {{ if .Error }}{{ .Error }}{{ else }}{{ .Full }}{{ end }}"
+
+        [[blocks.segments]]
+        type = "erlang"
+        style = "plain"
+        foreground = "p:red"
+        template = "  {{ if .Error }}{{ .Error }}{{ else }}{{ .Full }}{{ end }}"
+
+        [[blocks.segments]]
+        type = "fsharp"
+        style = "plain"
+        foreground = "p:cyan"
+        template = "  {{ if .Error }}{{ .Error }}{{ else }}{{ .Full }}{{ end }}"
+
+        [[blocks.segments]]
+        type = "julia"
+        style = "plain"
+        foreground = "p:magenta"
+        template = "  {{ if .Error }}{{ .Error }}{{ else }}{{ .Full }}{{ end }}"
+
+        [[blocks.segments]]
+        type = "nim"
+        style = "plain"
+        foreground = "p:yellow"
+        template = "  {{ if .Error }}{{ .Error }}{{ else }}{{ .Full }}{{ end }}"
+
+        [[blocks.segments]]
+        type = "ocaml"
+        style = "plain"
+        foreground = "p:yellow"
+        template = "  {{ if .Error }}{{ .Error }}{{ else }}{{ .Full }}{{ end }}"
+
+        [[blocks.segments]]
+        type = "perl"
+        style = "plain"
+        foreground = "p:blue"
+        template = "  {{ if .Error }}{{ .Error }}{{ else }}{{ .Full }}{{ end }}"
+
+        [[blocks.segments]]
+        type = "r"
+        style = "plain"
+        foreground = "p:blue"
+        template = " 󰟔 {{ if .Error }}{{ .Error }}{{ else }}{{ .Full }}{{ end }}"
+
+        [[blocks.segments]]
+        type = "v"
+        style = "plain"
+        foreground = "p:blue"
+        template = "  {{ if .Error }}{{ .Error }}{{ else }}{{ .Full }}{{ end }}"
 
         [[blocks.segments]]
         type = "session"
         style = "plain"
         foreground = "p:grey"
         foreground_templates = ["{{ if .Root }}p:white{{ end }}"]
-        template = "{{ if .SSHSession }}{{ .UserName }}@{{ .HostName }} {{ end }}"
+        template = "{{ if .SSHSession }} {{ .UserName }}@{{ .HostName }} {{ end }}"
 
         [blocks.segments.properties]
         display_default = false
+
+        [[blocks.segments]]
+        type = "executiontime"
+        style = "plain"
+        foreground = "p:yellow"
+        template = " {{ .FormattedMs }}"
+
+        [blocks.segments.properties]
+        threshold = 5000
+        style = "roundrock"
 
         [[blocks.segments]]
         type = "time"
@@ -99,11 +282,20 @@ _: {
         template = "╰─"
 
         [[blocks.segments]]
+        type = "os"
+        style = "plain"
+        foreground = "p:blue"
+        template = "{{ .Shell }}"
+
+        [[blocks.segments]]
         type = "status"
         style = "plain"
         foreground = "p:magenta"
-        foreground_templates = ["{{ if gt .Code 0 }}p:red{{ end }}"]
-        template = "❯ "
+        foreground_templates = [
+          "{{ if gt .Code 0 }}p:red{{ end }}",
+          "{{ if .Root }}p:red{{ end }}"
+        ]
+        template = "{{ if .Root }}∾#{{ else }}∾❯{{ end }}"
 
         [blocks.segments.properties]
         always_enabled = true
