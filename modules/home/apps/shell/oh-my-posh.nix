@@ -5,7 +5,7 @@ _: {
       ohmyposh-config = pkgs.writeText "ohmyposh-config.toml" /* toml */ ''
         #:schema https://raw.githubusercontent.com/JanDeDobbeleer/oh-my-posh/main/themes/schema.json
 
-        version = 2
+        version = 4
         final_space = true
         console_title_template = "{{ .Shell }} in {{ .Folder }}"
 
@@ -27,7 +27,7 @@ _: {
         foreground_templates = ["{{ if not .Writable }}p:grey{{ end }}"]
         template = "{{ .Path }} "
 
-        [blocks.segments.properties]
+        [blocks.segments.options]
         style = "fish"
         home_icon = "~"
         dir_length = 3
@@ -39,7 +39,7 @@ _: {
         foreground = "p:grey"
         template = "{{ .HEAD }}{{ if or (.Working.Changed) (.Staging.Changed) }}*{{ end }}{{ if or (gt .Behind 0) (gt .Ahead 0) }} {{ if gt .Behind 0 }}⇣{{ end }}{{ if gt .Ahead 0 }}⇡{{ end }}{{ end }}{{ if gt .StashCount 0 }} 󱗾{{ end }} "
 
-        [blocks.segments.properties]
+        [blocks.segments.options]
         branch_icon = ""
         fetch_status = true
         fetch_upstream_icon = true
@@ -80,7 +80,7 @@ _: {
         foreground = "p:grey"
         template = "  {{ if .Error }}{{ .Error }}{{ else }}{{ .Full }} {{ if .Venv }}{{ .Venv }}{{ end }}{{ end }}"
 
-        [blocks.segments.properties]
+        [blocks.segments.options]
         display_default = false
         fetch_virtual_env = true
         display_version = true
@@ -248,7 +248,7 @@ _: {
         foreground_templates = ["{{ if .Root }}p:white{{ end }}"]
         template = "{{ if .SSHSession }} {{ .UserName }}@{{ .HostName }} {{ end }}"
 
-        [blocks.segments.properties]
+        [blocks.segments.options]
         display_default = false
 
         [[blocks.segments]]
@@ -257,7 +257,7 @@ _: {
         foreground = "p:yellow"
         template = " {{ .FormattedMs }}"
 
-        [blocks.segments.properties]
+        [blocks.segments.options]
         threshold = 5000
         style = "roundrock"
 
@@ -267,7 +267,7 @@ _: {
         foreground = "p:grey"
         template = " {{ .CurrentDate | date .Format }}"
 
-        [blocks.segments.properties]
+        [blocks.segments.options]
         time_format = "15:04:05"
 
         [[blocks]]
@@ -297,7 +297,7 @@ _: {
         ]
         template = "{{ if .Root }}∾#{{ else }}∾❯{{ end }}"
 
-        [blocks.segments.properties]
+        [blocks.segments.options]
         always_enabled = true
 
         [palette]
