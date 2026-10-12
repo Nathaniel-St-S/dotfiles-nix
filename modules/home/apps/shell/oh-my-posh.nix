@@ -21,6 +21,12 @@ _: {
         template = "╭─"
 
         [[blocks.segments]]
+        type = "os"
+        style = "plain"
+        foreground = "p:blue"
+        template = "{{ .Shell }} "
+
+        [[blocks.segments]]
         type = "path"
         style = "plain"
         foreground = "p:blue"
@@ -28,7 +34,8 @@ _: {
         template = "{{ .Path }} "
 
         [blocks.segments.options]
-        style = "fish"
+        style = "mixed"
+        folder_icon = "―"
         home_icon = "~"
         dir_length = 3
         full_length_dirs = 1
@@ -280,12 +287,6 @@ _: {
         style = "plain"
         foreground = "p:grey"
         template = "╰─"
-
-        [[blocks.segments]]
-        type = "os"
-        style = "plain"
-        foreground = "p:blue"
-        template = "{{ .Shell }}"
 
         [[blocks.segments]]
         type = "status"
