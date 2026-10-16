@@ -15,6 +15,7 @@
       imports = [
         inputs.home-manager.nixosModules.home-manager
         inputs.agenix.nixosModules.default
+        inputs.lix-module.nixosModules.default
       ];
       options.my = {
         username = lib.mkOption {

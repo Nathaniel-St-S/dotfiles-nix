@@ -18,17 +18,8 @@ _: {
 
       config = {
         nixpkgs.overlays = [
-          (final: prev: {
-            inherit (prev.lixPackageSets.latest)
-              nixpkgs-review
-              nix-eval-jobs
-              nix-fast-build
-              colmena
-              ;
-          })
           inputs.nix-cachyos-kernel.overlays.pinned
         ];
-        nix.package = pkgs.lixPackageSets.latest.lix;
 
         nixpkgs.config.allowUnfreePredicate =
           pkg: config.my.allowUnfree || builtins.elem (lib.getName pkg) config.my.allowedUnfreePackages;
