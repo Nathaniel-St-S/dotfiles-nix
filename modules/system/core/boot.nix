@@ -45,9 +45,13 @@ _: {
         kernel = lib.mkOption {
           type = lib.types.enum [
             "default"
+            "latest"
             "zen"
             "xanmod"
+            "xanmod_latest"
+            "xanmod_stable"
             "cachyos"
+            "hardened"
           ];
           default = "default";
         };
@@ -90,10 +94,14 @@ _: {
 
         kernelPackages =
           {
-            default = pkgs.linuxPackages_latest;
+            default = pkgs.linuxPackages;
+            latest = pkgs.linuxPackages_latest;
             zen = pkgs.linuxPackages_zen;
-            xanmod = pkgs.linuxPackages_xanmod_latest;
+            xanmod = pkgs.linuxPackages_xanmod;
+            xanmod_latest = pkgs.linuxPackages_xanmod_latest;
+            xanmod_stble = pkgs.linuxPackages_xanmod_stable;
             cachyos = pkgs.cachyosKernels.linuxPackages-cachyos-latest;
+            hardened = pkgs.linuxPackages_hardened;
           }
           .${cfg.kernel};
       }

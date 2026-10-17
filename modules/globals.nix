@@ -26,7 +26,10 @@
           type = lib.types.str;
           default = "/home/${config.my.username}/dotfiles";
         };
-
+        rootDevice = lib.mkOption {
+          type = lib.types.str;
+          default = config.fileSystems."/".device;
+        };
         /*
           impermanence keeps breaking builds on machines that don't have the module.
           Very annoying and I wish it would just build without it, but i understand why.

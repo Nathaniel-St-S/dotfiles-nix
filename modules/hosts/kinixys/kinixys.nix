@@ -41,7 +41,7 @@ in
             enable = true;
             theme = "lone";
           };
-          kernel = "default";
+          kernel = "latest";
         };
       }
       {
@@ -52,32 +52,6 @@ in
         services.logind.settings.Login = {
           HandleLidSwitch = "suspend";
           HandleLidSwitchExternalPower = "suspend";
-        };
-      }
-      {
-
-        boot.initrd.systemd.enable = true;
-        boot.initrd.systemd.services.rollback = {
-          description = "Rollback btrfs root to blank snapshot";
-          wantedBy = [ "initrd.target" ];
-          after = [ "initrd-root-device.target" ];
-          before = [ "sysroot.mount" ];
-          unitConfig.DefaultDependencies = "no";
-          serviceConfig.Type = "oneshot";
-          script = ''
-            mkdir -p /btrfs_tmp
-            mount -t btrfs -o subvol=/ /dev/disk/by-uuid/01609458-0afe-4c33-8b5e-cedaf29e0a8d /btrfs_tmp
-            delete_subvolume_recursively() {
-              IFS=$'\n'
-              for i in $(btrfs subvolume list -o "$1" | cut -f 9- -d ' '); do
-                delete_subvolume_recursively "/btrfs_tmp/$i"
-              done
-              btrfs subvolume delete "$1"
-            }
-            delete_subvolume_recursively /btrfs_tmp/@
-            btrfs subvolume snapshot /btrfs_tmp/@blank /btrfs_tmp/@
-            umount /btrfs_tmp
-          '';
         };
       }
     ];
