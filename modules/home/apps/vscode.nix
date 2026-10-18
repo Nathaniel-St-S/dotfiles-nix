@@ -97,6 +97,10 @@ _: {
                   "scminput" = false;
                 };
                 "github.copilot.editor.enableAutoCompletions" = true;
+                "inlineChat.defaultModel" = "Gemini 3.8 Flash (gemini)";
+                "chat.utilityModel" = "Gemini 3.8 Flash (gemini)";
+                "chat.utilitySmallModel" = "Gemini 3.5 Flash Lite (gemini)";
+                "inlineChat.askInChat" = false;
 
                 # --- Workbench & Aesthetics ---
                 "workbench.colorTheme" = "poimandres";
