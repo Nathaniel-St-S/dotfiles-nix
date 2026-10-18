@@ -10,14 +10,19 @@ _: {
           // Mod+N              { spawn "{pkgs.swaynotificationcenter}/bin/swaync-client" "-t"; }
           Mod+E              { spawn "${pkgs.nautilus}/bin/nautilus"; }
           Mod+Return         { spawn "${pkgs.ghostty}/bin/ghostty" "-e" "nu"; }
+          Mod+Shift+Return   { spawn "${pkgs.ghostty}/bin/ghostty" "--class=popup.term" "-e" "nu"; }
           Mod+Space          { spawn "noctalia" "msg" "panel-toggle" "launcher"; }
+          Mod+S              { spawn "noctalia" "msg" "settings-toggle"; }
+          Mod+Shift+S        { spawn "noctalia" "msg" "panel-toggle" "control-center"; }
           // Mod+Space          { spawn-sh "{pkgs.rofi}/bin/rofi -show drun || pkill rofi"; }
           Mod+W              { spawn "noctalia" "msg" "panel-toggle" "wallpaper"; }
           // Mod+Shift+W        { spawn "{pkgs.waypaper}/bin/waypaper"; }
           // Mod+Shift+N        { spawn "eww-ctl" "popup" "quickpanel"; }
           // Mod+Shift+B        { spawn "eww-ctl" "popup" "dashboard"; }
           // Mod+Alt+w          { spawn "random-wallpaper"; }
-          Mod+B              { spawn "${inputs.zen-browser.packages.${pkgs.stdenv.hostPlatform.system}.beta}/bin/zen-beta"; }
+          Mod+B              { spawn "${
+            inputs.zen-browser.packages.${pkgs.stdenv.hostPlatform.system}.beta
+          }/bin/zen-beta"; }
           Mod+Alt+X          { spawn "noctalia" "msg" "session" "lock"; }
           // Mod+Alt+X          { spawn "hyprlock"; }
 

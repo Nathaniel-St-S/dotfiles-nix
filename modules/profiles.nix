@@ -121,7 +121,7 @@ in
         power
         bluetooth
         fingerprint
-        battery-protection
+        # battery-protection
         # art
         obs
         virtualisation

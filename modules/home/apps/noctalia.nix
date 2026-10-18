@@ -84,16 +84,16 @@
             };
           };
 
-          hot_corners = {
-            enabled = true;
-            delay_ms = 200;
-            top_left = {
-              action = "window_switcher";
-            };
-            top_right = {
-              action = "control_center";
-            };
-          };
+          # hot_corners = {
+          #   enabled = true;
+          #   delay_ms = 200;
+          #   top_left = {
+          #     action = "window_switcher";
+          #   };
+          #   top_right = {
+          #     action = "control_center";
+          #   };
+          # };
 
           nightlight = {
             enabled = true;
@@ -168,73 +168,96 @@
 
           dock = {
             enabled = true;
+            position = "left";
             active_monitor_only = true;
-            auto_hide = false;
-            smart_auto_hide = true;
+            auto_hide = true;
+            smart_auto_hide = false;
             reserve_space = false;
+            launcher_position = "start";
+            launcher_icon = "flower";
+            icon_size = 36;
+            main_axis_padding = 12;
+            item_spacing = 4;
           };
 
-          bar.default = {
-            position = "right";
-            auto_hide = false;
-            smart_auto_hide = true;
-            reserve_space = false;
-            show_on_workspace_switch = false;
-            start = [
-              "control-center"
-              "privacy"
-              "dotnetrob/cat:cat"
-              "tray"
-            ];
-            center = [
-              "clock"
-              "spacer"
-              "weather"
-            ];
-            end = [
-              "media"
-              "spacer"
-              "audio_visualizer"
-              "spacer"
-              "notifications"
-              "network"
-              "bluetooth"
-              "volume"
-              "brightness"
-              "battery"
-              "session"
-            ];
+          bar = {
+            default = {
+              position = "top";
+              auto_hide = false;
+              smart_auto_hide = true;
+              reserve_space = false;
+              show_on_workspace_switch = false;
+              margin_ends = 10;
+              margin_edge = 5;
+              start = [
+                "nightlight"
+                "audio_visualizer"
+              ];
+              center = [
+                "clock"
+              ];
+              end = [
+                "media"
+                "spacer"
+                "notifications"
+              ];
+            };
 
+            accessory = {
+              position = "bottom";
+              auto_hide = false;
+              smart_auto_hide = true;
+              reserve_space = false;
+              show_on_workspace_switch = false;
+              margin_ends = 100;
+              start = [
+                "power_profile"
+                "caffeine"
+                "spacer"
+                "dotnetrob/cat:cat"
+              ];
+              center = [
+                "workspaces"
+              ];
+              end = [
+                "network"
+                "volume"
+                "bluetooth"
+                "brightness"
+                "battery"
+                "privacy"
+                "session"
+              ];
+            };
+
+            # side = {
+            #   position = "right";
+            #   auto_hide = false;
+            #   reserve_space = false;
+            #   show_on_workspace_switch = false;
+            #   margin_ends = 425;
+            #   padding = 0;
+            #   thickness = 24;
+            #   scale = 0.85;
+            #   font_scale = 0.85;
+            #   start = [
+            #   ];
+            #   center = [
+            #     "noctalia/bongocat:cat"
+            #     "workspaces"
+            #   ];
+            #   end = [
+            #   ];
+            # };
           };
-
-          # bar.side = {
-          #   position = "right";
-          #   auto_hide = false;
-          #   reserve_space = false;
-          #   show_on_workspace_switch = false;
-          #   margin_ends = 425;
-          #   padding = 0;
-          #   thickness = 24;
-          #   scale = 0.85;
-          #   font_scale = 0.85;
-          #   start = [
-          #   ];
-          #   center = [
-          #     "noctalia/bongocat:cat"
-          #     "workspaces"
-          #   ];
-          #   end = [
-          #   ];
-          #
-          # };
 
           widget = {
             brightness = {
-              show_label = false;
+              show_label = true;
             };
 
             volume = {
-              show_label = false;
+              show_label = true;
             };
 
             network = {
@@ -265,7 +288,7 @@
             };
 
             clock = {
-              format = "{:%H:%M}";
+              format = "{:%b %d - %H:%M}";
             };
 
             media = {
@@ -277,7 +300,7 @@
               width = 92;
               bands = 48;
               mirrored = true;
-              centered = false;
+              centered = true;
             };
 
             battery = {

@@ -90,6 +90,7 @@
             "font.name.serif.x-western" = "Noto Serif";
 
             # ── Vertical tabs ─────────────────────────────────────────────
+            "zen.tabs.vertical.right-side" = true;
             "zen.tabs.show-newtab-vertical" = false;
             "zen.tabs.show-newtab-button-top" = false;
 
