@@ -100,6 +100,7 @@
 
             "browser.search.suggest.enabled" = true;
             "browser.urlbar.suggest.searches" = true;
+            "browser.ctrlTab.sortByRecentlyUsed" = true;
 
             # ── Privacy & Security ──────────────────────
             "browser.contentblocking.category" = "strict";
@@ -145,14 +146,16 @@
           */
           mods = [
             "a6335949-4465-4b71-926c-4a52d34bc9c0" # Better find bar
-            "253a3a74-0cc4-47b7-8b82-996a64f030d5" # Floating history
+            # new zen update moved the position of the history panel and completely broke this
+            # "253a3a74-0cc4-47b7-8b82-996a64f030d5" # Floating history
             "906c6915-5677-48ff-9bfc-096a02a72379" # Floating status bar
             "c01d3e22-1cee-45c1-a25e-53c0f180eea8" # Ghost tabs
             "0c3d77bf-44fc-47a6-a183-39205dfa5f7e" # Hidden reset button
             "4596d8f9-f0b7-4aeb-aa92-851222dc1888" # Only close on hover
             "ae051a40-3e3a-429a-a6f4-199a28b18a75" # Only reset on hover
             "c8d9e6e6-e702-4e15-8972-3596e57cf398" # Zen back forward
-            "72f8f48d-86b9-4487-acea-eb4977b18f21" # Better CtrlTab panel
+            # TS genuinely looks fucking ugly
+            # "72f8f48d-86b9-4487-acea-eb4977b18f21" # Better CtrlTab panel
           ];
 
           extensions.packages = with inputs.firefox-addons.packages.${pkgs.stdenv.hostPlatform.system}; [
