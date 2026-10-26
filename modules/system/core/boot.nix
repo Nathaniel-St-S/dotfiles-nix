@@ -2,6 +2,7 @@ _: {
   flake.modules.boot.system =
     {
       lib,
+      inputs,
       pkgs,
       config,
       ...
@@ -10,6 +11,7 @@ _: {
       cfg = config.my.boot;
     in
     {
+      imports = [ inputs.chaotic.nixosModules.default ];
       options.my.boot = {
         bootloader = lib.mkOption {
           type = lib.types.enum [
@@ -100,14 +102,13 @@ _: {
             xanmod = pkgs.linuxPackages_xanmod;
             xanmod_latest = pkgs.linuxPackages_xanmod_latest;
             xanmod_stble = pkgs.linuxPackages_xanmod_stable;
-            cachyos = pkgs.cachyosKernels.linuxPackages-cachyos-latest;
+            cachyos = pkgs.linuxPackages_cachyos;
             hardened = pkgs.linuxPackages_hardened;
           }
           .${cfg.kernel};
       }
       // lib.optionalAttrs cfg.silent {
         consoleLogLevel = 3;
-        initrd.verbose = false;
         kernelParams = [
           "quiet"
           "udev.log_level=3"

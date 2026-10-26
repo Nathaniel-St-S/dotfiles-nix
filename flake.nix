@@ -2,8 +2,14 @@
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
     import-tree.url = "github:vic/import-tree";
-    impermanence.url = "github:nix-community/impermanence";
     noctalia.url = "github:noctalia-dev/noctalia/cachix";
+    chaotic.url = "github:chaotic-cx/nyx/nyxpkgs-unstable";
+
+    impermanence = {
+      url = "github:nix-community/impermanence";
+      inputs.nixpkgs.follows = "";
+      inputs.home-manager.follows = "";
+    };
 
     # This is deciding what version of lix to build against for from-source builds.
     lix = {
@@ -15,10 +21,6 @@
       url = "https://git.lix.systems/lix-project/nixos-module/archive/main.tar.gz";
       inputs.nixpkgs.follows = "nixpkgs";
       inputs.lix.follows = "lix"; # This forces lix to build from source
-    };
-
-    nix-cachyos-kernel = {
-      url = "github:xddxdd/nix-cachyos-kernel/release";
     };
 
     flake-parts = {

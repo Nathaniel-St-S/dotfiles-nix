@@ -17,10 +17,6 @@ _: {
       };
 
       config = {
-        nixpkgs.overlays = [
-          inputs.nix-cachyos-kernel.overlays.pinned
-        ];
-
         nixpkgs.config.allowUnfreePredicate =
           pkg: config.my.allowUnfree || builtins.elem (lib.getName pkg) config.my.allowedUnfreePackages;
         environment.systemPackages = with pkgs; [

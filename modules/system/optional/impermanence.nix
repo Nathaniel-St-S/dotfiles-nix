@@ -51,7 +51,6 @@
             ];
           };
         };
-        boot.initrd.systemd.enable = true;
         boot.initrd.systemd.services.rollback = {
           description = "Rollback btrfs root to blank snapshot";
           wantedBy = [ "initrd.target" ];

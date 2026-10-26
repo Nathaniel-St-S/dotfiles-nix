@@ -34,6 +34,8 @@
             launch_apps_as_systemd_services = true;
             avatar_path = "/home/${username}/dotfiles/pics/nathaniels-profile.jpg";
             niri_overview_type_to_launch_enabled = true;
+            show_close_buttons = false;
+            screen_time_enabled = true;
             polkit_agent = true;
 
             session = {

@@ -7,72 +7,17 @@
       ...
     }:
     let
-      dataDir = config.xdg.dataHome;
       cacheDir = config.xdg.cacheHome;
-      configDir = config.xdg.configHome;
-      homeDir = config.home.homeDirectory;
     in
     {
-
       home.packages = with pkgs; [
         tree
       ];
 
       programs.nushell = {
         enable = true;
-
-        extraEnv = /* nu */ ''
-          $env.NIXOS_OZONE_WL = "1"
-          $env.ELECTRON_OZONE_PLATFORM_HINT = "auto"
-          $env.MOZ_ENABLE_WAYLAND = "1"
-          $env.QT_QPA_PLATFORM = "wayland"
-          $env.SDL_VIDEODRIVER = "wayland"
-          $env.CLUTTER_BACKEND = "wayland"
-          $env.CARGO_HOME  = "${dataDir}/cargo"
-          $env.RUSTUP_HOME = "${dataDir}/rustup"
-
-          $env.GOPATH      = "${dataDir}/go"
-          $env.GOCACHE     = "${cacheDir}/go-build"
-          $env.GOMODCACHE  = "${cacheDir}/go-mod"
-
-          $env.PIP_CACHE_DIR   = "${cacheDir}/pip"
-          $env.PIP_CONFIG_FILE = "${configDir}/pip/pip.conf"
-          $env.PIPX_HOME       = "${dataDir}/pipx"
-          $env.PIPX_BIN_DIR    = "${dataDir}/pipx/bin"
-
-          $env.NPM_CONFIG_INIT_MODULE = "${configDir}/npm/config/npm-init.js"
-          $env.NPM_CONFIG_PREFIX      = "${dataDir}/npm"
-          $env.NPM_CONFIG_CACHE       = "${cacheDir}/npm"
-          $env.NPM_CONFIG_TMP         = ($env.XDG_RUNTIME_DIR? | default "/tmp" | path join "npm")
-
-          $env._JAVA_OPTIONS = "-Djava.util.prefs.userRoot=${configDir}/java"
-
-          $env.GNUPGHOME       = "${dataDir}/gnupg"
-          $env.WINEPREFIX      = "${dataDir}/wine"
-          $env.GTK2_RC_FILES   = "${configDir}/gtk-2.0/gtkrc"
-          $env.DOTNET_CLI_HOME = "${dataDir}/dotnet"
-          $env.PULSE_COOKIE    = "${cacheDir}/pulse/cookie"
-          $env.XCOMPOSECACHE   = "${cacheDir}/compose"
-
-          $env.XCURSOR_THEME = "Bibata-Modern-Ice"
-          $env.XCURSOR_SIZE  = "24"
-
-          $env.EDITOR      = "nvim"
-          $env.VISUAL      = "nvim"
-          $env.SUDO_EDITOR = "nvim"
-
-          $env._ZO_DATA_DIR = "${dataDir}/zoxide"
-
-          $env.BAT_THEME = "ansi"
-
-          $env.PATH = ($env.PATH | split row (char esep) | prepend [
-            "${homeDir}/.local/bin"
-            "${dataDir}/cargo/bin"
-            "${dataDir}/go/bin"
-            "${dataDir}/npm/bin"
-            "${dataDir}/pipx/bin"
-          ] | uniq)
-        '';
+        # At long last, i can use my home-manager settings
+        loadSessionVariables = true;
 
         shellAliases = {
           wget = ''wget -c --hsts-file=($env.XDG_DATA_HOME | path join "wget-hsts")'';
@@ -134,10 +79,11 @@
         };
 
         extraConfig = /* nu */ ''
-          if ("${cacheDir}/wal/sequences" | path exists) {
-            cat "${cacheDir}/wal/sequences"
-            $env.LS_COLORS = "di=1;34:fi=1;37:ln=1;36:pi=40;33:so=1;35:bd=40;33;1:cd=40;33;1:or=40;31;1:mi=0:ex=1;32"
-          }
+          # not needed with noctalia enabled
+          # if ("${cacheDir}/wal/sequences" | path exists) {
+          #   cat "${cacheDir}/wal/sequences"
+          #   $env.LS_COLORS = "di=1;34:fi=1;37:ln=1;36:pi=40;33:so=1;35:bd=40;33;1:cd=40;33;1:or=40;31;1:mi=0:ex=1;32"
+          # }
 
           $env.config = {
             show_banner: false
