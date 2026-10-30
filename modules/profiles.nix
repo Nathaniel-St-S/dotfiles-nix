@@ -68,7 +68,7 @@ in
         # batsignal
         libreoffice
         nextcloud
-        vscode # [TODO]: Remove after marco's AI class.
+        # vscode # [TODO]: Remove after marco's AI class.
       ];
     };
 
@@ -124,7 +124,7 @@ in
         # battery-protection
         # art
         obs
-        virtualisation
+        # virtualisation
       ]);
     };
 
@@ -149,8 +149,8 @@ in
         steam
         power
         vesktop
-        virtualisation
-        virtualMachines
+        # virtualisation
+        # virtualMachines
       ]);
     };
 

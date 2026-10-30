@@ -13,7 +13,7 @@ _: {
           Mod+Shift+Return   { spawn "${pkgs.ghostty}/bin/ghostty" "--class=popup.term" "-e" "nu"; }
           Mod+Space          { spawn "noctalia" "msg" "panel-toggle" "launcher"; }
           Mod+S              { spawn "noctalia" "msg" "settings-toggle"; }
-          Mod+Shift+S        { spawn "noctalia" "msg" "panel-toggle" "control-center"; }
+          Mod+P              { spawn "noctalia" "msg" "panel-toggle" "control-center"; }
           // Mod+Space          { spawn-sh "{pkgs.rofi}/bin/rofi -show drun || pkill rofi"; }
           Mod+W              { spawn "noctalia" "msg" "panel-toggle" "wallpaper"; }
           // Mod+Shift+W        { spawn "{pkgs.waypaper}/bin/waypaper"; }
