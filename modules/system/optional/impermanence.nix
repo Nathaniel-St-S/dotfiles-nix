@@ -22,7 +22,6 @@
         environment.persistence."/persist" = {
           hideMounts = true;
           directories = [
-            "/var/db/sudo"
             "/var/lib/nixos"
             "/var/lib/systemd"
             "/var/log"

@@ -23,6 +23,7 @@ _: {
           enable = true;
           wheelNeedsPassword = true;
           extraConfig = ''
+            Defaults lecture=never
             Defaults insults
           '';
         };
