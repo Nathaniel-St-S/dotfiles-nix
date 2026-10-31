@@ -1,6 +1,20 @@
 _: {
-  flake.modules.settings.system = { self, ... }: {
-    system.configurationRevision = self.rev or self.dirtyRev or null;
+  flake.modules.settings.system = { self, config, ... }: {
+    system = {
+      configurationRevision =
+        let
+          date = builtins.substring 0 8 (self.lastModifiedDate or "00000000");
+          rev = self.shortRev or self.dirtyShortRev or "unknown";
+        in
+        "${date}-${rev}";
+      nixos.extraOSReleaseArgs = {
+        PRETTY_NAME = "NixOS {${config.networking.hostName}} (${config.system.configurationRevision})";
+        ANSI_COLOR = "38;2;126;186;228";
+        HOME_URL = "https://codeberg.org/Nathaniel-St-S/dotfiles-nix";
+        LOGO = "nix-snowflake";
+      };
+    };
+    services.fwupd.enable = true;
     nix = {
       optimise.automatic = true; # replaces auto-optimise-store
       channel.enable = false;
@@ -8,12 +22,19 @@ _: {
         # omg this and the channel setting above get rid of ~/.nix-profile and ~/.nix-defexpr
         # the two most annoying files ever
         use-xdg-base-directories = true;
+        allow-import-from-derivation = false;
         warn-dirty = false;
         flake-registry = "";
         min-free = 5 * 1024 * 1024 * 1024; # 5G
         max-free = 20 * 1024 * 1024 * 1024; # 20G
+        max-jobs = "auto";
+        http-connections = 50;
+        max-substitution-jobs = 32;
+        stalled-download-timeout = 30;
         log-lines = 50;
         connect-timeout = 5;
+        auto-allocate-uids = true;
+        use-cgroups = true;
         extra-substituters = [
           "https://afnix-hydra.s3-bulk-web.afnix.fr/" # lix cache
           "https://noctalia.cachix.org" # noctalia bindings for nixos
@@ -27,6 +48,8 @@ _: {
         experimental-features = [
           "nix-command"
           "flakes"
+          "cgroups"
+          "auto-allocate-uids"
         ];
         fallback = true; # build from source if a cache is down. *cough* *cough* xdd
       };
