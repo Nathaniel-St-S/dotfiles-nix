@@ -1,5 +1,7 @@
 _: {
   flake.modules.xdg.home = { config, ... }: {
+    home.preferXdgDirectories = true;
+
     xdg = {
       enable = true;
       userDirs = {
