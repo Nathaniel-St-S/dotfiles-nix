@@ -17,7 +17,7 @@ in
               inherit inputs;
             };
             sharedModules = [
-              # inputs.nix-index-database.homeModules.nix-index
+              inputs.nix-index-database.homeModules.nix-index
             ];
             users.${config.my.username} = {
               home = {

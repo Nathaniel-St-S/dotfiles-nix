@@ -37,7 +37,8 @@ in
         nh
         zsh
         oh-my-posh
-        # nix-index
+        nix-index
+        nix-compat
         zoxide
         nushell
         nvim
