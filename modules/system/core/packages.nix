@@ -19,6 +19,8 @@ _: {
       config = {
         nixpkgs.config.allowUnfreePredicate =
           pkg: config.my.allowUnfree || builtins.elem (lib.getName pkg) config.my.allowedUnfreePackages;
+        programs.nano.enable = false;
+        environment.defaultPackages = [ ];
         environment.systemPackages = with pkgs; [
           # Core
           inputs.agenix.packages.${pkgs.stdenv.hostPlatform.system}.default
