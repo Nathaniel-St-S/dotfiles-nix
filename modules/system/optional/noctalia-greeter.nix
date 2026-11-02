@@ -13,6 +13,9 @@ _: {
           settings = {
             cursor.size = 24;
             keyboard.layout = "us";
+            appearance = {
+              hide_logo = true;
+            };
           };
         };
       };
