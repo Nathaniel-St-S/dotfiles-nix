@@ -12,7 +12,7 @@ _: {
       stevenblack.enable = true;
       firewall.enable = true;
     };
-    services.resolved.dnsovertls = "opportunistic";
+    services.resolved.settings.Resolve.DNSOverTLS = "opportunistic";
     services.tailscale.enable = true;
 
     my.persistence.directories = [
