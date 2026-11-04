@@ -14,3 +14,4 @@ result*
 
 # Ignore nix-shell dumps
 .envrc
+.direnv
