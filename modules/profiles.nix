@@ -37,6 +37,7 @@ in
         nh
         zsh
         oh-my-posh
+        carapace
         nix-index
         nix-compat
         zoxide
