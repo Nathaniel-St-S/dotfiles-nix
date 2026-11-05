@@ -117,7 +117,7 @@ in
         noctalia-greeter
         mullvad
         keyd
-        impermanence
+        preservation
         zram
         power
         bluetooth
@@ -144,7 +144,7 @@ in
         noctalia-greeter
         mullvad
         keyd
-        impermanence
+        preservation
         zram
         obs
         steam

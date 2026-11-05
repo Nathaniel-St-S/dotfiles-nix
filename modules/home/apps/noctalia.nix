@@ -20,7 +20,7 @@
       };
     };
 
-    home = { username, pkgs, ... }: {
+    home = { pkgs, username, flakePath, ... }: {
       imports = [ inputs.noctalia.homeModules.default ];
 
       home.packages = with pkgs; [ brightnessctl ];
@@ -32,7 +32,7 @@
         settings = {
           shell = {
             launch_apps_as_systemd_services = true;
-            avatar_path = "/home/${username}/dotfiles/pics/nathaniels-profile.jpg";
+            avatar_path = "/${flakePath}/pics/nathaniels-profile.jpg";
             niri_overview_type_to_launch_enabled = true;
             show_close_buttons = false;
             screen_time_enabled = true;

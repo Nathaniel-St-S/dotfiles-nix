@@ -38,7 +38,7 @@
           rm = "rm -I -v";
 
           home = "cd ~";
-          last = "cd -";
+          pre = "cd -";
 
           ls = "ls -as";
           lk = "ls -asd";

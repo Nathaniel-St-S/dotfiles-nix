@@ -65,10 +65,10 @@ _: {
         default-column-width { proportion 1.0; }
       }
 
-      window-rule {
-        match app-id=r#"^org.gnome.Nautilus$"#
-        default-column-width { proportion 1.0; }
-      }
+      // window-rule {
+      //   match app-id=r#"^org.gnome.Nautilus$"#
+      //   default-column-width { proportion 1.0; }
+      // }
 
       window-rule {
         match app-id=r#"^system-config-printer$"#

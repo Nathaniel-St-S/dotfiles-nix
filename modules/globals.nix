@@ -24,7 +24,7 @@
         };
         flakePath = lib.mkOption {
           type = lib.types.str;
-          default = "/home/${config.my.username}/dotfiles";
+          default = "/home/${config.my.username}/Dotfiles";
         };
         rootDevice = lib.mkOption {
           type = lib.types.str;

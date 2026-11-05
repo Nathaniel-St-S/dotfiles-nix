@@ -5,11 +5,7 @@
     noctalia.url = "github:noctalia-dev/noctalia/cachix";
     chaotic.url = "github:chaotic-cx/nyx/nyxpkgs-unstable";
 
-    impermanence = {
-      url = "github:nix-community/impermanence";
-      inputs.nixpkgs.follows = "";
-      inputs.home-manager.follows = "";
-    };
+    preservation.url = "github:nix-community/preservation";
 
     # This is deciding what version of lix to build against for from-source builds.
     lix = {

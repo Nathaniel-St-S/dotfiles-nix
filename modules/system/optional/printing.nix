@@ -13,6 +13,7 @@ _: {
           openFirewall = true;
         };
       };
+      environment.etc."avahi/services/.keep".text = "";
       environment.systemPackages = with pkgs; [ system-config-printer ];
 
       hardware.printers = {

@@ -41,7 +41,7 @@ _: {
             "file:///home/nathaniels/Documents"
             "file:///home/nathaniels/Downloads"
             "file:///home/nathaniels/Projects"
-            "file:///home/nathaniels/dotfiles Dotfiles"
+            "file:///home/nathaniels/Dotfiles Dotfiles"
             "file:/// Root"
           ];
         };

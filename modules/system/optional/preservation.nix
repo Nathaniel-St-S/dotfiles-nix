@@ -1,53 +1,56 @@
 { inputs, ... }:
 {
-  flake.modules.impermanence = {
+  flake.modules.preservation = {
     system =
       { config, ... }:
       let
         username = config.my.username;
+        hm = config.home-manager.users.${username}.my.persistence;
       in
       {
-        imports = [ inputs.impermanence.nixosModules.impermanence ];
+        imports = [ inputs.preservation.nixosModules.preservation ];
         fileSystems."/persist".neededForBoot = true;
-        programs.fuse.userAllowOther = true;
         age.identityPaths = [ "/persist/etc/age/key.txt" ];
         systemd.tmpfiles.rules = [
-          "f /persist/etc/ssh/ssh_host_ed25519_key     0600 root root -"
-          "f /persist/etc/ssh/ssh_host_ed25519_key.pub 0644 root root -"
-          "f /persist/etc/ssh/ssh_host_rsa_key         0600 root root -"
-          "f /persist/etc/ssh/ssh_host_rsa_key.pub     0644 root root -"
           "d /persist/home/${username}                  0700 ${username} users -"
           "d /persist/home/${username}/.ssh             0700 ${username} users -"
         ];
-        environment.persistence."/persist" = {
-          hideMounts = true;
-          directories = [
-            "/var/lib/nixos"
-            "/var/lib/systemd"
-            "/var/log"
-          ]
-          ++ config.my.persistence.directories;
-          files = [
-            "/etc/machine-id"
-            "/etc/ssh/ssh_host_ed25519_key"
-            "/etc/ssh/ssh_host_ed25519_key.pub"
-            "/etc/ssh/ssh_host_rsa_key"
-            "/etc/ssh/ssh_host_rsa_key.pub"
-          ]
-          ++ config.my.persistence.files;
-          users.${username} = {
+        preservation = {
+          enable = true;
+          preserveAt."/persist" = {
+            commonMountOptions = [ "x-gvfs-hide" ];
             directories = [
-              "dotfiles"
-              "Downloads"
-              "Documents"
-              "Pictures"
-              "Projects"
               {
-                directory = ".ssh";
-                mode = "0700";
+                directory = "/var/lib/nixos";
+                inInitrd = true;
               }
-              ".local/state/wireplumber"
-            ];
+              "/var/lib/systemd"
+              "/var/log"
+            ]
+            ++ config.my.persistence.directories;
+            files = [
+              {
+                file = "/etc/machine-id";
+                inInitrd = true;
+              }
+            ]
+            ++ config.my.persistence.files;
+            users.${username} = {
+              commonMountOptions = [ "x-gvfs-hide" ];
+              directories = [
+                "Documents"
+                "Dotfiles"
+                "Pictures"
+                "Projects"
+                {
+                  directory = ".ssh";
+                  mode = "0700";
+                }
+                ".local/state/wireplumber"
+              ]
+              ++ hm.directories;
+              files = hm.files;
+            };
           };
         };
         boot.initrd.systemd.services.rollback = {
@@ -71,15 +74,6 @@
             btrfs subvolume snapshot /btrfs_tmp/@blank /btrfs_tmp/@
             umount /btrfs_tmp
           '';
-        };
-      };
-
-    home =
-      { config, ... }:
-      {
-        home.persistence."/persist" = {
-          directories = config.my.persistence.directories;
-          files = config.my.persistence.files;
         };
       };
   };

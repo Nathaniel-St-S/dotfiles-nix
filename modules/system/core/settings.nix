@@ -7,11 +7,26 @@ _: {
           rev = self.shortRev or self.dirtyShortRev or "unknown";
         in
         "${date}-${rev}";
-      nixos.extraOSReleaseArgs = {
-        PRETTY_NAME = "NixOS {${config.networking.hostName}} (${config.system.configurationRevision})";
-        ANSI_COLOR = "38;2;126;186;228";
-        HOME_URL = "https://codeberg.org/Nathaniel-St-S/dotfiles-nix";
-        LOGO = "nix-snowflake";
+      nixos = {
+        label =
+          let
+            hash = builtins.substring 0 7 (self.shortRev or self.dirtyRev or "unknown");
+            state = if self ? rev then "clean" else "dirty";
+            date = builtins.substring 0 8 (self.lastModifiedDate or "00000000");
+          in
+          "${hash}-${state}-${date}";
+        extraOSReleaseArgs = {
+          PRETTY_NAME = "NixOS {${config.networking.hostName}} (${config.system.configurationRevision})";
+          ANSI_COLOR = "38;2;126;186;228";
+          HOME_URL = "https://codeberg.org/Nathaniel-St-S/dotfiles-nix";
+          LOGO = "nix-snowflake";
+        };
+      };
+      etc = {
+        overlay = {
+          enable = true;
+          mutable = false;
+        };
       };
     };
     services.fwupd.enable = true;

@@ -4,9 +4,18 @@ _: {
       networkmanager = {
         enable = true;
         wifi = {
-          macAddress = "random";
-          scanRandMacAddress = true;
+          backend = "iwd";
           powersave = true;
+        };
+        settings.keyfile.path = "/persist/etc/NetworkManager/system-connections";
+      };
+      wireless.iwd = {
+        enable = true;
+        settings = {
+          General = {
+            AddressRandomization = "network";
+            AddressRandomizationRange = "full";
+          };
         };
       };
       stevenblack.enable = true;
@@ -18,7 +27,7 @@ _: {
     my.persistence.directories = [
       "/var/lib/tailscale"
       "/var/lib/NetworkManager"
-      "/etc/NetworkManager/system-connections"
+      "/var/lib/iwd"
     ];
   };
 }

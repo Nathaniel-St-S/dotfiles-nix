@@ -4,6 +4,7 @@ _: {
     {
       services.mullvad-vpn.enable = true;
       services.resolved.enable = true;
+      environment.etc."mullvad-vpn".source = "/persist/etc/mullvad-vpn";
 
       networking = {
         firewall = {
@@ -53,7 +54,6 @@ _: {
       };
 
       my.persistence.directories = [
-        "/etc/mullvad-vpn"
         "/var/lib/mullvad-vpn"
         "/var/cache/mullvad-vpn"
       ];

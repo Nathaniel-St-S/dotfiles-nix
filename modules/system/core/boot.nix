@@ -101,7 +101,7 @@ _: {
             zen = pkgs.linuxPackages_zen;
             xanmod = pkgs.linuxPackages_xanmod;
             xanmod_latest = pkgs.linuxPackages_xanmod_latest;
-            xanmod_stble = pkgs.linuxPackages_xanmod_stable;
+            xanmod_stable = pkgs.linuxPackages_xanmod_stable;
             cachyos = pkgs.linuxPackages_cachyos;
             hardened = pkgs.linuxPackages_hardened;
           }
