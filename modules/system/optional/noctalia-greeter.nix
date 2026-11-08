@@ -3,6 +3,7 @@ _: {
     { pkgs, ... }:
     {
       services = {
+        accounts-daemon.enable = true;
         seatd.enable = true;
         displayManager.noctalia-greeter = {
           enable = true;
@@ -19,5 +20,14 @@ _: {
           };
         };
       };
+      my.persistence.directories = [
+        {
+          directory = "/var/lib/noctalia-greeter";
+          user = "greeter";
+          group = "greeter";
+          mode = "0750";
+        }
+        "/var/lib/AccountsService"
+      ];
     };
 }

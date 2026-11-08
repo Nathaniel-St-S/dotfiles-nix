@@ -1,26 +1,13 @@
 { inputs, ... }:
 {
-  flake.modules.noctalia = {
-    system = { pkgs, ... }: {
-      my.persistence.directories = [
-        "/var/lib/noctalia-greeter"
-        "/var/lib/AccountsService"
-      ];
-
-      environment.systemPackages = with pkgs; [
-        libinput
-        evtest
-      ];
-
-      services = {
-        accounts-daemon.enable = true;
-        udev.extraRules = ''
-          KERNEL=="event*", SUBSYSTEM=="input", ATTRS{name}=="keyd virtual keyboard", SYMLINK+="input/by-id/keyd-virtual-kbd"
-        '';
-      };
-    };
-
-    home = { pkgs, username, flakePath, ... }: {
+  flake.modules.noctalia.home =
+    {
+      pkgs,
+      username,
+      flakePath,
+      ...
+    }:
+    {
       imports = [ inputs.noctalia.homeModules.default ];
 
       home.packages = with pkgs; [ brightnessctl ];
@@ -399,5 +386,4 @@
         ];
       };
     };
-  };
 }
