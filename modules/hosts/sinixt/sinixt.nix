@@ -67,6 +67,11 @@ in
               ln -sfn /data/${username}/ /home/${username}/data
             '';
           };
+
+          services.btrfs.autoScrub = {
+            enable = true;
+            fileSystems = [ "/data" ];
+          };
         }
       )
     ];

@@ -29,6 +29,7 @@ in
         fonts
         nh
         portal
+        btrfs-backups
       ]);
     };
 
@@ -49,8 +50,6 @@ in
 
     graphical = {
       imports = with m; [
-        # eww
-        # mpv
         niri
         files
         printing
@@ -58,19 +57,10 @@ in
         gtk
         zen
         noctalia
-        # rofi
-        # kitty
         ghostty
-        # clipse
         loupe
-        # swaync
-        # sunsetr
-        # hypridle
-        # hyprlock
-        # batsignal
         libreoffice
         nextcloud
-        # vscode # [TODO]: Remove after marco's AI class.
       ];
     };
 
@@ -110,7 +100,6 @@ in
       ++ (with p; [
         nixosCore
         homeManagerCore
-        # bin
         shell
         graphical
       ])
@@ -123,10 +112,7 @@ in
         power
         bluetooth
         fingerprint
-        # battery-protection
-        # art
         obs
-        # virtualisation
       ]);
     };
 
@@ -137,7 +123,6 @@ in
       ++ (with p; [
         nixosCore
         homeManagerCore
-        # bin
         shell
         graphical
       ])
@@ -151,8 +136,6 @@ in
         steam
         power
         vesktop
-        # virtualisation
-        # virtualMachines
       ]);
     };
 
