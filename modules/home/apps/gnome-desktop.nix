@@ -11,7 +11,27 @@ _: {
       ];
     };
 
-    home = {
+    home = { pkgs, ... }: {
+      home.packages = with pkgs; [
+        gnomeExtensions.clipboard-indicator
+      ];
+
+      dconf.settings = {
+        "org/gnome/shell/keybindings" = {
+          toggle-overview = [ "<Super>o" ];
+          toggle-message-tray = [ "<Super>n" ];
+          focus-active-notification = [ "<Shift><Super>n" ];
+        };
+
+        "org/gnome/shell" = {
+          disable-user-extensions = false;
+          enabled-extensions = [ "clipboard-indicator@tudmotu.com" ];
+        };
+
+        "org/gnome/shell/extensions/clipboard-indicator" = {
+          toggle-menu = [ "<Super>v" ];
+        };
+      };
       my.persistence.directories = [
         ".local/share/keyrings"
         ".local/share/gnome-shell"
