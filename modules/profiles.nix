@@ -51,6 +51,7 @@ in
     graphical = {
       imports = with m; [
         niri
+        gnome-desktop
         files
         printing
         spotify

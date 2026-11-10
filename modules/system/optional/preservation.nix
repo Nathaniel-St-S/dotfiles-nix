@@ -2,7 +2,7 @@
 {
   flake.modules.preservation = {
     system =
-      { config, ... }:
+      { lib, config, ... }:
       let
         username = config.my.username;
         hm = config.home-manager.users.${username}.my.persistence;
@@ -27,14 +27,14 @@
               "/var/lib/systemd"
               "/var/log"
             ]
-            ++ config.my.persistence.directories;
+            ++ lib.unique (config.my.persistence.directories);
             files = [
               {
                 file = "/etc/machine-id";
                 inInitrd = true;
               }
             ]
-            ++ config.my.persistence.files;
+            ++ lib.unique (config.my.persistence.files);
             users.${username} = {
               commonMountOptions = [ "x-gvfs-hide" ];
               directories = [
@@ -48,8 +48,8 @@
                 }
                 ".local/state/wireplumber"
               ]
-              ++ hm.directories;
-              files = hm.files;
+              ++ lib.unique (hm.directories);
+              files = lib.unique (hm.files);
             };
           };
         };
