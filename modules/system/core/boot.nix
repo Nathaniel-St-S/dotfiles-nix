@@ -41,8 +41,10 @@ _: {
             "loader_2"
             "loader_alt"
             "rings"
+            "nix-snowflake"
+            "hands-of-nix"
           ];
-          default = "lone";
+          default = "nix-snowflake";
         };
         kernel = lib.mkOption {
           type = lib.types.enum [
@@ -87,11 +89,18 @@ _: {
         plymouth = lib.mkIf cfg.plymouth.enable {
           enable = true;
           theme = cfg.plymouth.theme;
-          themePackages = [
-            (pkgs.adi1090x-plymouth-themes.override {
-              selected_themes = [ cfg.plymouth.theme ];
-            })
-          ];
+          themePackages =
+            let
+              custom = inputs.plymouth-themes.packages.${pkgs.stdenv.hostPlatform.system};
+            in
+            if custom ? ${cfg.plymouth.theme} then
+              [ custom.${cfg.plymouth.theme} ]
+            else
+              [
+                (pkgs.adi1090x-plymouth-themes.override {
+                  selected_themes = [ cfg.plymouth.theme ];
+                })
+              ];
         };
 
         kernelPackages =

@@ -39,7 +39,7 @@ in
           silent = true;
           plymouth = {
             enable = true;
-            theme = "lone";
+            theme = "hands-of-nix";
           };
           kernel = "cachyos";
         };

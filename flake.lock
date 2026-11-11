@@ -347,6 +347,26 @@
         "type": "github"
       }
     },
+    "plymouth-themes": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1794438625,
+        "narHash": "sha256-LKrBTKqgutoE0Nbp0ZiQkSEYoEEZGnn+l9kc6k/82BY=",
+        "ref": "refs/heads/master",
+        "rev": "e5a45f806e4a7e929f88d5af0e373b8632f7f95f",
+        "revCount": 1,
+        "type": "git",
+        "url": "ssh://git@codeberg.org/Nathaniel-St-S/plymouth-themes"
+      },
+      "original": {
+        "type": "git",
+        "url": "ssh://git@codeberg.org/Nathaniel-St-S/plymouth-themes"
+      }
+    },
     "preservation": {
       "locked": {
         "lastModified": 1792953443,
@@ -376,6 +396,7 @@
         "nixpkgs": "nixpkgs_2",
         "nixvim": "nixvim",
         "noctalia": "noctalia",
+        "plymouth-themes": "plymouth-themes",
         "preservation": "preservation",
         "secrets": "secrets",
         "zen-browser": "zen-browser"
