@@ -52,6 +52,7 @@ in
       imports = with m; [
         niri
         gnome-desktop
+        kde-connect
         files
         printing
         spotify
