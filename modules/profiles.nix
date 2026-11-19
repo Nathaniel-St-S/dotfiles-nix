@@ -108,6 +108,7 @@ in
       ++ (with m; [
         noctalia-greeter
         mullvad
+        steam
         keyd
         preservation
         zram

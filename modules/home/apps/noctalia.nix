@@ -2,13 +2,16 @@
 {
   flake.modules.noctalia.home =
     {
+      config,
       pkgs,
-      username,
       flakePath,
       ...
     }:
     {
-      imports = [ inputs.noctalia.homeModules.default ];
+      imports = [
+        inputs.noctalia.homeModules.default
+        inputs.wallpapers.homeManagerModules.default
+      ];
 
       home.packages = with pkgs; [ brightnessctl ];
 
@@ -109,8 +112,8 @@
           wallpaper = {
             enabled = true;
             fill_mode = "crop"; # center | crop | fit | stretch | repeat | span
-            directory = "/home/${username}/Pictures/Wallpapers";
-            default.path = "/home/${username}/Pictures/Wallpapers/flowers/pink_flowers.jpg";
+            directory = "${config.xdg.dataHome}/wallpapers";
+            default.path = "${config.xdg.dataHome}/wallpapers/flowers/pink_flowers.jpg";
             per_monitor_directories = false;
           };
 

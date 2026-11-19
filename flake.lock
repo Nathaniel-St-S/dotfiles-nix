@@ -399,6 +399,7 @@
         "plymouth-themes": "plymouth-themes",
         "preservation": "preservation",
         "secrets": "secrets",
+        "wallpapers": "wallpapers",
         "zen-browser": "zen-browser"
       }
     },
@@ -450,6 +451,21 @@
         "ref": "future-26.11",
         "repo": "default",
         "type": "github"
+      }
+    },
+    "wallpapers": {
+      "locked": {
+        "lastModified": 1795108388,
+        "narHash": "sha256-2z5M3eFci2XPELCrVhDm33KyEkWT/ouYjo5c3n7//RA=",
+        "ref": "refs/heads/master",
+        "rev": "654a0f6086c817f5ec8a5a66bf40ca7237fc759e",
+        "revCount": 28,
+        "type": "git",
+        "url": "ssh://git@codeberg.org/Nathaniel-St-S/backgrounds.git"
+      },
+      "original": {
+        "type": "git",
+        "url": "ssh://git@codeberg.org/Nathaniel-St-S/backgrounds.git"
       }
     },
     "zen-browser": {
