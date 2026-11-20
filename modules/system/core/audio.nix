@@ -1,5 +1,5 @@
 _: {
-  flake.modules.audio.system = {
+  flake.modules.audio.system = { pkgs, ... }: {
     services.pulseaudio.enable = false;
     security.rtkit.enable = true;
     services.pipewire = {
@@ -8,7 +8,7 @@ _: {
       alsa.support32Bit = true;
       pulse.enable = true;
       wireplumber.enable = true;
-      jack.enable = true;
     };
+    environment.systemPackages = [ pkgs.pipewire.jack ];
   };
 }
