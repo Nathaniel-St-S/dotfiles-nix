@@ -120,6 +120,30 @@ in
       ]);
     };
 
+    turnix = {
+      imports = [
+        h.turnix
+      ]
+      ++ (with p; [
+        nixosCore
+        homeManagerCore
+        shell
+        graphical
+      ])
+      ++ (with m; [
+        noctalia-greeter
+        mullvad
+        steam
+        keyd
+        preservation
+        zram
+        power
+        bluetooth
+        fingerprint
+        obs
+      ]);
+    };
+
     sinixt = {
       imports = [
         h.sinixt
