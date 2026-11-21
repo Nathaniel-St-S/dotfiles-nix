@@ -26,9 +26,6 @@ in
                 stateVersion = "25.11";
               };
               programs.home-manager.enable = true;
-              xdg.configFile."git/allowed_signers".text = ''
-                ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAINiXoh2BrTzjZZLCbyCMEOC0qBLs54hd6y4v4lIxfolU savoury.nathaniel@gmail.com
-              '';
             };
           };
         }
@@ -48,6 +45,7 @@ in
         networking.hostName = "kinixys";
         system.stateVersion = "25.11";
       }
+      { my.disk.device = "/dev/disk/by-id/nvme-CT500P2SSD8_2222E6376D22"; }
       {
         services.logind.settings.Login = {
           HandleLidSwitch = "suspend";

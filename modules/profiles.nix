@@ -30,6 +30,7 @@ in
         nh
         portal
         btrfs-backups
+        disko
       ]);
     };
 

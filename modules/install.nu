@@ -1,0 +1,53 @@
+def main [host: string, target: string, --user (-u): string = "nathaniels"] {
+  let work = (mktemp -d)
+  try { install-host $host $target $work $user } catch {|e|
+    rm -rf $work
+    error make { msg: $e.msg }
+  }
+  rm -rf $work
+}
+
+def install-host [host: string, target: string, work: string, user: string] {
+  let email = "savoury.nathaniel@gmail.com"
+  let files = $"($work)/files"       # root on the new machine.
+  let repo = $"($work)/secrets"      # secrets repo to be cloned and wiped.
+  let age_dir = $"($files)/persist/etc/age" # specific age path in case of impermanence
+  let ssh_dir = $"($files)/persist/home/($user)/.ssh" # specific shh path in case of impermanecne
+  let id = $"($work)/identity.txt"
+  mkdir $age_dir $ssh_dir
+  ^chmod 700 $ssh_dir
+
+  # new age and ssh keys for the machine. nothing should be persisted on the machine running the command.
+  ^age-keygen -o $"($age_dir)/key.txt"
+  ^chmod 600 $"($age_dir)/key.txt"
+  ^ssh-keygen -q -t ed25519 -N "" -C $email -f $"($ssh_dir)/id_ed25519"
+  let pub = (^age-keygen -y $"($age_dir)/key.txt" | str trim)
+
+  # clone the secrets repo, record the new host's public keys
+  ^git clone git@codeberg.org:Nathaniel-St-S/secrets.git $repo
+  mkdir $"($repo)/hosts/($host)"
+  $"($pub)\n" | save -f $"($repo)/hosts/($host)/age-key.pub"
+  cp $"($ssh_dir)/id_ed25519.pub" $"($repo)/hosts/($host)/ssh-key.pub"
+
+  ^sudo cat /persist/etc/age/key.txt | save -f $id
+  ^chmod 600 $id
+
+  # re-encrypt only the files the new machine will be usisng.
+  let rules = (^nix eval --json --file $"($repo)/secrets.nix" | from json | transpose file rule)
+  for r in $rules {
+    if ($pub in $r.rule.publicKeys) {
+      let recipients = ($r.rule.publicKeys | each {|k| ["-r" $k] } | flatten)
+      let path = $"($repo)/($r.file)"
+      ^age -d -i $id $path | ^age ...$recipients -o $"($path).new"
+      mv -f $"($path).new" $path
+    }
+  }
+  # adding new keys to secrets since it will be wiped on boot.
+  ^git -C $repo add -A
+  ^git -C $repo commit -m $"add ($host)"
+  ^git -C $repo push
+
+  ^nix flake update secrets
+  let auth = if ("SSHPASS" in $env) { ["--env-password"] } else { [] }
+  ^nixos-anywhere --flake $".#($host)" ...$auth --extra-files $files --chown $"/persist/home/($user)" "1000:100" --target-host $"root@($target)"
+}
