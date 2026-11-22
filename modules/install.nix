@@ -10,6 +10,7 @@
             nushell
             age
             openssh
+            sshpass
             git
             nixos-anywhere
           ];
