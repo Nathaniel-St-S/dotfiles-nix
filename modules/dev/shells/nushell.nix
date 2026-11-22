@@ -48,9 +48,10 @@
           tree = "tree -aCAFl -I .git/ --dirsfirst -L 3";
           treed = "tree -CAFd";
 
-          switch = "nh os switch --show-trace";
-          build = "nh os build";
-          test = "nh os test";
+          switch = "nh os switch -t --diff full";
+          boot = "nh os boot -t --diff full";
+          build = "nh os build -t --diff full";
+          test = "nh os test -t --diff fufll";
           rollback = "nh os rollback";
           gcollect = "nh clean all --keep-since 7d --keep 3";
           gcollectd = "nh clean all --nogcroots";
@@ -79,12 +80,6 @@
         };
 
         extraConfig = /* nu */ ''
-          # not needed with noctalia enabled
-          # if ("${cacheDir}/wal/sequences" | path exists) {
-          #   cat "${cacheDir}/wal/sequences"
-          #   $env.LS_COLORS = "di=1;34:fi=1;37:ln=1;36:pi=40;33:so=1;35:bd=40;33;1:cd=40;33;1:or=40;31;1:mi=0:ex=1;32"
-          # }
-
           $env.config = {
             show_banner: false
 
@@ -177,36 +172,6 @@
               }
             }
             | flatten
-          }
-
-          def extract [...archives: string] {
-            for archive in $archives {
-              if not ($archive | path exists) {
-                print $"'($archive)' is not a valid file!"
-                continue
-              }
-
-              match ($archive | path parse | get extension) {
-                "bz2" => { bunzip2 $archive }
-                "gz" => { gunzip $archive }
-                "zip" => { unzip $archive }
-                "Z" => { uncompress $archive }
-                "7z" => { 7z x $archive }
-                "rar" => { rar x $archive }
-                "tar" => { tar xvf $archive }
-                "tbz2" => { tar xvjf $archive }
-                "tgz" => { tar xvzf $archive }
-                _ => {
-                  if ($archive | str ends-with ".tar.bz2") {
-                    tar xvjf $archive
-                  } else if ($archive | str ends-with ".tar.gz") {
-                    tar xvzf $archive
-                  } else {
-                    print $"Don't know how to extract '($archive)'..."
-                  }
-                }
-              }
-            }
           }
 
           def --env mkcd [path: string] {
