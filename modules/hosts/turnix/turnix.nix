@@ -45,7 +45,7 @@ in
         networking.hostName = "turnix";
         system.stateVersion = "26.05";
       }
-      { my.disk.device = "/dev/disk/by-id/fix-me"; }
+      { my.disk.device = "/dev/disk/by-id/nvme-Micron_3400_MTFDKBA512TFH_222839882938"; }
       {
         services.logind.settings.Login = {
           HandleLidSwitch = "suspend";

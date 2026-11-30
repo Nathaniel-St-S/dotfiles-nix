@@ -230,15 +230,19 @@
     "lix": {
       "flake": false,
       "locked": {
-        "lastModified": 1795112796,
-        "narHash": "sha256-Az9lbzkw5ybk55ARndaOhX4EkVZmkjhU61W0CRKfFg0=",
-        "rev": "4da55a9b9352af33a283bcc8ea88bdec4a7b3a49",
-        "type": "tarball",
-        "url": "https://git.lix.systems/api/v1/repos/lix-project/lix/archive/4da55a9b9352af33a283bcc8ea88bdec4a7b3a49.tar.gz?rev=4da55a9b9352af33a283bcc8ea88bdec4a7b3a49"
+        "lastModified": 1796056577,
+        "narHash": "sha256-BSvq2KHuFLLeqplyRK2E/ArfuE9pR+JaPPRulVf4gdI=",
+        "ref": "main",
+        "rev": "9279fe858cae33cf6a55097659c73617b78d34a0",
+        "shallow": true,
+        "type": "git",
+        "url": "https://git.lix.systems/lix-project/lix"
       },
       "original": {
-        "type": "tarball",
-        "url": "https://git.lix.systems/lix-project/lix/archive/main.tar.gz"
+        "ref": "main",
+        "shallow": true,
+        "type": "git",
+        "url": "https://git.lix.systems/lix-project/lix"
       }
     },
     "lix-module": {
@@ -255,13 +259,17 @@
       "locked": {
         "lastModified": 1791014283,
         "narHash": "sha256-7KBL8PF28zweSpAAb62Dxo1oznqGUiXLu4807aAFw4s=",
+        "ref": "main",
         "rev": "9311ca94aac0ff3378ab4eea887284d11de94158",
-        "type": "tarball",
-        "url": "https://git.lix.systems/api/v1/repos/lix-project/nixos-module/archive/9311ca94aac0ff3378ab4eea887284d11de94158.tar.gz?rev=9311ca94aac0ff3378ab4eea887284d11de94158"
+        "shallow": true,
+        "type": "git",
+        "url": "https://git.lix.systems/lix-project/nixos-module"
       },
       "original": {
-        "type": "tarball",
-        "url": "https://git.lix.systems/lix-project/nixos-module/archive/main.tar.gz"
+        "ref": "main",
+        "shallow": true,
+        "type": "git",
+        "url": "https://git.lix.systems/lix-project/nixos-module"
       }
     },
     "nix-index-database": {
@@ -427,10 +435,10 @@
     "secrets": {
       "flake": false,
       "locked": {
-        "lastModified": 1795252209,
-        "narHash": "sha256-X6vXgvma/kzuNElBn5NF++mjB2M8tj2moBjE5D9Gb48=",
+        "lastModified": 1796073440,
+        "narHash": "sha256-im0dwbmbfRLxSSRjxBGNUpWPp2GPUd1XLV51OQh9UTc=",
         "ref": "master",
-        "rev": "a9c1e67b5b43aa0a9c97dbeae413091e660ef603",
+        "rev": "3cc7e735bb218a5d995d48274974191f10ede794",
         "shallow": true,
         "type": "git",
         "url": "ssh://git@codeberg.org/Nathaniel-St-S/secrets"
