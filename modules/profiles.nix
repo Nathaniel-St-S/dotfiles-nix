@@ -129,6 +129,7 @@ in
         homeManagerCore
         shell
         graphical
+        editing
       ])
       ++ (with m; [
         noctalia-greeter
@@ -139,8 +140,8 @@ in
         zram
         power
         bluetooth
-        fingerprint
-        obs
+        # fingerprint # [TODO] : Add this back when the module is merged.
+        vesktop
       ]);
     };
 
