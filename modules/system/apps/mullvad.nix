@@ -52,7 +52,7 @@ _: {
           ${config.services.mullvad-vpn.package}/bin/mullvad auto-connect set on
         '';
       };
-
+      systemd.tmpfiles.rules = [ "d /persist/etc/mullvad-vpn 0755 root root -" ];
       my.persistence.directories = [
         "/var/lib/mullvad-vpn"
         "/var/cache/mullvad-vpn"

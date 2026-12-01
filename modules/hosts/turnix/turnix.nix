@@ -32,7 +32,7 @@ in
       )
       {
         my.boot = {
-          timeout = 5;
+          timeout = 0;
           silent = true;
           plymouth = {
             enable = true;
