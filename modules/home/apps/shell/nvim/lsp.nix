@@ -7,27 +7,10 @@ _: {
           zls.enable = true;
           nixd.enable = true;
           bashls.enable = true;
-          # just.enable = true;
           clangd.enable = true;
           basedpyright.enable = true;
           tinymist.enable = true;
           marksman.enable = true;
-          # lua_ls.enable = true;
-          # cssls.enable = true;
-          # emmet_language_server.enable = true;
-          # html.enable = true;
-          # jsonls.enable = true;
-          # ts_ls.enable = true;
-          # eslint.enable = true;
-          # elmls.enable = true;
-          # gopls.enable = true;
-          # rust_analyzer = {
-          #   enable = true;
-          #   installCargo = true;
-          #   installRustc = true;
-          # };
-          # clojure_lsp.enable = true;
-          # jdtls.enable = true;
         };
       };
 
@@ -42,55 +25,22 @@ _: {
           cpp = [ "clang_format" ];
           sh = [ "shfmt" ];
           bash = [ "shfmt" ];
-          # lua = [ "stylua" ];
-          # json = [ "prettier" ];
-          # yaml = [ "prettier" ];
-          # html = [ "prettier" ];
-          # css = [ "prettier" ];
-          # scss = [ "prettier" ];
-          # javascript = [ "prettier" ];
-          # typescript = [ "prettier" ];
-          # javascriptreact = [ "prettier" ];
-          # typescriptreact = [ "prettier" ];
-          # markdown = [ "prettier" ];
-          # toml = [ "taplo" ];
-          # go = [ "gofumpt" ];
-          # rust = [ "rustfmt" ];
-          # elm = [ "elm_format" ];
-          # clojure = [ "cljstyle" ]; # Or zprint
-          # java = [ "google-java-format" ];
         };
       };
 
       lint = {
         enable = true;
         autoInstall.enable = true;
-        # autoInstall.enableWarnings = true;
         lintersByFt = {
           c = [ "cppcheck" ];
           nix = [ "statix" ];
           python = [ "ruff" ];
           lua = [ "luacheck" ];
-          sh = [ "shellcheck" ];
-          bash = [ "shellcheck" ];
+          sh = [ "shellcheck-minimal" ];
+          bash = [ "shellcheck-minimal" ];
           markdown = [ "markdownlint" ];
-          # clojure = [ "clj-kondo" ];
-          # java = [ "checkstyle" ];
         };
       };
-
-      lazydev = {
-        enable = true;
-        settings.library = [
-          {
-            path = "\${3rd}/luv/library";
-            words = [ "vim%.uv" ];
-          }
-          { path = "nixvim"; }
-        ];
-      };
-      # just.enable = true;
-      # typst-vim.enable = true;
     };
 
     programs.nixvim.extraConfigLua = /* lua */ ''

@@ -168,6 +168,23 @@ _: {
               highlight.enable = true;
               indent.enable = true;
             };
+            grammarPackages = with pkgs.vimPlugins.nvim-treesitter.builtGrammars; [
+              nix
+              c
+              cpp
+              zig
+              python
+              bash
+              typst
+              markdown
+              markdown_inline
+              lua
+              vim
+              vimdoc
+              query
+              regex
+              nu
+            ];
           };
 
           telescope = {

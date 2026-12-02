@@ -1,29 +1,6 @@
 _: {
   flake.modules.nvim.home = {
     programs.nixvim.extraConfigLua = /* lua */ ''
-      -- local function set_highlights()
-      --   local ok, pywal = pcall(require, "pywal16.core")
-      --   local colors = ok and pywal.get_colors() or {
-      --     foreground = "#f8f8f2", color1 = "#ff5555", color2 = "#50fa7b",
-      --     color3 = "#ffb86c",    color4 = "#8be9fd", color5 = "#bd93f9",
-      --     color6 = "#ff79c6",    color8 = "#6272a4",
-      --   }
-      --   vim.api.nvim_set_hl(0, "StatusLineBold",     { fg = colors.foreground, bold = true })
-      --   vim.api.nvim_set_hl(0, "StatusLineMode",     { fg = colors.color6, bold = true })
-      --   vim.api.nvim_set_hl(0, "StatusLineFile",     { fg = colors.foreground })
-      --   vim.api.nvim_set_hl(0, "StatusLineGit",      { fg = colors.color4 })
-      --   vim.api.nvim_set_hl(0, "StatusLineError",    { fg = colors.color1 })
-      --   vim.api.nvim_set_hl(0, "StatusLineWarn",     { fg = colors.color3 })
-      --   vim.api.nvim_set_hl(0, "StatusLineSearch",   { fg = colors.color2 })
-      --   vim.api.nvim_set_hl(0, "StatusLineSize",     { fg = colors.color8 })
-      --   vim.api.nvim_set_hl(0, "StatusLineEnc",      { fg = colors.color8 })
-      --   vim.api.nvim_set_hl(0, "StatusLineBuf",      { fg = colors.color5 })
-      --   vim.api.nvim_set_hl(0, "StatusLineModified", { fg = colors.color3 })
-      --   vim.api.nvim_set_hl(0, "StatusLineRO",       { fg = colors.color1 })
-      -- end
-
-      -- vim.api.nvim_create_autocmd("VimEnter",    { callback = set_highlights })
-      -- vim.api.nvim_create_autocmd("ColorScheme", { callback = set_highlights })
       require("matugen").setup()
       local base16 = require("base16-colorscheme")
       local colors = base16.colors
@@ -170,6 +147,8 @@ _: {
           attrs.bg = nil
           vim.api.nvim_set_hl(0, group, attrs)
         end
+        vim.api.nvim_set_hl(0, "NormalFloat", { fg = base16.base05, bg = base16.base02 })
+        vim.api.nvim_set_hl(0, "FloatBorder", { fg = base16.base04, bg = base16.base02 })
       end
       vim.api.nvim_create_autocmd("VimEnter", { callback = clear_bg })
 

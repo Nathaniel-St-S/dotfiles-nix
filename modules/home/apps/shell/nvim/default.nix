@@ -1,18 +1,5 @@
 { inputs, ... }:
 let
-  # pywal16-nvim =
-  #   pkgs:
-  #   pkgs.vimUtils.buildVimPlugin {
-  #     pname = "pywal16.nvim";
-  #     version = "main";
-  #     src = pkgs.fetchFromGitHub {
-  #       owner = "uZer";
-  #       repo = "pywal16.nvim";
-  #       rev = "main";
-  #       hash = "sha256-o5CY9gEWP44y6KshlTY6bX7Tnk3oUlKCB/ks3HXQOj4=";
-  #     };
-  #     nvimRequireCheck = "pywal16";
-  #   };
   tabout-nvim =
     pkgs:
     pkgs.vimUtils.buildVimPlugin {
@@ -52,6 +39,10 @@ in
           and to not follow nixpkgs, but their shit breaks more than nixpkgs.
           just rage baiting at this point
         */
+        withRuby = false;
+        withPython3 = false;
+        withPerl = false;
+        withNodeJs = false;
         nixpkgs.source = inputs.nixpkgs;
         defaultEditor = true;
         viAlias = true;
@@ -59,10 +50,8 @@ in
         vimdiffAlias = true;
 
         extraPlugins = with pkgs.vimPlugins; [
-          # (pywal16-nvim pkgs)
           base16-nvim
           (tabout-nvim pkgs)
-          plenary-nvim
         ];
 
         extraPackages = with pkgs; [
@@ -71,56 +60,46 @@ in
 
           # NiX
           nixfmt
-          nixfmt-tree
-          statix
 
           # C
           clang-tools
-          cppcheck
-
-          # Zig
-          zls
-
-          # Lua
-          # stylua
-          # luajitPackages.luacheck
 
           # Bash/ZSH
-          shellcheck
           shfmt
 
-          # Rust
-          # rustfmt
+          #Python
           ruff
 
-          # Python
-          basedpyright
-
-          #Typse
+          #Typst
           typstyle
-
-          # Web
-          # taplo
-          # elmPackages.elm-format
-          # prettier
-          markdownlint-cli
-
-          # Go
-          # gofumpt
         ];
 
-        plugins.lsp.servers.nixd.settings.nixd = {
+        plugins.lsp.servers.nixd.settings = {
           formatting.command = [ "nixfmt" ];
           nixpkgs.expr = ''
             let flake = builtins.getFlake "path:${flakePath}";
             in flake.inputs.nixpkgs.legacyPackages.${pkgs.stdenv.hostPlatform.system}
           '';
           options = {
-            nixos."expr" = ''
+            nixos.expr = ''
               (builtins.getFlake "path:${flakePath}").nixosConfigurations.${osConfig.networking.hostName}.options
             '';
-            "home-manager"."expr" = ''
+            "home-manager".expr = ''
               (builtins.getFlake "path:${flakePath}").nixosConfigurations.${osConfig.networking.hostName}.options.home-manager.users.type.getSubOptions []
+            '';
+            "flake-modules".expr = ''
+              let
+                f = builtins.getFlake "path:${flakePath}";
+                opts = f.nixosConfigurations.${osConfig.networking.hostName}.options;
+                hm = opts.home-manager.users.type.getSubOptions [ ];
+              in
+              {
+                flake = {
+                  modules = builtins.mapAttrs (_: _: { home = hm; system = opts; }) f.modules;
+                  profiles = builtins.mapAttrs (_: _: opts) f.profiles;
+                  hardware = builtins.mapAttrs (_: _: opts) f.hardware;
+                };
+              }
             '';
           };
         };

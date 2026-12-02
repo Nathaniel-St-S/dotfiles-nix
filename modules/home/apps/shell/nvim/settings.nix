@@ -46,6 +46,7 @@ _: {
       viewoptions = "folds,cursor";
       spelllang = "en_us";
       nrformats = [ "bin" "hex" "alpha" ];
+      winborder = "rounded";
       fillchars = {
         eob = " ";
         fold = " ";
