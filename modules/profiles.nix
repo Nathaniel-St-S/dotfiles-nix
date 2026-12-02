@@ -52,7 +52,6 @@ in
     graphical = {
       imports = with m; [
         niri
-        gnome-desktop
         kde-connect
         files
         printing
@@ -61,9 +60,7 @@ in
         zen
         noctalia
         ghostty
-        loupe
         libreoffice
-        nextcloud
       ];
     };
 
@@ -141,7 +138,6 @@ in
         power
         bluetooth
         # fingerprint # [TODO] : Add this back when the module is merged.
-        vesktop
       ]);
     };
 
