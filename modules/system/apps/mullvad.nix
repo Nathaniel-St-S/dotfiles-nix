@@ -2,7 +2,10 @@ _: {
   flake.modules.mullvad.system =
     { pkgs, config, ... }:
     {
-      services.mullvad-vpn.enable = true;
+      services.mullvad-vpn = {
+        enable = true;
+        gui.enable = true;
+      };
       services.resolved.enable = true;
       environment.etc."mullvad-vpn".source = "/persist/etc/mullvad-vpn";
 
