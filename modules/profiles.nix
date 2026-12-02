@@ -53,7 +53,6 @@ in
       imports = with m; [
         niri
         kde-connect
-        files
         printing
         spotify
         gtk
@@ -126,9 +125,10 @@ in
         homeManagerCore
         shell
         graphical
-        editing
       ])
       ++ (with m; [
+        art
+        obs
         noctalia-greeter
         mullvad
         steam

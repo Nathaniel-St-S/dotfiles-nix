@@ -1,10 +1,10 @@
 _: {
-  flake.modules.files.system =
+  flake.modules.nautilus.system =
     { pkgs, ... }:
     {
       environment.systemPackages = with pkgs; [ nautilus ];
       services = {
-        gvfs.enable = true;
+        # gvfs.enable = true;
         udisks2.enable = true;
         tumbler.enable = true;
       };
