@@ -24,7 +24,6 @@ _: {
           "niri/startup.kdl".text = /* kdl */ ''
             spawn-at-startup "dbus-update-activation-environment" "--systemd" "WAYLAND_DISPLAY" "XDG_CURRENT_DESKTOP"
             spawn-at-startup "valent" "--gapplication-service"
-            spawn-at-startup "${pkgs.sunsetr}/bin/sunsetr"
             spawn-sh-at-startup "${pkgs.clipse}/bin/clipse -listen"
             hotkey-overlay {
               skip-at-startup

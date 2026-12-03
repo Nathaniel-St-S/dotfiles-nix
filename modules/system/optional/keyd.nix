@@ -3,7 +3,11 @@ _: {
     services.keyd = {
       enable = true;
       keyboards.default = {
-        ids = [ "*" ];
+        ids = [
+          "*"
+          "-0000:0000"
+          "-0000:0006"
+        ];
         settings = {
           main = {
             capslock = "overload(control, esc)";
