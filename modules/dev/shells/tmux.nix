@@ -33,6 +33,17 @@ _: {
 
         exec tmux attach -t "$session" >/dev/null
       '';
+      tmux-transient-status = pkgs.tmuxPlugins.mkTmuxPlugin {
+        pluginName = "tmux-transient-status";
+        rtpFilePath = "main.tmux";
+        version = "unstable";
+        src = pkgs.fetchFromGitHub {
+          owner = "TheSast";
+          repo = "tmux-transient-status";
+          rev = "main";
+          hash = "sha256-QxPBOmtFzxkvXQ9aZO8T/7A3VlU9iJhno3JztiKEBNA=";
+        };
+      };
     in
     {
       home.packages = [
@@ -40,15 +51,9 @@ _: {
         tmux-scratch
       ];
 
-      home.file.".local/share/tmux/plugins/tpm".source = pkgs.fetchFromGitHub {
-        owner = "tmux-plugins";
-        repo = "tpm";
-        rev = "v3.1.0";
-        hash = "sha256-CeI9Wq6tHqV68woE11lIY4cLoNY8XWyXyMHTDmFKJKI=";
-      };
-
       programs.tmux = {
         enable = true;
+        shell = "${pkgs.nushell}/bin/nu";
         baseIndex = 1;
         escapeTime = 0;
         mouse = true;
@@ -75,6 +80,16 @@ _: {
             '';
           }
           {
+            plugin = tmux-transient-status;
+            extraConfig = ''
+              unbind C-b
+              set  -g prefix C-Space
+              bind    C-Space send-prefix
+              set -g @transient-status-delay '0.2'
+              set -g @transient-status-stall '2.0'
+            '';
+          }
+          {
             plugin = continuum;
             extraConfig = ''
               set -g @continuum-save-interval '5'
@@ -86,9 +101,9 @@ _: {
 
         extraConfig = /* tmux */ ''
           # Prefix
-          unbind C-b
-          set  -g prefix C-Space
-          bind    C-Space send-prefix
+          # unbind C-b
+          # set  -g prefix C-Space
+          # bind    C-Space send-prefix
 
           # Pane indexing
           set -g pane-base-index 1
@@ -152,12 +167,6 @@ _: {
           set -g window-status-format         " #W "
           set -g window-status-current-format "#[fg=#{@pill_bg}]#{@pill_left_sep}#[bg=#{@pill_bg},fg=#{@pill_fg}] #W #[fg=#{@pill_bg},bg=default]#{@pill_right_sep}"
           set -g status-right                 "#[fg=#{@pill_bg}]#{@pill_left_sep}#[bg=#{@pill_bg},fg=#{@pill_fg}] #S #[fg=#{@pill_bg},bg=default]#{@pill_right_sep} "
-
-          set-environment -g TMUX_PLUGIN_MANAGER_PATH "$HOME/.local/share/tmux/plugins"
-          set -g @plugin 'thesast/tmux-transient-status'
-          set -g @transient-status-delay '0.2'
-          set -g @transient-status-stall '2.0'
-          run '$HOME/.local/share/tmux/plugins/tpm/tpm'
         '';
       };
     };

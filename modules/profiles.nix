@@ -52,7 +52,6 @@ in
     graphical = {
       imports = with m; [
         niri
-        kde-connect
         printing
         spotify
         gtk
