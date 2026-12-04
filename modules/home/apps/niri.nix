@@ -377,9 +377,9 @@ _: {
 
               Mod+Alt+B          { toggle-column-tabbed-display; }
 
-              Print              { screenshot; }
-              Ctrl+Print         { screenshot-screen; }
-              Alt+Print          { screenshot-window; }
+              Print              { spawn "noctalia" "msg" "screenshot-region"; }
+              Ctrl+Print         { spawn "noctalia" "msg" "screenshot-fullscreen"; }
+              Alt+Print          { spawn "noctalia" "msg" "screenshot-window"; }
               Mod+Shift+C        { set-dynamic-cast-window; }
               Mod+Alt+C          { set-dynamic-cast-monitor; }
               Mod+Shift+E        { clear-dynamic-cast-target; }

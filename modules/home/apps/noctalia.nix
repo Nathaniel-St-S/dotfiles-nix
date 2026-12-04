@@ -70,6 +70,28 @@
               size = 24;
             };
 
+            screenshot = {
+              save_to_file = true;
+              directory = "~/Pictures/Screenshots";
+              filename_pattern = "Screenshot from %Y-%m-%d %H-%M-%S";
+              append_mode_suffix = false;
+              format = "png";
+              copy_to_clipboard = true;
+
+              freeze_screen = true;
+              confirm_region = true;
+              remember_last_region = true;
+              region_modifier = "none";
+              show_cursor = false;
+              region_border_width = 2.0;
+              region_dim_opacity = 0.65;
+              show_region_hint = true;
+              show_region_dimensions = true;
+
+              annotate = true;
+              skip_annotate_on_copy_save = false;
+            };
+
             greeter_sync = {
               auto_sync = true;
               privilege_command = "ghostty -e pkexec";
