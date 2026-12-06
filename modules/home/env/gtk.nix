@@ -1,6 +1,11 @@
 _: {
   flake.modules.gtk.home =
-    { config, pkgs, ... }:
+    {
+      config,
+      pkgs,
+      flakePath,
+      ...
+    }:
     {
       home.packages = with pkgs; [
         adw-gtk3 # GTK3 backport of libadwaita
@@ -38,10 +43,10 @@ _: {
             gtk-decoration-layout = "close,maximize,minimize:menu";
           };
           bookmarks = [
-            "file:///home/nathaniels/Documents"
-            "file:///home/nathaniels/Downloads"
-            "file:///home/nathaniels/Projects"
-            "file:///home/nathaniels/Dotfiles Dotfiles"
+            "file://${config.home.homeDirectory}/Documents"
+            "file://${config.home.homeDirectory}/Downloads"
+            "file://${config.home.homeDirectory}/Projects"
+            "file://${flakePath} Dotfiles"
             "file:/// Root"
           ];
         };

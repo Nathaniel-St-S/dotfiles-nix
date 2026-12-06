@@ -1,5 +1,5 @@
 _: {
-  flake.modules.ssh.system = {
+  flake.modules.ssh.system = { config, ... }: {
     services.openssh = {
       enable = true;
       allowSFTP = false;
@@ -15,7 +15,7 @@ _: {
         Compression = true;
         X11Forwarding = false;
         AllowTCPForwarding = false;
-        AllowUsers = [ "nathaniels" ];
+        AllowUsers = [ config.my.username ];
         MaxAuthTries = 3;
         MaxSessions = 10;
         ClientAliveInterval = 120;
