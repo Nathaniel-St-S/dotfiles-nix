@@ -1,5 +1,5 @@
 _: {
-  flake.modules.nh.system =
+  local.modules.nh.system =
     { config, ... }:
     {
       programs.nh = {

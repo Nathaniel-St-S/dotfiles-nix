@@ -15,3 +15,6 @@ result*
 # Ignore nix-shell dumps
 .envrc
 .direnv
+
+# Build-vm outputs
+*.qcow2

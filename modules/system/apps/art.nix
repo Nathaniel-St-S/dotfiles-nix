@@ -1,5 +1,5 @@
 _: {
-  flake.modules.art.system =
+  local.modules.art.system =
     { pkgs, ... }:
     {
       environment.systemPackages = with pkgs; [

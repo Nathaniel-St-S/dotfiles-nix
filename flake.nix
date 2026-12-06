@@ -1,10 +1,12 @@
 {
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
+    chaotic.url = "github:chaotic-cx/nyx/nyxpkgs-unstable";
     import-tree.url = "github:vic/import-tree";
     noctalia.url = "github:noctalia-dev/noctalia/cachix";
+    umbriel.url = "github:noctalia-dev/umbriel/cachix";
+    luciole.url = "github:noctalia-dev/luciole/cachix";
     wallpapers.url = "git+ssh://git@codeberg.org/Nathaniel-St-S/backgrounds.git";
-    chaotic.url = "github:chaotic-cx/nyx/nyxpkgs-unstable";
 
     preservation.url = "github:nix-community/preservation";
 

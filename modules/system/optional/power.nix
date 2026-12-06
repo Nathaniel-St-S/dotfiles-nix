@@ -1,5 +1,5 @@
 _: {
-  flake.modules.power.system = {
+  local.modules.power.system = {
     services = {
       thermald.enable = false;
       tlp.enable = false;

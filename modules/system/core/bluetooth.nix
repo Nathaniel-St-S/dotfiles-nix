@@ -1,5 +1,5 @@
 _: {
-  flake.modules.bluetooth.system = {
+  local.modules.bluetooth.system = {
     hardware.bluetooth = {
       enable = true;
       powerOnBoot = true;

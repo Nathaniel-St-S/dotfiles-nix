@@ -1,34 +1,20 @@
 _: {
-  flake.modules.security.system =
-    { config, pkgs, ... }:
-    {
-      security = {
-        polkit = {
-          enable = true;
-          enablePkexecWrapper = true;
-          extraConfig = ''
-            polkit.addRule(function(action, subject) {
-              var allowedUsers = ["${config.my.username}"];
-              if (action.id == "org.noctalia.greeter.sync-appearance" &&
-                  action.lookup("program") == "${pkgs.noctalia-greeter}/bin/noctalia-greeter-apply-appearance" &&
-                  action.lookup("user") == "root" &&
-                  subject.local && subject.active &&
-                  allowedUsers.indexOf(subject.user) >= 0) {
-                return polkit.Result.YES;
-              }
-            });
-          '';
-        };
-        sudo = {
-          enable = true;
-          wheelNeedsPassword = true;
-          extraConfig = ''
-            Defaults lecture=never
-            Defaults insults
-          '';
-        };
-        protectKernelImage = true;
+  local.modules.security.system = { lib, config, ... }: {
+    security = {
+      polkit = {
+        enable = true;
+        enablePkexecWrapper = true;
       };
-
+      sudo = {
+        enable = true;
+        wheelNeedsPassword = true;
+        extraConfig = ''
+          Defaults lecture=never
+          Defaults insults
+        '';
+      };
+      protectKernelImage = true;
     };
+    services.gnome.gnome-keyring.enable = lib.mkIf (config.my.session.displayManager != "none") true;
+  };
 }

@@ -1,6 +1,6 @@
 { inputs, ... }:
 {
-  flake.modules.disko.system =
+  local.modules.disko.system =
     { lib, config, ... }:
     let
       bootLabel = "${config.networking.hostName}-boot";

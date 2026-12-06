@@ -1,6 +1,6 @@
 { inputs, ... }:
 {
-  flake.modules.zen.home =
+  local.modules.zen.home =
     {
       lib,
       config,
@@ -26,6 +26,12 @@
             Category = "strict";
             BaselineExceptions = true;
             ConvenienceExceptions = false;
+          };
+          Preferences = {
+            "widget.use-xdg-desktop-portal.file-picker" = {
+              Value = 1;
+              Status = "default";
+            };
           };
         };
 

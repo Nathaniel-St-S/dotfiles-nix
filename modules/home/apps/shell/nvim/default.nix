@@ -15,7 +15,7 @@ let
     };
 in
 {
-  flake.modules.nvim.home =
+  local.modules.nvim.home =
     {
       pkgs,
       osConfig,
@@ -92,12 +92,17 @@ in
                 f = builtins.getFlake "path:${flakePath}";
                 opts = f.nixosConfigurations.${osConfig.networking.hostName}.options;
                 hm = opts.home-manager.users.type.getSubOptions [ ];
+                fp = f.inputs.flake-parts.lib.evalFlakeModule
+                  { inputs = f.inputs // { self = f; }; }
+                  (f.inputs.import-tree (f + "/modules"));
+                hostOpts = fp.options.local.hosts.type.getSubOptions [ ];
               in
               {
-                flake = {
-                  modules = builtins.mapAttrs (_: _: { home = hm; system = opts; }) f.modules;
-                  profiles = builtins.mapAttrs (_: _: opts) f.profiles;
-                  hardware = builtins.mapAttrs (_: _: opts) f.hardware;
+                local = {
+                  modules = builtins.mapAttrs (_: _: { home = hm; system = opts; }) fp.config.local.modules;
+                  profiles = builtins.mapAttrs (_: _: opts) fp.config.local.profiles;
+                  hardware = builtins.mapAttrs (_: _: opts) fp.config.local.hardware;
+                  hosts = builtins.mapAttrs (_: _: hostOpts) fp.config.local.hosts;
                 };
               }
             '';

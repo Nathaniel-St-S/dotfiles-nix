@@ -1,5 +1,5 @@
 _: {
-  flake.modules.boot.system =
+  local.modules.boot.system =
     {
       lib,
       inputs,
@@ -11,7 +11,6 @@ _: {
       cfg = config.my.boot;
     in
     {
-      imports = [ inputs.chaotic.nixosModules.default ];
       options.my.boot = {
         bootloader = lib.mkOption {
           type = lib.types.enum [
@@ -69,60 +68,70 @@ _: {
         };
       };
 
-      config.boot = {
-        blacklistedKernelModules = [ "algif_aead" ];
-        loader = {
-          systemd-boot = lib.mkIf (cfg.bootloader == "systemd-boot") {
-            enable = true;
-            configurationLimit = lib.mkIf cfg.limitBoots cfg.bootLimit;
-          };
-          grub = lib.mkIf (cfg.bootloader == "grub") {
-            enable = true;
-            efiSupport = true;
-            configurationLimit = lib.mkIf cfg.limitBoots cfg.bootLimit;
-            device = "nodev";
-          };
-          efi.canTouchEfiVariables = true;
-          inherit (cfg) timeout;
-        };
-
-        plymouth = lib.mkIf cfg.plymouth.enable {
-          enable = true;
-          theme = cfg.plymouth.theme;
-          themePackages =
-            let
-              custom = inputs.plymouth-themes.packages.${pkgs.stdenv.hostPlatform.system};
-            in
-            if custom ? ${cfg.plymouth.theme} then
-              [ custom.${cfg.plymouth.theme} ]
-            else
-              [
-                (pkgs.adi1090x-plymouth-themes.override {
-                  selected_themes = [ cfg.plymouth.theme ];
-                })
-              ];
-        };
-
-        kernelPackages =
+      config = {
+        assertions = [
           {
-            default = pkgs.linuxPackages;
-            latest = pkgs.linuxPackages_latest;
-            zen = pkgs.linuxPackages_zen;
-            xanmod = pkgs.linuxPackages_xanmod;
-            xanmod_latest = pkgs.linuxPackages_xanmod_latest;
-            xanmod_stable = pkgs.linuxPackages_xanmod_stable;
-            cachyos = pkgs.linuxPackages_cachyos;
-            hardened = pkgs.linuxPackages_hardened;
+            assertion = cfg.kernel != "cachyos" || (pkgs ? linuxPackages_cachyos);
+            message = ''
+              my.boot.kernel = "cachyos" requires adding "cachyos" to local.hosts.<name>.modules.
+            '';
           }
-          .${cfg.kernel};
-      }
-      // lib.optionalAttrs cfg.silent {
-        consoleLogLevel = 3;
-        kernelParams = [
-          "quiet"
-          "udev.log_level=3"
-          "systemd.show_status=auto"
         ];
+
+        boot = {
+          blacklistedKernelModules = [ "algif_aead" ];
+          loader = {
+            systemd-boot = lib.mkIf (cfg.bootloader == "systemd-boot") {
+              enable = true;
+              configurationLimit = lib.mkIf cfg.limitBoots cfg.bootLimit;
+            };
+            grub = lib.mkIf (cfg.bootloader == "grub") {
+              enable = true;
+              efiSupport = true;
+              configurationLimit = lib.mkIf cfg.limitBoots cfg.bootLimit;
+              device = "nodev";
+            };
+            efi.canTouchEfiVariables = true;
+            inherit (cfg) timeout;
+          };
+
+          plymouth = lib.mkIf cfg.plymouth.enable {
+            enable = true;
+            theme = cfg.plymouth.theme;
+            themePackages =
+              let
+                custom = inputs.plymouth-themes.packages.${pkgs.stdenv.hostPlatform.system};
+              in
+              if custom ? ${cfg.plymouth.theme} then
+                [ custom.${cfg.plymouth.theme} ]
+              else
+                [
+                  (pkgs.adi1090x-plymouth-themes.override {
+                    selected_themes = [ cfg.plymouth.theme ];
+                  })
+                ];
+          };
+
+          kernelPackages =
+            {
+              default = pkgs.linuxPackages;
+              latest = pkgs.linuxPackages_latest;
+              zen = pkgs.linuxPackages_zen;
+              xanmod = pkgs.linuxPackages_xanmod;
+              xanmod_latest = pkgs.linuxPackages_xanmod_latest;
+              xanmod_stable = pkgs.linuxPackages_xanmod_stable;
+              cachyos = pkgs.linuxPackages_cachyos or pkgs.linuxPackages;
+              hardened = pkgs.linuxPackages_hardened;
+            }
+            .${cfg.kernel};
+
+          consoleLogLevel = lib.mkIf cfg.silent 3;
+          kernelParams = lib.mkIf cfg.silent [
+            "quiet"
+            "udev.log_level=3"
+            "systemd.show_status=auto"
+          ];
+        };
       };
     };
 }

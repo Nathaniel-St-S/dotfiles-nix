@@ -1,5 +1,5 @@
 _: {
-  flake.modules.obs.system =
+  local.modules.obs.system =
     { pkgs, ... }:
     {
       programs.obs-studio = {

@@ -1,5 +1,5 @@
 _: {
-  flake.modules.nix-index.home = {
+  local.modules.nix-index.home = {
     programs.nix-index-database.comma.enable = true;
     programs.command-not-found.enable = false;
     programs.nix-index = {

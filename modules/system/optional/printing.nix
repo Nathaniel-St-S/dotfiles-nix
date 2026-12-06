@@ -1,5 +1,5 @@
 _: {
-  flake.modules.printing = {
+  local.modules.printing = {
     system =
       { pkgs, ... }:
       {

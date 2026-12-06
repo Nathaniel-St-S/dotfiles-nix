@@ -1,5 +1,5 @@
 _: {
-  flake.modules.settings.system = { self, config, ... }: {
+  local.modules.settings.system = { self, config, ... }: {
     system = {
       configurationRevision =
         let

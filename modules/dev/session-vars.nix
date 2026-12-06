@@ -1,5 +1,5 @@
 _: {
-  flake.modules.sessionVars.home = { pkgs, config, ... }: {
+  local.modules.sessionVars.home = { pkgs, config, ... }: {
     config.home = {
       sessionPath = [
         "${config.xdg.dataHome}/cargo/bin"
@@ -44,14 +44,13 @@ _: {
         _ZO_DATA_DIR = "${config.xdg.dataHome}/zoxide";
         BAT_THEME = "ansi";
 
-        XCURSOR_PATH = "${config.xdg.dataHome}/icons:${pkgs.bibata-cursors}/share/icons";
-        XCURSOR_THEME = "Bibata-Modern-Ice";
-        XCURSOR_SIZE = "24";
+        XCURSOR_PATH = "${config.xdg.dataHome}/icons:${config.my.theme.cursor.package}/share/icons";
+        XCURSOR_THEME = config.my.theme.cursor.name;
+        XCURSOR_SIZE = toString config.my.theme.cursor.size;
 
         EDITOR = "nvim";
         VISUAL = "nvim";
         SUDO_EDITOR = "nvim";
-        BROWSER = "zen-beta";
         SHELL = "${pkgs.zsh}/bin/zsh";
       };
     };

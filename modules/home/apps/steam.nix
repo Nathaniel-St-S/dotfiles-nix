@@ -1,5 +1,5 @@
 _: {
-  flake.modules.steam = {
+  local.modules.steam = {
     system = { pkgs, ... }: {
       programs = {
         steam = {

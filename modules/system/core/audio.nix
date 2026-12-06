@@ -1,5 +1,5 @@
 _: {
-  flake.modules.audio.system = { pkgs, ... }: {
+  local.modules.audio.system = { pkgs, ... }: {
     services.pulseaudio.enable = false;
     security.rtkit.enable = true;
     services.pipewire = {

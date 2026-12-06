@@ -1,57 +1,46 @@
-{ inputs, self, ... }:
-let
-  p = self.profiles;
-in
-{
-  flake.nixosConfigurations.turnix = inputs.nixpkgs.lib.nixosSystem {
-    specialArgs = { inherit inputs self; };
+_: {
+  local.hosts.turnix = {
+    stateVersion = "26.05";
+    disk = "/dev/disk/by-id/nvme-Micron_3400_MTFDKBA512TFH_222839882938";
+    kernel = "latest";
+    facterReport = ./facter.json;
+
+    profiles = [
+      "shell"
+      "graphical"
+      "workstation"
+      "laptop"
+    ];
+    # fingerprint: [TODO] add this back when the module is merged.
     modules = [
-      p.turnix
-      (
-        { config, ... }:
-        {
-          home-manager = {
-            useGlobalPkgs = true;
-            useUserPackages = true;
-            extraSpecialArgs = {
-              inherit inputs;
-            };
-            sharedModules = [
-              inputs.nix-index-database.homeModules.nix-index
-            ];
-            users.${config.my.username} = {
-              home = {
-                username = config.my.username;
-                homeDirectory = "/home/${config.my.username}";
-                stateVersion = "26.05";
-              };
-              programs.home-manager.enable = true;
-            };
-          };
-        }
-      )
+      "art"
+      "niri"
+    ];
+
+    homeModules = [
       {
-        my.boot = {
-          timeout = 0;
-          silent = true;
-          plymouth = {
-            enable = true;
-            theme = "hands-of-nix";
-          };
-          kernel = "latest";
+        my.niri.outputs."eDP-1" = {
+          scale = 1.333;
+          vrr = true;
         };
       }
+
       {
-        networking.hostName = "turnix";
-        system.stateVersion = "26.05";
-      }
-      { my.disk.device = "/dev/disk/by-id/nvme-Micron_3400_MTFDKBA512TFH_222839882938"; }
-      {
-        services.logind.settings.Login = {
-          HandleLidSwitch = "suspend";
-          HandleLidSwitchExternalPower = "suspend";
+        my.umbriel.outputs."eDP-1" = {
+          scale = 1.333;
+          vrr = "always";
         };
       }
+
+      # {
+      #   my.mango.outputs."eDP-1" = {
+      #     scale = 1.333;
+      #     vrr = true;
+      #   };
+      # }
+
+      { my.defaults.fileManager = "luciole"; }
+
     ];
   };
 }

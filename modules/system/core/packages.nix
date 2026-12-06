@@ -1,5 +1,5 @@
 _: {
-  flake.modules.packages.system =
+  local.modules.packages.system =
     {
       lib,
       inputs,

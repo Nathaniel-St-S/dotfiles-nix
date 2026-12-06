@@ -1,5 +1,5 @@
 _: {
-  flake.modules.btrfs-backups.system = { config, ... }: {
+  local.modules.btrfs-backups.system = { config, ... }: {
     fileSystems."/btrfs" = {
       device = config.my.rootDevice;
       fsType = "btrfs";

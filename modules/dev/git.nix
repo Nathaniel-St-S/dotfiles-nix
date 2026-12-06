@@ -1,8 +1,7 @@
 _: {
-  flake.modules.git.home =
+  local.modules.git.home =
     {
-      lib,
-      inputs,
+      dlib,
       pkgs,
       config,
       ...
@@ -15,16 +14,7 @@ _: {
       ];
 
       xdg.configFile."git/allowed_signers".text =
-        let
-          hostsDir = "${inputs.secrets}/hosts";
-          hosts = lib.attrNames (
-            lib.filterAttrs (
-              name: type: type == "directory" && builtins.pathExists "${hostsDir}/${name}/ssh-key.pub"
-            ) (builtins.readDir hostsDir)
-          );
-          keyFor = h: lib.removeSuffix "\n" (builtins.readFile "${hostsDir}/${h}/ssh-key.pub");
-        in
-        lib.concatMapStrings (h: "${config.programs.git.settings.user.email} ${keyFor h}\n") hosts;
+        dlib.ssh.allowedSigners config.programs.git.settings.user.email;
 
       programs.git = {
         enable = true;

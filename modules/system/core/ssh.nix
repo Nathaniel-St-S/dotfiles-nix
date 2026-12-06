@@ -1,5 +1,5 @@
 _: {
-  flake.modules.ssh.system = { config, ... }: {
+  local.modules.ssh.system = { config, ... }: {
     services.openssh = {
       enable = true;
       allowSFTP = false;

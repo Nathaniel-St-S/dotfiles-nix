@@ -1,27 +1,28 @@
-{ inputs, lib, ... }: {
-  options.flake = inputs.flake-parts.lib.mkSubmoduleOptions {
-
+{ lib, ... }:
+{
+  options.local = {
     modules = lib.mkOption {
       default = { };
       type = lib.types.attrsOf (
-        lib.types.submodule (
-          { ... }: {
-            options = {
-              system = lib.mkOption {
-                type = lib.types.deferredModule;
-                default = { };
-              };
-              home = lib.mkOption {
-                type = lib.types.deferredModule;
-                default = { };
-              };
+        lib.types.submodule {
+          options = {
+            system = lib.mkOption {
+              type = lib.types.deferredModule;
+              default = { };
             };
-          }
-        )
+            home = lib.mkOption {
+              type = lib.types.deferredModule;
+              default = { };
+            };
+          };
+        }
       );
 
       apply = lib.mapAttrs (
-        _name: value: { ... }: {
+        name: value:
+        { ... }:
+        {
+          key = "local.modules.${name}";
           imports = [ value.system ];
           home-manager.sharedModules = [ value.home ];
         }

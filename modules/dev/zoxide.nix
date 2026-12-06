@@ -1,5 +1,5 @@
 _: {
-  flake.modules.zoxide.home = {
+  local.modules.zoxide.home = {
     my.persistence.directories = [ ".local/share/zoxide" ];
     programs.zoxide = {
       enable = true;

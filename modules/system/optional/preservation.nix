@@ -1,6 +1,6 @@
 { inputs, ... }:
 {
-  flake.modules.preservation = {
+  local.modules.preservation = {
     system =
       { lib, config, ... }:
       let

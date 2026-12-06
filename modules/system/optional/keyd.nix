@@ -1,5 +1,5 @@
 _: {
-  flake.modules.keyd.system = {
+  local.modules.keyd.system = {
     services.keyd = {
       enable = true;
       keyboards.default = {

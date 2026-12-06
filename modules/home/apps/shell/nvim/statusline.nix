@@ -1,5 +1,5 @@
 _: {
-  flake.modules.nvim.home = {
+  local.modules.nvim.home = {
     programs.nixvim.extraConfigLua = /* lua */ ''
       require("matugen").setup()
       local base16 = require("base16-colorscheme")

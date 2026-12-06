@@ -1,5 +1,5 @@
 _: {
-  flake.modules.nvim.home = {
+  local.modules.nvim.home = {
 
     programs.nixvim = {
       globals = {

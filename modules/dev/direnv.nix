@@ -1,5 +1,5 @@
 _: {
-  flake.modules.dev.home =
+  local.modules.dev.home =
     { pkgs, ... }:
     {
       home.packages = with pkgs; [

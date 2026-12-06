@@ -1,5 +1,5 @@
 _: {
-  flake.modules.locale.system = {
+  local.modules.locale.system = {
     time.timeZone = "America/New_York";
     i18n.defaultLocale = "en_US.UTF-8";
     i18n.extraLocaleSettings = {

@@ -1,5 +1,5 @@
 _: {
-  flake.modules.fingerprint.system = {
+  local.modules.fingerprint.system = {
     services.fprintd.enable = true;
     security.pam.services = {
       sudo.fprintAuth = false;

@@ -1,5 +1,5 @@
 _: {
-  flake.modules.zsh = {
+  local.modules.zsh = {
     system = {
       programs.zsh = {
         enable = true;
@@ -10,20 +10,11 @@ _: {
     };
 
     home =
-      {
-        config,
-        pkgs,
-        flakePath,
-        ...
-      }:
+      { config, ... }:
       {
         home = {
           sessionVariables.ZDOTDIR = "$HOME/.config/zsh";
           file.".zshenv".enable = false;
-
-          packages = with pkgs; [
-            tree
-          ];
         };
 
         programs.zsh = {
@@ -47,33 +38,14 @@ _: {
           };
 
           shellAliases = {
-            switch = "nh os switch -t --diff full";
-            build = "nh os build -t --diff full";
-            boot = "nh os boot -t --diff full";
-            test = "nh os test -t --diff fufll";
-            rollback = "nh os rollback";
-            gcollect = "nh clean all --keep-since 7d --keep 3";
-            gcollectd = "nh clean all --nogcroots";
-            flakeup = "nix flake update --flake ${flakePath}";
-
             mkdir = "mkdir -p -v";
             path = "echo -e \${PATH//:/\\\\n}";
             sudo = "sudo ";
-            please = "sudo ";
 
-            meminfo = "free -h -m -l -t";
             lsize = "du -hs .[^.]* | sort -rh";
 
-            mv = "mv -i -v";
-            cp = "cp -i -v";
-            ln = "ln -i -v";
-            chown = "chown --preserve-root";
-            chmod = "chmod --preserve-root";
-            chgrp = "chgrp --preserve-root";
             rm = "rm -I -v --preserve-root";
 
-            home = "cd ~";
-            pre = "cd -";
             "cd.." = "cd ..";
             ".." = "cd ..";
             "..." = "cd ../..";
@@ -88,29 +60,9 @@ _: {
             lf = "ls -l |grep -E -v '^d'";
             ldir = "ls -l |grep -E '^d'";
 
-            tree = "tree -aCAhFl -I .git/ --dirsfirst -L 3";
-            treed = "tree -CAFd";
-
-            gs = "git status --short";
-            gsh = "git show";
-            gcp = "git cherry-pick";
             gd = "git diff --output-indicator-new=' ' --output-indicator-old=' '";
-            gdt = "git difftool";
-            ga = "git add";
-            gc = "git commit";
-            gp = "git push";
-            gu = "git pull";
             gl = "git log --graph --date=format:\"%d/%m/%y\" --pretty=format:\"%C(yellow)%h%Creset %C(white)%ad%Creset %C(bold)%s %C(bold green)%D%Creset%n\"";
-            gb = "git branch";
-            gi = "git init";
-            gw = "git switch";
-            gco = "git checkout";
 
-            x = "exit";
-            halt = "sudo halt";
-            reboot = "sudo reboot";
-            shutdown = "sudo shutdown";
-            poweroff = "sudo poweroff";
           };
 
           initContent = /* zsh */ ''

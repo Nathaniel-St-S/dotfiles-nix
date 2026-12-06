@@ -1,51 +1,22 @@
-{ inputs, self, ... }:
-let
-  p = self.profiles;
-in
-{
-  flake.nixosConfigurations.sinixt = inputs.nixpkgs.lib.nixosSystem {
-    specialArgs = { inherit inputs self; };
+_: {
+  local.hosts.sinixt = {
+    stateVersion = "25.11";
+    disk = "/dev/disk/by-id/nvme-Sabrent_Rocket_4.0_1TB_0546070707F304005381";
+    kernel = "cachyos";
+    facterReport = ./facter.json;
+
+    profiles = [
+      "shell"
+      "graphical"
+      "workstation"
+    ];
     modules = [
-      p.sinixt
-      (
-        { config, ... }:
-        {
-          home-manager = {
-            useGlobalPkgs = true;
-            useUserPackages = true;
-            extraSpecialArgs = {
-              inherit inputs;
-            };
-            sharedModules = [
-              inputs.nix-index-database.homeModules.nix-index
-            ];
-            users.${config.my.username} = {
-              home = {
-                username = config.my.username;
-                homeDirectory = "/home/${config.my.username}";
-                stateVersion = "25.11";
-              };
-              programs.home-manager.enable = true;
-            };
-          };
-        }
-      )
-      {
-        my.boot = {
-          timeout = 0;
-          silent = true;
-          plymouth = {
-            enable = true;
-            theme = "hands-of-nix";
-          };
-          kernel = "cachyos";
-        };
-      }
-      { my.disk.device = "/dev/disk/by-id/nvme-Sabrent_Rocket_4.0_1TB_0546070707F304005381"; }
-      {
-        networking.hostName = "sinixt";
-        system.stateVersion = "25.11";
-      }
+      "vesktop"
+      "niri"
+      "cachyos"
+    ];
+
+    extraModules = [
       (
         { config, ... }:
         let
@@ -72,6 +43,18 @@ in
           };
         }
       )
+    ];
+
+    homeModules = [
+
+      {
+        my.umbriel.outputs."DP-3" = {
+          vrr = "always";
+        };
+      }
+
+      { my.defaults.fileManager = "luciole"; }
+
     ];
   };
 }

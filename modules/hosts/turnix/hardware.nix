@@ -1,14 +1,4 @@
+# Useless stub for now, but I'll be adding drives soon.
 _: {
-  flake.hardware.turnix =
-    { lib, ... }:
-    {
-      nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
-      hardware = {
-        facter = {
-          reportPath = ./facter.json;
-          detected.dhcp.enable = false;
-        };
-        enableRedistributableFirmware = true;
-      };
-    };
+  local.hardware.turnix = { };
 }

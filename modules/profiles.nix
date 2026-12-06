@@ -1,11 +1,11 @@
 { config, ... }:
+
 let
-  m = config.flake.modules;
-  p = config.flake.profiles;
-  h = config.flake.hardware;
+  m = config.local.modules;
+  p = config.local.profiles;
 in
 {
-  flake.profiles = {
+  local.profiles = {
     minimal = {
       imports = with m; [
         audio
@@ -29,37 +29,9 @@ in
         nh
         btrfs-backups
         disko
+        assertions
+        display-manager
       ]);
-    };
-
-    shell = {
-      imports = with m; [
-        nh
-        zsh
-        oh-my-posh
-        carapace
-        nix-index
-        nix-compat
-        zoxide
-        nushell
-        nvim
-        tmux
-      ];
-    };
-
-    graphical = {
-      imports = with m; [
-        niri
-        printing
-        portal
-        fonts
-        spotify
-        gtk
-        zen
-        noctalia
-        ghostty
-        libreoffice
-      ];
     };
 
     homeManagerCore = {
@@ -71,77 +43,74 @@ in
       ];
     };
 
-    kinixys = {
-      imports = [
-        h.kinixys
-      ]
-      ++ (with p; [
-        nixosCore
-        homeManagerCore
-        shell
-        graphical
-      ])
-      ++ (with m; [
-        noctalia-greeter
-        mullvad
-        steam
-        keyd
-        preservation
-        zram
-        power
-        bluetooth
-        fingerprint
-        obs
-      ]);
+    shell = {
+      imports = with m; [
+        zsh
+        oh-my-posh
+        carapace
+        nix-index
+        nix-compat
+        zoxide
+        nushell
+        shell-aliases
+        nvim
+        tmux
+      ];
     };
 
-    turnix = {
-      imports = [
-        h.turnix
-      ]
-      ++ (with p; [
-        nixosCore
-        homeManagerCore
-        shell
-        graphical
-      ])
-      ++ (with m; [
-        art
-        obs
-        noctalia-greeter
-        mullvad
-        steam
-        keyd
-        preservation
-        zram
-        power
-        bluetooth
-        # fingerprint # [TODO] : Add this back when the module is merged.
-      ]);
-    };
+    graphical =
+      { lib, ... }:
+      {
+        imports = with m; [
+          defaults
+          keys
+          umbriel
+          printing
+          portal
+          fonts
+          spotify
+          gtk
+          zen
+          noctalia
+          ghostty
+          kitty
+          libreoffice
+          nautilus
+          luciole
+        ];
 
-    sinixt = {
-      imports = [
-        h.sinixt
-      ]
-      ++ (with p; [
-        nixosCore
-        homeManagerCore
-        shell
-        graphical
-      ])
-      ++ (with m; [
-        noctalia-greeter
+        services.udisks2.enable = true;
+        my.session.displayManager = lib.mkDefault "noctalia-greeter";
+        my.boot = {
+          timeout = lib.mkDefault 0;
+          silent = lib.mkDefault true;
+          plymouth = {
+            enable = lib.mkDefault true;
+            theme = lib.mkDefault "hands-of-nix";
+          };
+        };
+      };
+
+    workstation = {
+      imports = with m; [
         mullvad
         keyd
         preservation
         zram
+        power
         obs
         steam
-        power
-        vesktop
-      ]);
+      ];
     };
 
+    laptop =
+      { ... }:
+      {
+        imports = with m; [ bluetooth ];
+        services.logind.settings.Login = {
+          HandleLidSwitch = "suspend";
+          HandleLidSwitchExternalPower = "suspend";
+        };
+      };
   };
 }

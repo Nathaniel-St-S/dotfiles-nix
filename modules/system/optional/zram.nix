@@ -1,5 +1,5 @@
 _: {
-  flake.modules.zram.system = {
+  local.modules.zram.system = {
     zramSwap = {
       enable = true;
       algorithm = "zstd";

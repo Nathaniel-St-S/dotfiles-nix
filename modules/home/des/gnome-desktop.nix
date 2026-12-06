@@ -1,5 +1,5 @@
 _: {
-  flake.modules.gnome-desktop = { lib, ... }: {
+  local.modules.gnome-desktop = { lib, ... }: {
     system = {
       services.desktopManager.gnome.enable = true;
       services.gnome.gnome-keyring.enable = true;

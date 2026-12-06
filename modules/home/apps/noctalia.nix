@@ -1,7 +1,33 @@
 { inputs, ... }:
 {
-  flake.modules.noctalia.home =
-    { config, pkgs, ... }:
+  local.modules.noctalia.home =
+    {
+      lib,
+      config,
+      pkgs,
+      ...
+    }:
+    let
+      apps = config.my.defaults.apps;
+
+      compositorThemes = {
+        niri = {
+          id = "niri";
+          file = ".config/niri/noctalia.kdl";
+        };
+        umbriel = {
+          id = "umbriel";
+          dir = ".config/umbriel";
+        };
+        mango = {
+          id = "mango";
+          file = ".config/mango/noctalia.conf";
+        };
+      };
+
+      activeCompositorThemes =
+        config.my.compositors |> lib.filter (c: compositorThemes ? ${c}) |> map (c: compositorThemes.${c});
+    in
     {
       imports = [
         inputs.noctalia.homeModules.default
@@ -67,11 +93,11 @@
 
             screenshot = {
               save_to_file = true;
-              directory = "~/Pictures/Screenshots";
-              filename_pattern = "Screenshot from %Y-%m-%d %H-%M-%S";
+              directory = config.my.screenshots.directory;
+              filename_pattern = config.my.screenshots.filenamePattern;
+              format = config.my.screenshots.format;
+              copy_to_clipboard = config.my.screenshots.copyToClipboard;
               append_mode_suffix = false;
-              format = "png";
-              copy_to_clipboard = true;
 
               freeze_screen = true;
               confirm_region = true;
@@ -89,7 +115,9 @@
 
             greeter_sync = {
               auto_sync = true;
-              privilege_command = "ghostty -e pkexec";
+              privilege_command = builtins.concatStringsSep " " (
+                config.my.defaults.apps.terminal.run [ "pkexec" ]
+              );
             };
           };
 
@@ -140,14 +168,10 @@
             wallpaper_scheme = "m3-tonal-spot";
             templates = {
               enable_builtin_templates = true;
-              builtin_ids = [
-                # "gtk3"
-                # "gtk4"
-                # "qt"
-                # "kitty"
-                "niri"
-                "ghostty"
-              ];
+              builtin_ids =
+                (map (c: c.id) activeCompositorThemes)
+                ++ lib.optional (apps.terminal.noctaliaTemplate != null) apps.terminal.noctaliaTemplate
+                ++ lib.optional (apps.fileManager.noctaliaTemplate != null) apps.fileManager.noctaliaTemplate;
               enable_community_templates = true;
               community_ids = [
                 "neovim"
@@ -391,19 +415,19 @@
             printf '\033]17;{{ colors.terminal_selection_bg.default.hex }}\007'    >> $out
             printf '\033]12;{{ colors.terminal_cursor.default.hex }}\007'          >> $out
           '';
-
       my.persistence = {
         files = [
-          # ".config/kitty/themes/noctalia.conf"
-          ".config/ghostty/themes/noctalia"
-          ".config/niri/noctalia.kdl"
           ".config/nvim/lua/matugen.lua"
-        ];
+        ]
+        ++ (activeCompositorThemes |> lib.filter (c: c ? file) |> map (c: c.file))
+        ++ lib.optional (apps.terminal.noctaliaThemeFile != null) apps.terminal.noctaliaThemeFile
+        ++ lib.optional (apps.fileManager.noctaliaThemeFile != null) apps.fileManager.noctaliaThemeFile;
         directories = [
           ".local/state/noctalia"
           ".config/noctalia"
           ".cache/noctalia"
-        ];
+        ]
+        ++ (activeCompositorThemes |> lib.filter (c: c ? dir) |> map (c: c.dir));
       };
     };
 }

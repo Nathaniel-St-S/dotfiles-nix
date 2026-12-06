@@ -1,70 +1,123 @@
-{ inputs, ... }:
+{ inputs, lib, ... }:
+let
+  persistenceOpts = {
+    directories = lib.mkOption {
+      type = lib.types.listOf (lib.types.either lib.types.str lib.types.attrs);
+      default = [ ];
+    };
+    files = lib.mkOption {
+      type = lib.types.listOf (lib.types.either lib.types.str lib.types.attrs);
+      default = [ ];
+    };
+  };
+in
 {
-  systems = [
-    "x86_64-linux"
-    "aarch64-linux"
-    "aarch64-darwin"
+  systems = [ "x86_64-linux" ];
 
-  ];
-  flake.modules.globals = {
-    /*
-      The are system level global options, so they can be pulled up into any module.
-      That includes homeManager.
-    */
-    system = { lib, config, ... }: {
-      imports = [
-        inputs.home-manager.nixosModules.home-manager
-        inputs.agenix.nixosModules.default
-        inputs.lix-module.nixosModules.default
-      ];
-      options.my = {
-        username = lib.mkOption {
-          type = lib.types.str;
-          default = "nathaniels";
-        };
-        flakePath = lib.mkOption {
-          type = lib.types.str;
-          default = "/home/${config.my.username}/Dotfiles";
-        };
-        rootDevice = lib.mkOption {
-          type = lib.types.str;
-          default = config.fileSystems."/".device;
-        };
-        /*
-          impermanence keeps breaking builds on machines that don't have the module.
-          Very annoying and I wish it would just build without it, but i understand why.
-        */
-        persistence = {
-          directories = lib.mkOption {
-            type = lib.types.listOf (lib.types.either lib.types.str lib.types.attrs);
-            default = [ ];
+  local.modules.globals = {
+    system =
+      { config, pkgs, ... }:
+      {
+        imports = [
+          inputs.home-manager.nixosModules.home-manager
+          inputs.agenix.nixosModules.default
+          inputs.lix-module.nixosModules.default
+        ];
+
+        options.my = {
+          username = lib.mkOption {
+            type = lib.types.str;
+            default = "nathaniels";
           };
-          files = lib.mkOption {
-            type = lib.types.listOf (lib.types.either lib.types.str lib.types.attrs);
-            default = [ ];
+          flakePath = lib.mkOption {
+            type = lib.types.str;
+            default = "/home/${config.my.username}/Dotfiles";
+          };
+          rootDevice = lib.mkOption {
+            type = lib.types.str;
+            default = config.fileSystems."/".device;
+          };
+          persistence = persistenceOpts // {
+            warnIfDisabled = lib.mkOption {
+              type = lib.types.bool;
+              default = true;
+              description = "Warn when my.persistence.* has entries on a host without preservation enabled.";
+            };
+          };
+          theme = {
+            cursor = {
+              name = lib.mkOption {
+                type = lib.types.str;
+                default = "Bibata-Modern-Ice";
+              };
+              size = lib.mkOption {
+                type = lib.types.int;
+                default = 24;
+              };
+              package = lib.mkOption {
+                type = lib.types.package;
+                default = pkgs.bibata-cursors;
+              };
+            };
+
+            fonts = {
+              mono = {
+                name = lib.mkOption {
+                  type = lib.types.str;
+                  default = "Maple Mono NF";
+                  description = "Font family used by terminals.";
+                };
+                fontconfig = lib.mkOption {
+                  type = lib.types.str;
+                  default = "Maple Mono NF CN";
+                  description = "Fontconfig default monospace family.";
+                };
+                size = lib.mkOption {
+                  type = lib.types.number;
+                  default = 15;
+                };
+                package = lib.mkOption {
+                  type = lib.types.package;
+                  default = pkgs.maple-mono.NF-CN-unhinted;
+                };
+              };
+
+              sans = {
+                name = lib.mkOption {
+                  type = lib.types.str;
+                  default = "Rubik";
+                };
+                size = lib.mkOption {
+                  type = lib.types.number;
+                  default = 11;
+                };
+                package = lib.mkOption {
+                  type = lib.types.package;
+                  default = pkgs.rubik;
+                };
+              };
+            };
           };
         };
-      };
-      config = {
-        home-manager.extraSpecialArgs = {
+
+        config.home-manager.extraSpecialArgs = {
           username = config.my.username;
           flakePath = config.my.flakePath;
         };
       };
-    };
 
-    home = { lib, ... }: {
-      # impermanence home-manager modules options to stop breakage
-      options.my.persistence = {
-        directories = lib.mkOption {
-          type = lib.types.listOf (lib.types.either lib.types.str lib.types.attrs);
-          default = [ ];
-        };
-        files = lib.mkOption {
-          type = lib.types.listOf (lib.types.either lib.types.str lib.types.attrs);
-          default = [ ];
+    home =
+      { osConfig, ... }:
+      {
+        options.my = {
+          persistence = persistenceOpts;
+          theme = lib.mkOption {
+            type = lib.types.attrs;
+            readOnly = true;
+            default = osConfig.my.theme;
+            description = "Read-only mirror of NixOS my.theme.";
+          };
         };
       };
-    };
   };
 }

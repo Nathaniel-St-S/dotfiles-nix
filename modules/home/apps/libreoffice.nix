@@ -1,5 +1,5 @@
 {
-  flake.modules.libreoffice.home = { pkgs, ... }: {
+  local.modules.libreoffice.home = { pkgs, ... }: {
     home.packages = with pkgs; [
       libreoffice
       # Maybe I don't need a good viewer

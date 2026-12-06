@@ -1,5 +1,5 @@
 _: {
-  flake.modules.oh-my-posh.home =
+  local.modules.oh-my-posh.home =
     { pkgs, config, ... }:
     let
       ohmyposh-config = pkgs.writeText "ohmyposh-config.toml" /* toml */ ''

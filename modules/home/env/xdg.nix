@@ -1,5 +1,5 @@
 _: {
-  flake.modules.xdg.home = { config, ... }: {
+  local.modules.xdg.home = { config, ... }: {
     home.preferXdgDirectories = true;
 
     xdg = {

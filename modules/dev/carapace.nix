@@ -1,5 +1,5 @@
 _: {
-  flake.modules.carapace.home =
+  local.modules.carapace.home =
     { lib, ... }:
     {
       programs.carapace = {

@@ -1,5 +1,5 @@
 _: {
-  flake.modules.networking.system = {
+  local.modules.networking.system = {
     networking = {
       networkmanager = {
         enable = true;

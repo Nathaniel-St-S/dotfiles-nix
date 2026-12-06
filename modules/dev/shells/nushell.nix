@@ -1,19 +1,10 @@
 {
-  flake.modules.nushell.home =
-    {
-      pkgs,
-      config,
-      flakePath,
-      ...
-    }:
+  local.modules.nushell.home =
+    { config, ... }:
     let
       cacheDir = config.xdg.cacheHome;
     in
     {
-      home.packages = with pkgs; [
-        tree
-      ];
-
       programs.nushell = {
         enable = true;
         # At long last, i can use my home-manager settings
@@ -21,62 +12,17 @@
 
         shellAliases = {
           wget = ''wget -c --hsts-file=($env.XDG_DATA_HOME | path join "wget-hsts")'';
-          grep = "grep -i --color=always";
-          diff = "diff --color=always";
           mkdir = "mkdir -v";
-          xopen = "xdg-open";
-          please = "sudo";
 
-          meminfo = "free -h -m -l -t";
-
-          mv = "mv -i -v";
-          cp = "cp -i -v";
-          ln = "ln -i -v";
-          chown = "chown --preserve-root";
-          chmod = "chmod --preserve-root";
-          chgrp = "chgrp --preserve-root";
           rm = "rm -I -v";
-
-          home = "cd ~";
-          pre = "cd -";
 
           ls = "ls -as";
           lk = "ls -asd";
           lr = "ls -a **/*";
           lls = "ls -la";
 
-          tree = "tree -aCAFl -I .git/ --dirsfirst -L 3";
-          treed = "tree -CAFd";
-
-          switch = "nh os switch -t --diff full";
-          boot = "nh os boot -t --diff full";
-          build = "nh os build -t --diff full";
-          test = "nh os test -t --diff fufll";
-          rollback = "nh os rollback";
-          gcollect = "nh clean all --keep-since 7d --keep 3";
-          gcollectd = "nh clean all --nogcroots";
-          flakeup = "nix flake update --flake ${flakePath}";
-
-          x = "exit";
-          halt = "sudo halt";
-          reboot = "sudo reboot";
-          shutdown = "sudo shutdown";
-          poweroff = "sudo poweroff";
-
-          gs = "git status --short";
-          gsh = "git show";
-          gcp = "git cherry-pick";
           gd = ''git diff --output-indicator-new=" " --output-indicator-old=" "'';
-          gdt = "git difftool";
-          ga = "git add";
-          gc = "git commit";
-          gp = "git push";
-          gu = "git pull";
           gl = ''^git log --graph --date=format:"%d/%m/%y" --pretty=format:"%C(yellow)%h%Creset %C(white)%ad%Creset %C(bold)%s %C(bold green)%D%Creset%n"'';
-          gb = "git branch";
-          gi = "git init";
-          gw = "git switch";
-          gco = "git checkout";
         };
 
         extraConfig = /* nu */ ''

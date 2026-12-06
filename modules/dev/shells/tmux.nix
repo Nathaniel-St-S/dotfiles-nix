@@ -1,7 +1,21 @@
 _: {
-  flake.modules.tmux.home =
-    { pkgs, ... }:
+  local.modules.tmux.home =
+    {
+      lib,
+      config,
+      pkgs,
+      ...
+    }:
     let
+      shellName = config.my.defaults.shell or "nu";
+      shellBins = {
+        nu = lib.getExe pkgs.nushell;
+        zsh = lib.getExe pkgs.zsh;
+        bash = lib.getExe pkgs.bashInteractive;
+      };
+      defaultShell =
+        shellBins.${shellName} or (throw "tmux: unsupported my.defaults.shell '${shellName}'");
+
       tmux-menu = pkgs.writeShellScriptBin "tmux-menu" ''
         {
           tmux list-sessions -F '#S' | grep -v '^_popup_' | while read -r session; do
@@ -53,7 +67,7 @@ _: {
 
       programs.tmux = {
         enable = true;
-        shell = "${pkgs.nushell}/bin/nu";
+        shell = defaultShell;
         baseIndex = 1;
         escapeTime = 0;
         mouse = true;
