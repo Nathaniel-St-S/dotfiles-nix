@@ -13,6 +13,5 @@ _: {
           "org.freedesktop.impl.portal.Settings" = "gtk";
         };
       };
-      services.printing.enable = true;
     };
 }

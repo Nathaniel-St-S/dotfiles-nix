@@ -30,7 +30,6 @@ _: {
       };
 
       extraConfig = ''
-        # include ~/.cache/wal/colors-kitty.conf
         include ~/.config/kitty/themes/noctalia.conf
         background_opacity 0.8
       '';

@@ -54,12 +54,6 @@
     };
 
     home = { lib, ... }: {
-      # scripts and executables to be subscribed to pywal based theming
-      options.colors.onReload = lib.mkOption {
-        type = lib.types.listOf lib.types.str;
-        default = [ ];
-      };
-
       # impermanence home-manager modules options to stop breakage
       options.my.persistence = {
         directories = lib.mkOption {

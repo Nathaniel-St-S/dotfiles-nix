@@ -23,8 +23,6 @@ _: {
         xdg.configFile = {
           "niri/startup.kdl".text = /* kdl */ ''
             spawn-at-startup "dbus-update-activation-environment" "--systemd" "WAYLAND_DISPLAY" "XDG_CURRENT_DESKTOP"
-            spawn-at-startup "valent" "--gapplication-service"
-            spawn-sh-at-startup "${pkgs.clipse}/bin/clipse -listen"
             hotkey-overlay {
               skip-at-startup
             }
@@ -223,18 +221,8 @@ _: {
               default-column-width { proportion 1.0; }
             }
 
-            // window-rule {
-            //   match app-id=r#"^org.gnome.Nautilus$"#
-            //   default-column-width { proportion 1.0; }
-            // }
-
             window-rule {
               match app-id=r#"^system-config-printer$"#
-              default-column-width { proportion 1.0; }
-            }
-
-            window-rule {
-              match title="obsidian"
               default-column-width { proportion 1.0; }
             }
 
@@ -255,10 +243,6 @@ _: {
               default-window-height { fixed 920; }
             }
 
-            layer-rule {
-              match namespace="^awww-daemon$"
-              place-within-backdrop true
-            }
 
             layer-rule {
               match namespace="^noctalia-wallpaper"

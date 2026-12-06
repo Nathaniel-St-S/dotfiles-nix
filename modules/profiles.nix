@@ -26,9 +26,7 @@ in
         p.minimal
       ]
       ++ (with m; [
-        fonts
         nh
-        portal
         btrfs-backups
         disko
       ]);
@@ -53,32 +51,14 @@ in
       imports = with m; [
         niri
         printing
+        portal
+        fonts
         spotify
         gtk
         zen
         noctalia
         ghostty
         libreoffice
-      ];
-    };
-
-    editing = {
-      imports = with m; [
-        art
-        blender
-        davinciResolve
-        obs
-      ];
-    };
-
-    bin = {
-      imports = with m; [
-        addbooks
-        addmovies
-        addmusic
-        devshell-init
-        sysinfo
-        colors
       ];
     };
 
