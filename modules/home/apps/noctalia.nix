@@ -1,12 +1,7 @@
 { inputs, ... }:
 {
   flake.modules.noctalia.home =
-    {
-      config,
-      pkgs,
-      flakePath,
-      ...
-    }:
+    { config, pkgs, ... }:
     {
       imports = [
         inputs.noctalia.homeModules.default
@@ -22,7 +17,7 @@
         settings = {
           shell = {
             launch_apps_as_systemd_services = true;
-            avatar_path = "/${flakePath}/pics/nathaniels-profile.jpg";
+            avatar_path = "${../../../pics/nathaniels-profile.jpg}";
             niri_overview_type_to_launch_enabled = true;
             show_close_buttons = false;
             screen_time_enabled = true;
