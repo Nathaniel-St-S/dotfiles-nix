@@ -65,6 +65,7 @@ _: {
           "flakes"
           "cgroups"
           "auto-allocate-uids"
+          "pipe-operator"
         ];
         fallback = true; # build from source if a cache is down. *cough* *cough* xdd
       };
