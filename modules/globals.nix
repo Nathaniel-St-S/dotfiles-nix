@@ -100,9 +100,14 @@ in
           };
         };
 
-        config.home-manager.extraSpecialArgs = {
-          username = config.my.username;
-          flakePath = config.my.flakePath;
+        config = {
+          environment.systemPackages = [
+            inputs.agenix.packages.${pkgs.stdenv.hostPlatform.system}.default
+          ];
+          home-manager.extraSpecialArgs = {
+            username = config.my.username;
+            flakePath = config.my.flakePath;
+          };
         };
       };
 

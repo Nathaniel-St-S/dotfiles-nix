@@ -159,6 +159,12 @@ _: {
           BROWSER = lib.mkForce apps.browser.name;
         };
 
+        home.packages = with pkgs; [
+          zip
+          unzip
+          rsync
+        ];
+
         assertions = [
           {
             assertion =

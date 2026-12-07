@@ -13,7 +13,6 @@ in
         boot
         locale
         networking
-        packages
         security
         settings
         ssh

@@ -1,6 +1,6 @@
 _: {
   local.modules.oh-my-posh.home =
-    { pkgs, config, ... }:
+    { pkgs, ... }:
     let
       ohmyposh-config = pkgs.writeText "ohmyposh-config.toml" /* toml */ ''
         #:schema https://raw.githubusercontent.com/JanDeDobbeleer/oh-my-posh/main/themes/schema.json
@@ -323,8 +323,6 @@ _: {
         background = "transparent"
         template = "::: "
       '';
-
-      configPath = "${config.home.homeDirectory}/.config/ohmyposh/config.toml";
     in
     {
       xdg.configFile."ohmyposh/config.toml".source = ohmyposh-config;
@@ -334,35 +332,7 @@ _: {
         configFile = ohmyposh-config;
         enableZshIntegration = true;
         enableBashIntegration = true;
-        # Nushell integration is broken, with sqlite history. so for now
-        # oh-my-posh just needs to be called on every prompt
-        enableNushellIntegration = false;
+        enableNushellIntegration = true;
       };
-
-      programs.nushell.extraConfig = /* nu */ ''
-        $env.POSH_THEME = "${configPath}"
-
-        $env.PROMPT_COMMAND = {||
-          let width = (term size).columns
-          let exit_code = ($env.LAST_EXIT_CODE? | default 0)
-          let duration = ($env.CMD_DURATION_MS? | default 0 | into float)
-          oh-my-posh print primary --config $env.POSH_THEME --shell nu --execution-time $duration --status $exit_code --terminal-width $width
-        }
-
-        $env.PROMPT_COMMAND_RIGHT = {||}
-        $env.PROMPT_MULTILINE_INDICATOR = (oh-my-posh print secondary --config ${configPath} --shell nu | str trim -r -c "\n")
-        $env.PROMPT_INDICATOR = ""
-        $env.PROMPT_INDICATOR_VI_INSERT = ""
-        $env.PROMPT_INDICATOR_VI_NORMAL = ""
-
-        $env.TRANSIENT_PROMPT_COMMAND = {||
-          oh-my-posh print transient --config $env.POSH_THEME --shell nu
-        }
-        $env.TRANSIENT_PROMPT_COMMAND_RIGHT = {||}
-        $env.TRANSIENT_PROMPT_INDICATOR = ""
-        $env.TRANSIENT_PROMPT_INDICATOR_VI_INSERT = ""
-        $env.TRANSIENT_PROMPT_INDICATOR_VI_NORMAL = ""
-        $env.TRANSIENT_PROMPT_MULTILINE_INDICATOR = ""
-      '';
     };
 }
