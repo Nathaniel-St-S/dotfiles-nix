@@ -147,8 +147,6 @@ _: {
           attrs.bg = nil
           vim.api.nvim_set_hl(0, group, attrs)
         end
-        vim.api.nvim_set_hl(0, "NormalFloat", { fg = base16.base05, bg = base16.base02 })
-        vim.api.nvim_set_hl(0, "FloatBorder", { fg = base16.base04, bg = base16.base02 })
       end
       vim.api.nvim_create_autocmd("VimEnter", { callback = clear_bg })
 

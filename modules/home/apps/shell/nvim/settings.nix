@@ -24,7 +24,9 @@ _: {
       termguicolors = true;
       signcolumn = "yes:1";
       cmdheight = 0;
-      completeopt = "menu,menuone,noselect";
+      completeopt = "menu,menuone,noselect,popup";
+      wildmode = "noselect:lastused,full";
+      wildoptions = "pum,fuzzy,tagfile";
       showcmd = true;
       showmode = false;
       splitbelow = true;
@@ -47,6 +49,7 @@ _: {
       spelllang = "en_us";
       nrformats = [ "bin" "hex" "alpha" ];
       winborder = "rounded";
+      pumborder = "rounded";
       fillchars = {
         eob = " ";
         fold = " ";
@@ -61,6 +64,7 @@ _: {
     programs.nixvim.extraConfigLua = /* lua */ ''
       vim.opt.shell = vim.env.SHELL or "/bin/sh"
       vim.opt.bomb  = false
+      vim.opt.shortmess:append("c")
       vim.opt.path:append("**")
 
       vim.diagnostic.config({
@@ -91,6 +95,13 @@ _: {
       })
 
       local augroup = vim.api.nvim_create_augroup("UserConfig", {})
+
+      -- command-line autocompletion
+      vim.api.nvim_create_autocmd("CmdlineChanged", {
+        group    = augroup,
+        pattern  = { ":", "/", "?" },
+        callback = function() vim.fn.wildtrigger() end,
+      })
 
       -- highlight yanked text
       vim.api.nvim_create_autocmd("TextYankPost", {

@@ -48,6 +48,7 @@ in
         viAlias = true;
         vimAlias = true;
         vimdiffAlias = true;
+        dependencies.git.enable = false;
 
         extraPlugins = with pkgs.vimPlugins; [
           base16-nvim
@@ -60,18 +61,6 @@ in
 
           # NiX
           nixfmt
-
-          # C
-          clang-tools
-
-          # Bash/ZSH
-          shfmt
-
-          #Python
-          ruff
-
-          #Typst
-          typstyle
         ];
 
         plugins.lsp.servers.nixd.settings = {
