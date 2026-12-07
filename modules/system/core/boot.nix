@@ -60,7 +60,7 @@ _: {
         };
         limitBoots = lib.mkOption {
           type = lib.types.bool;
-          default = false;
+          default = true;
         };
         bootLimit = lib.mkOption {
           type = lib.types.int;
