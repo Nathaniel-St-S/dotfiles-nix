@@ -18,6 +18,7 @@ _: {
 
       programs.git = {
         enable = true;
+        package = pkgs.gitMinimal;
 
         signing = {
           key = "${config.home.homeDirectory}/.ssh/id_ed25519";
