@@ -10,11 +10,21 @@ _: {
       home.packages = with pkgs; [
         wget
         curl
-        difftastic
       ];
 
       xdg.configFile."git/allowed_signers".text =
         dlib.ssh.allowedSigners config.programs.git.settings.user.email;
+
+      programs.difftastic = {
+        enable = true;
+        git = {
+          enable = true;
+          mode = "external";
+        };
+        options = {
+          tab-width = 2;
+        };
+      };
 
       programs.git = {
         enable = true;
@@ -68,7 +78,6 @@ _: {
             context = 3;
             renames = "copies";
             interHunkContext = 10;
-            external = "difft";
             tool = "nvimdiff";
           };
 
