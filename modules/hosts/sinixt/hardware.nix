@@ -7,6 +7,8 @@ _: {
       fsType = "btrfs";
       options = [
         "defaults"
+        "noatime"
+        "compress=zstd"
         "nofail"
       ];
     };

@@ -6,6 +6,7 @@ _: {
       options = [
         "noatime"
         "nofail"
+        "compress=zstd"
       ];
     };
   };

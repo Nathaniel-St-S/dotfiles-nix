@@ -37,6 +37,8 @@ _: {
             '';
           };
 
+          my.btrfsBackups.extraBackupDirs = [ "/data/backups/${config.networking.hostName}" ];
+
           services.btrfs.autoScrub = {
             enable = true;
             fileSystems = [ "/data" ];
