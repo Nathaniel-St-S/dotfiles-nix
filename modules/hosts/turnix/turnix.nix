@@ -1,7 +1,7 @@
 _: {
   local.hosts.turnix = {
     stateVersion = "26.05";
-    disk = "/dev/disk/by-id/nvme-Micron_3400_MTFDKBA512TFH_222839882938";
+    disk = "/dev/disk/by-id/nvme-Sandisk_Optimus_5100_1TB_26463X803760";
     kernel = "latest";
     facterReport = ./facter.json;
 
@@ -15,6 +15,35 @@ _: {
     modules = [
       "art"
       "niri"
+    ];
+
+    extraModules = [
+      (
+        { config, ... }:
+        let
+          username = config.my.username;
+        in
+        {
+          systemd.services.init-data-dir = {
+            description = "Create /data user directory";
+            wantedBy = [ "multi-user.target" ];
+            after = [ "data.mount" ];
+            requires = [ "data.mount" ];
+            serviceConfig.Type = "oneshot";
+            script = ''
+              mkdir -p /data/${username}
+              chown ${username}:users /data/${username}
+              chmod 0700 /data/${username}
+              ln -sfn /data/${username}/ /home/${username}/data
+            '';
+          };
+
+          services.btrfs.autoScrub = {
+            enable = true;
+            fileSystems = [ "/data" ];
+          };
+        }
+      )
     ];
 
     homeModules = [

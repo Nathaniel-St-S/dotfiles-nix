@@ -1,4 +1,12 @@
-# Useless stub for now, but I'll be adding drives soon.
 _: {
-  local.hardware.turnix = { };
+  local.hardware.turnix = {
+    fileSystems."/data" = {
+      device = "/dev/disk/by-partlabel/turnix-data";
+      fsType = "btrfs";
+      options = [
+        "noatime"
+        "nofail"
+      ];
+    };
+  };
 }
