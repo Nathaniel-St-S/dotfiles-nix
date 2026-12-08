@@ -189,9 +189,9 @@
               isEssential = true;
               position = 200;
             };
-            "piratenet" = {
-              id = "7a6c80e3-0c60-4179-8186-d463d23c360a";
-              url = "https://www.shu.edu/piratenet.html";
+            "nixpkgs" = {
+              id = "37976b83-3500-41a3-8f42-c32721c7a82b";
+              url = "https://search.nixos.org/packages";
               isEssential = true;
               position = 300;
             };
