@@ -64,7 +64,7 @@ _: {
             flake-registry = "";
             min-free = 5 * 1024 * 1024 * 1024; # 5G
             max-free = 20 * 1024 * 1024 * 1024; # 20G
-            max-jobs = "auto";
+            max-jobs = lib.mkDefault "auto";
             http-connections = 50;
             max-substitution-jobs = 32;
             stalled-download-timeout = 30;

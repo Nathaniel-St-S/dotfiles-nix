@@ -46,6 +46,18 @@ _: {
           };
         }
       )
+      {
+        nix.settings = {
+          max-jobs = 2;
+          cores = 6;
+        };
+        nix.daemonCPUSchedPolicy = "idle";
+        zramSwap.memoryPercent = 100;
+        systemd.services.nix-daemon.serviceConfig = {
+          MemoryHigh = "9G";
+          MemoryMax = "11G";
+        };
+      }
     ];
 
     homeModules = [
