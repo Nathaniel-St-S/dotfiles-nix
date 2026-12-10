@@ -35,6 +35,8 @@
         vimAlias = true;
         vimdiffAlias = true;
         dependencies.git.enable = false;
+        luaLoader.enable = true;
+        performance.byteCompileLua.enable = true;
 
         extraPlugins = with pkgs.vimPlugins; [
           base16-nvim
@@ -87,8 +89,9 @@
                 hidden = true;
                 no_ignore = true;
               };
-              live_grep.additional_args = [ "--hidden" ];
+              pickers.live_grep.additional_args = [ "--hidden" ];
             };
+            extensions.fzf-native.enable = true;
           };
 
           gitsigns = {
@@ -113,6 +116,12 @@
             enable = true;
             settings = {
               n_lines = 150;
+              mappings = {
+                around_next = "aN";
+                inside_next = "iN";
+                around_last = "aL";
+                inside_last = "iL";
+              };
             };
           };
           mini-surround = {
@@ -242,7 +251,7 @@
             {
               mode = "v";
               key = "p";
-              action = ''"_dP'';
+              action = "P";
               options = o;
             }
             {
@@ -364,30 +373,6 @@
               mode = "n";
               key = "<leader>wv";
               action = ":vsplit<CR>";
-              options = o;
-            }
-            {
-              mode = "n";
-              key = "<C-h>";
-              action = ":wincmd h<CR>";
-              options = o;
-            }
-            {
-              mode = "n";
-              key = "<C-j>";
-              action = ":wincmd j<CR>";
-              options = o;
-            }
-            {
-              mode = "n";
-              key = "<C-k>";
-              action = ":wincmd k<CR>";
-              options = o;
-            }
-            {
-              mode = "n";
-              key = "<C-l>";
-              action = ":wincmd l<CR>";
               options = o;
             }
             {
@@ -564,6 +549,12 @@
               action = ":Telescope lsp_type_definitions<CR>";
               options = o;
             }
+            {
+              mode = "n";
+              key = "<leader>ut";
+              action = ":Undotree<CR>";
+              options = o;
+            }
           ];
 
         opts = {
@@ -579,31 +570,25 @@
           softtabstop = 2;
           expandtab = true;
           smartindent = true;
-          autoindent = true;
-          foldmethod = "indent";
           foldlevel = 99;
           foldcolumn = "1";
           ignorecase = true;
           smartcase = true;
           hlsearch = false;
-          incsearch = true;
           termguicolors = true;
           signcolumn = "yes:1";
           cmdheight = 0;
           completeopt = "menu,menuone,noselect,popup";
           wildmode = "noselect:lastused,full";
           wildoptions = "pum,fuzzy,tagfile";
-          showcmd = true;
           showmode = false;
           splitbelow = true;
           splitright = true;
           ruler = false;
           backup = false;
           writebackup = false;
-          autoread = true;
           undofile = true;
           laststatus = 3;
-          encoding = "utf-8";
           fileencoding = "utf-8";
           fileformats = "unix,dos";
           clipboard = "unnamedplus";
@@ -633,18 +618,16 @@
 
         extraConfigLua = /* lua */ ''
           require("vim._core.ui2").enable({})
+          vim.cmd.packadd("nvim.undotree")
+          vim.cmd.packadd("nvim.difftool")
 
-          vim.api.nvim_create_autocmd("LspAttach", {
-            callback = function(args)
-              local client = vim.lsp.get_client_by_id(args.data.client_id)
+          local notify = vim.notify
+          vim.notify = function(msg, ...)
+            if msg == "invalid documentation value: vim.NIL" then return end
+            return notify(msg, ...)
+          end
 
-              if client and client:supports_method("textDocument/inlayHint") then
-                vim.lsp.inlay_hint.enable(true, { bufnr = args.buf })
-              end
-            end,
-          })
-
-          vim.api.nvim_set_hl(0, "LspInlayHint", { link = "Comment" })
+          vim.api.nvim_set_hl(0, "LspInlayHint",      { link = "Comment" })
           vim.api.nvim_set_hl(0, "LspReferenceText",  { link = "Special" })
           vim.api.nvim_set_hl(0, "LspReferenceRead",  { link = "Special" })
           vim.api.nvim_set_hl(0, "LspReferenceWrite", { link = "WarningMsg" })
@@ -677,16 +660,28 @@
             TypeParameter = "󰊄",
           }
 
+          local trigger_chars = {}
+          for c in ("abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_"):gmatch(".") do
+            table.insert(trigger_chars, c)
+          end
+          local patched_clients = {}
+
           vim.api.nvim_create_autocmd("LspAttach", {
             callback = function(args)
               local client = vim.lsp.get_client_by_id(args.data.client_id)
+              if not client then return end
 
-              if client and client:supports_method("textDocument/completion") then
-                local chars = client.server_capabilities.completionProvider.triggerCharacters or {}
-                for c in ("abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_"):gmatch(".") do
-                  table.insert(chars, c)
+              if client:supports_method("textDocument/inlayHint") then
+                vim.lsp.inlay_hint.enable(true, { bufnr = args.buf })
+              end
+
+              if client:supports_method("textDocument/completion") then
+                if not patched_clients[client.id] then
+                  patched_clients[client.id] = true
+                  local chars = client.server_capabilities.completionProvider.triggerCharacters or {}
+                  vim.list_extend(chars, trigger_chars)
+                  client.server_capabilities.completionProvider.triggerCharacters = chars
                 end
-                client.server_capabilities.completionProvider.triggerCharacters = chars
 
                 vim.lsp.completion.enable(true, client.id, args.buf, {
                   autotrigger = true,
@@ -699,12 +694,11 @@
             end,
           })
 
-
           local opts = { noremap = true, silent = true }
           local map  = vim.keymap.set
 
-          map("n", "[c", function() vim.fn.search([[^\s*\(//\|#\|--\|\/\*\|;\|#|\)]], "bW") end, opts)
-          map("n", "]c", function() vim.fn.search([[^\s*\(//\|#\|--\|\/\*\|;\|#|\)]], "W")  end, opts)
+          map("n", "[k", function() vim.fn.search([[^\s*\(//\|#\|--\|\/\*\|;\|#|\)]], "bW") end, opts)
+          map("n", "]k", function() vim.fn.search([[^\s*\(//\|#\|--\|\/\*\|;\|#|\)]], "W")  end, opts)
 
           local todo_tags = {
             { key = "t", tag = "TODO"  },
@@ -754,8 +748,6 @@
             return "<Plug>(TaboutBack)"
           end, { expr = true, silent = true })
 
-          vim.opt.shell = vim.env.SHELL or "/bin/sh"
-          vim.opt.bomb  = false
           vim.opt.shortmess:append("c")
           vim.opt.path:append("**")
 
@@ -798,7 +790,7 @@
           -- highlight yanked text
           vim.api.nvim_create_autocmd("TextYankPost", {
             group    = augroup,
-            callback = function() vim.highlight.on_yank() end,
+            callback = function() vim.hl.on_yank() end,
           })
 
           -- resize buffers on window resize
@@ -955,15 +947,8 @@
             "%#StatusLine#",
           }
 
-          local inactive_statusline =
-            "  %f %h%m%r \u{e0b1} %{v:lua.file_type()} %=  %l:%c   %P "
+          vim.o.statusline = active_statusline
 
-          vim.api.nvim_create_autocmd({ "WinEnter", "BufEnter" }, {
-            callback = function() vim.opt_local.statusline = active_statusline end,
-          })
-          vim.api.nvim_create_autocmd({ "WinLeave", "BufLeave" }, {
-            callback = function() vim.opt_local.statusline = inactive_statusline end,
-          })
           vim.api.nvim_create_autocmd({ "RecordingEnter", "RecordingLeave" }, {
             callback = function() vim.cmd("redrawstatus") end,
           })
