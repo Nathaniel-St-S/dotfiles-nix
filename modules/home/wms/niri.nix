@@ -227,6 +227,7 @@ _: {
 
                 touchpad {
                   tap
+                  dwt
                   natural-scroll
                 }
 

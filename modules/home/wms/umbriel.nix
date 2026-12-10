@@ -151,6 +151,7 @@
                 touchpad = {
                   tap = true;
                   natural_scroll = true;
+                  disable_while_typing = true;
                 };
                 cursor = {
                   theme = cursor.name;
