@@ -53,6 +53,7 @@ _: {
               };
               settings = {
                 cursor.size = config.my.theme.cursor.size;
+                auth.allow_empty_password = true;
                 keyboard.layout = "us";
                 appearance = {
                   hide_logo = true;

@@ -11,10 +11,8 @@ _: {
       "workstation"
       "laptop"
     ];
-    # fingerprint: [TODO] add this back when the module is merged.
     modules = [
-      "art"
-      "niri"
+      "fingerprint" # [TODO] Fix this module in opt when the patch is merged.
     ];
 
     extraModules = [
@@ -47,7 +45,13 @@ _: {
         }
 
       )
-      { my.disk.encrypt = true; }
+      ({ config, ... }: {
+        my.disk.encrypt = true;
+        security.pam.services = {
+          sddm.fprintAuth = config.my.disk.encrypt;
+          login.fprintAuth = config.my.disk.encrypt;
+        };
+      })
       {
         nix.settings = {
           max-jobs = 2;
@@ -63,12 +67,12 @@ _: {
     ];
 
     homeModules = [
-      {
-        my.niri.outputs."eDP-1" = {
-          scale = 1.333;
-          vrr = true;
-        };
-      }
+      # {
+      #   my.niri.outputs."eDP-1" = {
+      #     scale = 1.333;
+      #     vrr = true;
+      #   };
+      # }
 
       {
         my.umbriel.outputs."eDP-1" = {
@@ -85,6 +89,7 @@ _: {
       # }
 
       { my.defaults.fileManager = "luciole"; }
+      { my.persistence.directories = [ ".local/share/keyrings" ]; }
 
     ];
   };
