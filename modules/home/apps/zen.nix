@@ -178,37 +178,31 @@
           # Pinned tabs need a random uuid
           pins = {
             "github" = {
-              id = "f32ef326-7765-45d6-8a49-1b4a3b11fb2b";
               url = "https://github.com";
               isEssential = true;
               position = 100;
             };
             "codeberg" = {
-              id = "e85ce697-1ead-4d05-bd29-6e956a9f69d0";
               url = "https://codeberg.org";
               isEssential = true;
               position = 200;
             };
             "nixpkgs" = {
-              id = "37976b83-3500-41a3-8f42-c32721c7a82b";
               url = "https://search.nixos.org/packages";
               isEssential = true;
               position = 300;
             };
             "gmail" = {
-              id = "cb75ceaa-1387-4fe7-9038-59befc3db1c5";
               url = "https://mail.google.com";
               isEssential = true;
               position = 400;
             };
             "whatsapp" = {
-              id = "d9e7d8e8-2c2d-47e5-ad92-6b885d841fd4";
               url = "https://web.whatsapp.com";
               isEssential = true;
               position = 500;
             };
             "youtube" = {
-              id = "9e5ba205-ebbe-42ee-b45c-5da4907e2c47";
               url = "https://www.youtube.com";
               isEssential = true;
               position = 600;
