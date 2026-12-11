@@ -54,7 +54,10 @@ _: {
               settings = {
                 cursor.size = config.my.theme.cursor.size;
                 keyboard.layout = "us";
-                appearance.hide_logo = true;
+                appearance = {
+                  hide_logo = true;
+                  scheme_selector_position = "hidden";
+                };
               };
             };
           };
