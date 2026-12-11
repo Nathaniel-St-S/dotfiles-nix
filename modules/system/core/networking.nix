@@ -23,7 +23,7 @@ _: {
     };
     services.resolved.settings.Resolve.DNSOverTLS = "opportunistic";
     services.tailscale.enable = true;
-
+    systemd.services.NetworkManager-wait-online.enable = false;
     my.persistence.directories = [
       "/var/lib/tailscale"
       "/var/lib/NetworkManager"
