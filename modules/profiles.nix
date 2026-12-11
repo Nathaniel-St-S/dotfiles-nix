@@ -14,6 +14,7 @@ in
         locale
         networking
         security
+        lanzaboote
         settings
         ssh
         user

@@ -82,11 +82,11 @@ _: {
           blacklistedKernelModules = [ "algif_aead" ];
           loader = {
             systemd-boot = lib.mkIf (cfg.bootloader == "systemd-boot") {
-              enable = true;
+              enable = lib.mkDefault true;
               configurationLimit = lib.mkIf cfg.limitBoots cfg.bootLimit;
             };
             grub = lib.mkIf (cfg.bootloader == "grub") {
-              enable = true;
+              enable = lib.mkDefault true;
               efiSupport = true;
               configurationLimit = lib.mkIf cfg.limitBoots cfg.bootLimit;
               device = "nodev";
