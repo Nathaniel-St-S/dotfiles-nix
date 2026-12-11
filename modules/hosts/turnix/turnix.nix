@@ -45,7 +45,9 @@ _: {
             fileSystems = [ "/data" ];
           };
         }
+
       )
+      { my.disk.encrypt = true; }
       {
         nix.settings = {
           max-jobs = 2;
