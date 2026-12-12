@@ -98,7 +98,6 @@ in
         preservation
         zram
         power
-        obs
         steam
       ];
     };

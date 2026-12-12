@@ -14,6 +14,7 @@ _: {
       "vesktop"
       "niri"
       "cachyos"
+      "obs"
     ];
 
     extraModules = [

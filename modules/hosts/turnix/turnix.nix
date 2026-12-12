@@ -48,8 +48,14 @@ _: {
       ({ config, ... }: {
         my.disk.encrypt = true;
         security.pam.services = {
-          sddm.fprintAuth = config.my.disk.encrypt;
-          login.fprintAuth = config.my.disk.encrypt;
+          sddm = {
+            fprintAuth = config.my.disk.encrypt;
+            rules.auth.fprintd.order = config.security.pam.services.sddm.rules.auth.unix.order + 10;
+          };
+          login = {
+            fprintAuth = config.my.disk.encrypt;
+            rules.auth.fprintd.order = config.security.pam.services.login.rules.auth.unix.order + 10;
+          };
         };
       })
       {

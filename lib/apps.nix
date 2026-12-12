@@ -79,7 +79,7 @@ in
       {
         inherit package;
         name = "zen-beta";
-        bin = "${package}/bin/zen-beta";
+        bin = "zen-beta";
         appId = "zen-beta";
       };
   };

@@ -2,10 +2,7 @@
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
     chaotic.url = "github:chaotic-cx/nyx/nyxpkgs-unstable";
-    noctalia.url = "github:noctalia-dev/noctalia/cachix";
-    umbriel.url = "github:noctalia-dev/umbriel/cachix";
-    luciole.url = "github:noctalia-dev/luciole/cachix";
-    wallpapers.url = "git+ssh://git@codeberg.org/Nathaniel-St-S/backgrounds.git";
+    wallpapers.url = "git+https://codeberg.org/Nathaniel-St-S/backgrounds.git";
 
     preservation.url = "github:nix-community/preservation";
 
@@ -41,6 +38,21 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    noctalia = {
+      url = "github:noctalia-dev/noctalia";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    umbriel = {
+      url = "github:noctalia-dev/umbriel";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    luciole = {
+      url = "github:noctalia-dev/luciole";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     nixvim = {
       url = "github:nix-community/nixvim";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -68,7 +80,7 @@
     };
 
     plymouth-themes = {
-      url = "git+ssh://git@codeberg.org/Nathaniel-St-S/plymouth-themes";
+      url = "git+https://codeberg.org/Nathaniel-St-S/plymouth-themes";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
