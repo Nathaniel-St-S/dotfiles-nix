@@ -528,10 +528,10 @@
     "secrets": {
       "flake": false,
       "locked": {
-        "lastModified": 1796874653,
-        "narHash": "sha256-6fLHK12R6CUWO21831+8Mm0ghpK1jfSuT4pWEJnf18Q=",
+        "lastModified": 1797287329,
+        "narHash": "sha256-xrHwag4PJJ15bZY1znPn0l1HQCXeZwVRwEMVgxMsYOc=",
         "ref": "master",
-        "rev": "c0f46316aee64c44ce9c2e53671224bf435766f1",
+        "rev": "7a2bcb76ae9a4e3e52e4cd30e2684376681a2194",
         "shallow": true,
         "type": "git",
         "url": "ssh://git@codeberg.org/Nathaniel-St-S/secrets"

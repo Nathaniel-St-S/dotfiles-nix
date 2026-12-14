@@ -9,6 +9,7 @@ _: {
     }:
     let
       cfg = config.my.boot;
+      recoveryPassFile = "${inputs.secrets}/hosts/${config.networking.hostName}/recovery-pass.txt";
     in
     {
       options.my.boot = {
@@ -79,11 +80,17 @@ _: {
         ];
 
         boot = {
+          initrd.systemd.emergencyAccess =
+            if builtins.pathExists recoveryPassFile then
+              lib.strings.trim (builtins.readFile recoveryPassFile)
+            else
+              false;
           blacklistedKernelModules = [ "algif_aead" ];
           loader = {
             systemd-boot = lib.mkIf (cfg.bootloader == "systemd-boot") {
               enable = lib.mkDefault true;
               configurationLimit = lib.mkIf cfg.limitBoots cfg.bootLimit;
+              editor = false;
             };
             grub = lib.mkIf (cfg.bootloader == "grub") {
               enable = lib.mkDefault true;
